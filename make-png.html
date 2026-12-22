@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center; padding:30px; font-family:sans-serif;">
+  <h2>BDH 512x512 PNG Generator</h2>
+  <canvas id="c" width="512" height="512" style="border:2px solid #0A3D91; border-radius:20px;"></canvas><br><br>
+  <button onclick="dl()" style="padding:14px 24px; font-size:16px; background:#0A3D91; color:#fff; border:none; border-radius:12px; font-weight:bold;">⬇️ Download icon.png</button>
+  <script>
+    const img = new Image();
+    img.src = 'icon.svg';
+    img.onload = () => {
+      document.getElementById('c').getContext('2d').drawImage(img, 0, 0, 512, 512);
+    };
+    function dl() {
+      const a = document.createElement('a');
+      a.download = 'icon.png';
+      a.href = document.getElementById('c').toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>
