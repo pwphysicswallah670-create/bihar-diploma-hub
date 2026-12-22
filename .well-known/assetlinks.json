@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.bihardiplomahub.app",
+        "sha256_cert_fingerprints": ["75:85:A4:7E:80:AB:87:E8:09:9E:D5:B9:BE:65:9D:DD:28:22:69:15:34:44:95:43:6F:87:42:B2:F5:C8:05:2B"]
+      }
+    }]
