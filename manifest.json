@@ -1,0 +1,19 @@
+{
+  "name": "BIHAR DIPLOMA HUB",
+  "short_name": "BDH SBTE",
+  "description": "SBTE Bihar Polytechnic Notes, PYQs, Mock Tests & AI Study Tutor",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A3D91",
+  "theme_color": "#0A3D91",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
