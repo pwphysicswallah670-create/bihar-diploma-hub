@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body style="padding:20px; font-family:sans-serif;">
+  <h3>Select assetlinks.json file:</h3>
+  <input type="file" onchange="showFile(event)" style="font-size:16px; margin-bottom:15px;">
+  <textarea id="out" rows="12" style="width:100%; font-size:13px;"></textarea><br><br>
+  <button onclick="copyOut()" style="padding:12px 20px; background:#0A3D91; color:#fff; border:none; border-radius:10px; font-weight:bold;">📋 Copy Code</button>
+  <script>
+    function showFile(e) {
+      const r = new FileReader();
+      r.onload = () => document.getElementById('out').value = r.result;
+      r.readAsText(e.target.files[0]);
+    }
+    function copyOut() {
+      const t = document.getElementById('out');
+      t.select();
+      navigator.clipboard.writeText(t.value);
+      alert('Copied! Ab GitHub par .well-known/assetlinks.json mein paste kar dein.');
+    }
+  </script>
+</body>
+</html>
