@@ -1,15 +1,35 @@
 <!DOCTYPE html>
 <html>
 <body style="padding:20px; font-family:sans-serif;">
-  <h3>Select assetlinks.json file:</h3>
-  <input type="file" onchange="showFile(event)" style="font-size:16px; margin-bottom:15px;">
+  <h3>Select your ZIP file (__REDACTED__...zip):</h3>
+  <input type="file" onchange="extractAssetLinks(event)" style="font-size:16px; margin-bottom:15px;">
   <textarea id="out" rows="12" style="width:100%; font-size:13px;"></textarea><br><br>
-  <button onclick="copyOut()" style="padding:12px 20px; background:#0A3D91; color:#fff; border:none; border-radius:10px; font-weight:bold;">📋 Copy Code</button>
+  <button onclick="copyOut()" style="padding:12px 20px; background:#0A3D91; color:#fff; border:none; border-radius:10px; font-weight:bold;">📋 Copy assetlinks.json</button>
   <script>
-    function showFile(e) {
-      const r = new FileReader();
-      r.onload = () => document.getElementById('out').value = r.result;
-      r.readAsText(e.target.files[0]);
+    async function extractAssetLinks(e) {
+      const buf = await e.target.files[0].arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const decoder = new TextDecoder('latin1');
+      const raw = decoder.decode(bytes);
+      const idx = raw.indexOf('assetlinks.json');
+      if (idx === -1) { alert('assetlinks.json not found'); return; }
+      const p1 = raw.indexOf('[{"relation"', idx);
+      const p2 = raw.indexOf('[\n  {', idx);
+      const start = (p1 !== -1 && (p2 === -1 || p1 < p2)) ? p1 : p2;
+      if (start !== -1) {
+        const end = raw.indexOf('}]', start) + 2;
+        document.getElementById('out').value = raw.slice(start, end);
+        return;
+      }
+      const ds = new DecompressionStream('deflate-raw');
+      const writer = ds.writable.getWriter();
+      const nameLen = bytes[idx - 4] | (bytes[idx - 3] << 8);
+      const extraLen = bytes[idx - 2] | (bytes[idx - 1] << 8);
+      const dataStart = idx + nameLen + extraLen;
+      writer.write(bytes.slice(dataStart, dataStart + 1024)).catch(()=>{});
+      writer.close().catch(()=>{});
+      const outText = await new Response(ds.readable).text();
+      document.getElementById('out').value = outText.slice(0, outText.indexOf('}]') + 2);
     }
     function copyOut() {
       const t = document.getElementById('out');
