@@ -77,8 +77,8 @@ const res = await fetch(`${SUPABASE_URL}/rest/v1/materials`, {
 method: 'POST',
 headers: {
 'apikey': SUPABASE_KEY,
-'Authorization': `Bearer ${SUPABASE_KEY}`,
-'Content-Type': 'application/json'
+'Content-Type': 'application/json',
+'Prefer': 'return=minimal'
 },
 body: JSON.stringify(payload)
 });
@@ -88,22 +88,23 @@ e.target.reset();
 alert('✅ Published Live! All students can now see this.');
 loadCloudItems();
 } else {
-alert('Error saving to cloud. Check connection.');
+const err = await res.text();
+alert('Error: ' + err);
 }
 }
 async function deleteItem(id) {
 await fetch(`${SUPABASE_URL}/rest/v1/materials?id=eq.${id}`, {
 method: 'DELETE',
-headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+headers: { 'apikey': SUPABASE_KEY }
 });
 loadCloudItems();
 }
 async function loadCloudItems() {
 const res = await fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+headers: { 'apikey': SUPABASE_KEY }
 });
 const list = await res.json();
-document.getElementById('materialList').innerHTML = list.length ? list.map(m => `
+document.getElementById('materialList').innerHTML = Array.isArray(list) && list.length ? list.map(m => `
 <div>
 <p style="font-weight:700; color:#0A3D91;">${m.category} • ${m.branch} (${m.sem})</p>
 <h4 style="font-size:13px; margin:4px 0;">${m.title}</h4>
