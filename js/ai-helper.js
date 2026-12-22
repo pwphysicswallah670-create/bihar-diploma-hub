@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "AQ.Ab8RN6k3elpRHs55Z4ewNi-BN3u1U4wH4z6VrIdew9N97qtIiw";
+const GEMINI_API_KEY = "AQ.Ab8RN6LHDyf2Q0i-pes1A2CcSFkzdCAlRGks_N4NnJ0kUG1LSw";
 
 (function initBDHAIAssistant() {
   const btn = document.createElement('button');
@@ -106,13 +106,10 @@ async function sendAIDoubt() {
         parts.push({ inline_data: { mime_type: currentMime, data: currentImg } });
       }
       const host = ["generativelanguage", "googleapis", "com"].join(".");
-      const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent";
+      const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY;
       const res = await fetch(apiUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': GEMINI_API_KEY
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts }] })
       });
       const data = await res.json();
