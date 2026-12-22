@@ -79,14 +79,17 @@ function startAIVoice() {
 function formatCleanExamReply(text) {
   return text
     .replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1 / $2)')
     .replace(/\\text\{([^}]+)\}/g, '$1')
     .replace(/\\eta/g, 'η')
     .replace(/\\times/g, '×')
     .replace(/\\div/g, '÷')
     .replace(/\\rightarrow/g, '→')
+    .replace(/\\approx/g, '≈')
     .replace(/###\s*(.+)/g, '<b style="color:#0A3D91; font-size:13px;">$1</b>')
     .replace(/##\s*(.+)/g, '<b style="color:#0A3D91; font-size:14px;">$1</b>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>')
     .replace(/\n/g, '<br>');
 }
 
@@ -126,12 +129,12 @@ async function sendAIDoubt() {
   if (!q && !imgFile) return;
 
   const box = document.getElementById('aiChatBox');
-  box.innerHTML += `<div class="chat-user">${imgFile ? '📷 [Question Photo]<br>' : ''}${q || 'Solve exact question from photo.'}</div>`;
+  box.innerHTML += `<div class="chat-user">${imgFile ? '📷 [Question Photo]<br>' : ''}${q || 'Solve exact question in SBTE exam format.'}</div>`;
   inp.value = '';
   clearAIImage();
 
   const loadingId = 'ai-load-' + Date.now();
-  box.innerHTML += `<div id="${loadingId}" class="chat-ai">${imgFile ? '🔍 Reading exact question from photo...' : '⏳ Preparing exact answer...'}</div>`;
+  box.innerHTML += `<div id="${loadingId}" class="chat-ai">${imgFile ? '🔍 Reading exact question from photo...' : '⏳ Preparing SBTE exam answer...'}</div>`;
   box.scrollTop = box.scrollHeight;
 
   let finalPrompt = q;
@@ -142,8 +145,8 @@ async function sendAIDoubt() {
         document.getElementById(loadingId).innerHTML = "⚠️ Photo clear nahi hai. Kripya saaf photo dalein ya question type karein.";
         return;
       }
-      document.getElementById(loadingId).innerHTML = "⏳ Solving exact question...";
-      finalPrompt = "Extracted text from student's question photo:\n\"\"\"\n" + ocrText + "\n\"\"\"\n\nStudent instruction: " + (q || "Solve ONLY the exact question(s) shown in the extracted text accurately.") + "\nGive the exact, crisp, exam-oriented SBTE answer.";
+      document.getElementById(loadingId).innerHTML = "⏳ Writing SBTE exam-oriented solution...";
+      finalPrompt = "Extracted text from student's question photo:\n\"\"\"\n" + ocrText + "\n\"\"\"\n\nStudent instruction: " + (q || "Solve ONLY the exact question(s) shown in the extracted text in strict SBTE Bihar Polytechnic exam answer-sheet format.");
     } catch (e) {
       document.getElementById(loadingId).innerHTML = "⚠️ Photo read error. Kripya question type karein.";
       return;
@@ -151,7 +154,7 @@ async function sendAIDoubt() {
   }
 
   try {
-    const sysPrompt = "You are BDH AI Tutor & Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic). Rules: 1) Match the student's language (English or Hinglish) and keep answers crisp, direct, and 100% exam-oriented so students can write it directly in SBTE semester exams. 2) NEVER use markdown tables (|---|) or LaTeX brackets (\\(, \\), $). Use clean headings, numbered steps, plain formulas (like η = 1 - T_C/T_H), and clear final answers with SI units. 3) If OCR text has minor typos, silently understand the real engineering question and solve it accurately. 4) For app help: Courses & UPI payment are in Courses tab (enter 12-digit UTR to unlock), PDFs/PYQs are in Home tab, Mock Tests are on Home tab.";
+    const sysPrompt = "You are BDH AI Tutor & Official Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic). Rules: 1) For casual chat (Hi/How are you) or app help, reply warmly and briefly in Hinglish. 2) For ANY academic/engineering question or numerical, write the answer strictly in SBTE Bihar Semester Exam Answer-Sheet format so a student can copy it directly into their exam copy for full marks: use clear sections -> **1. Definition / Principle** (or **1. Given Data** for numericals), **2. Formula Used**, **3. Step-by-Step Solution / Explanation** (numbered points), **4. Exam Diagram Tip** (tell what neat pencil block diagram to draw in exam), and **5. Final Answer** (highlighted with SI unit). 3) NEVER use LaTeX backslashes like \\frac, \\(, \\), or $. Write plain fractions like (T_c / T_h) and symbols like η, ×, ÷. 4) For app help: Courses & UPI payment are in Courses tab (enter 12-digit UTR to unlock), PDFs/PYQs are in Home tab, Mock Tests are on Home tab.";
     const baseUrl = "https://" + ["api", "groq", "com"].join(".") + "/openai/v1";
     const modelName = await getChatModel(baseUrl);
 
@@ -163,7 +166,7 @@ async function sendAIDoubt() {
       },
       body: JSON.stringify({
         model: modelName,
-        temperature: 0.2,
+        temperature: 0.15,
         messages: [
           { role: "system", content: sysPrompt },
           { role: "user", content: finalPrompt }
