@@ -1,3 +1,6 @@
+const SUPABASE_URL = "https://" + "farwkvotkhoahkwuqpeg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
+
 const BDH_DATA = {
     courses: [
         {
@@ -35,28 +38,27 @@ const BDH_DATA = {
         }
     ],
     materials: [
-        { title: "Applied Physics-I Unit 1-4 Handwritten Notes", category: "Notes", branch: "1st Year", sem: "1st Sem" },
-        { title: "Operating System (OS) Complete SBTE Notes", category: "Notes", branch: "CSE", sem: "4th Sem" },
-        { title: "Strength of Materials (SOM) 2024 Solved Paper", category: "PYQs", branch: "Civil", sem: "3rd Sem" },
-        { title: "Thermodynamics VVI 20 Guess Questions", category: "VVI", branch: "Mechanical", sem: "3rd Sem" },
-        { title: "Basic Electrical Engineering Full Lecture Series", category: "Videos", branch: "Electrical", sem: "2nd Sem" },
-        { title: "Digital Electronics & Microprocessor E-Book", category: "E-Books", branch: "Electronics", sem: "4th Sem" }
+        { title: "Applied Physics-I Unit 1-4 Handwritten Notes", category: "Notes", branch: "1st Year", sem: "1st Sem", link: "#" },
+        { title: "Operating System (OS) Complete SBTE Notes", category: "Notes", branch: "CSE", sem: "4th Sem", link: "#" },
+        { title: "Strength of Materials (SOM) 2024 Solved Paper", category: "PYQs", branch: "Civil", sem: "3rd Sem", link: "#" },
+        { title: "Thermodynamics VVI 20 Guess Questions", category: "VVI", branch: "Mechanical", sem: "3rd Sem", link: "#" }
     ],
     mockQuestions: [
-        {
-            q: "1. What is the SI unit of Dynamic Viscosity?",
-            options: ["Poise", "Pascal-second (Pa·s)", "Newton/meter", "Stoke"],
-            ans: 1
-        },
-        {
-            q: "2. Which scheduling algorithm gives the minimum average waiting time in OS?",
-            options: ["FCFS", "Round Robin", "SJF (Shortest Job First)", "Priority"],
-            ans: 2
-        },
-        {
-            q: "3. Sum of interior angles of a closed traverse of 'n' sides is:",
-            options: ["(2n - 4) × 90°", "(2n + 4) × 90°", "(n - 2) × 90°", "360° always"],
-            ans: 0
-        }
+        { q: "1. What is the SI unit of Dynamic Viscosity?", options: ["Poise", "Pascal-second (Pa·s)", "Newton/meter", "Stoke"], ans: 1 },
+        { q: "2. Which scheduling algorithm gives the minimum average waiting time in OS?", options: ["FCFS", "Round Robin", "SJF (Shortest Job First)", "Priority"], ans: 2 },
+        { q: "3. Sum of interior angles of a closed traverse of 'n' sides is:", options: ["(2n - 4) × 90°", "(2n + 4) × 90°", "(n - 2) × 90°", "360° always"], ans: 0 }
     ]
 };
+
+async function fetchLiveMaterials() {
+    try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        if (!res.ok) return BDH_DATA.materials;
+        const liveRows = await res.json();
+        return [...liveRows, ...BDH_DATA.materials];
+    } catch (e) {
+        return BDH_DATA.materials;
+    }
+}
