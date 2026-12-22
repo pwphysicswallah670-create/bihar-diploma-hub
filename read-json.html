@@ -8,20 +8,29 @@
   <script>
     async function extractAssetLinks(e) {
       const out = document.getElementById('out');
-      out.value = 'Reading ZIP...';
-      const buf = await e.target.files[0].arrayBuffer();
-      const view = new DataView(buf);
-      const bytes = new Uint8Array(buf);
-      let pos = 0;
-      while (pos < bytes.length - 30) {
-        if (view.getUint32(pos, true) === 0x04034b50) {
-          const method = view.getUint16(pos + 8, true);
-          const compSize = view.getUint32(pos + 18, true);
-          const nameLen = view.getUint16(pos + 26, true);
-          const extraLen = view.getUint16(pos + 28, true);
-          const name = new TextDecoder().decode(bytes.slice(pos + 30, pos + 30 + nameLen));
-          const dataStart = pos + 30 + nameLen + extraLen;
+      try {
+        const buf = await e.target.files[0].arrayBuffer();
+        const view = new DataView(buf);
+        const bytes = new Uint8Array(buf);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        let pos = view.getUint32(eocd + 16, true);
+        const total = view.getUint16(eocd + 10, true);
+        for (let n = 0; n < total; n++) {
+          if (view.getUint32(pos, true) !== 0x02014b50) break;
+          const method = view.getUint16(pos + 10, true);
+          const compSize = view.getUint32(pos + 20, true);
+          const nameLen = view.getUint16(pos + 28, true);
+          const extraLen = view.getUint16(pos + 30, true);
+          const commLen = view.getUint16(pos + 32, true);
+          const localOff = view.getUint32(pos + 42, true);
+          const name = new TextDecoder().decode(bytes.slice(pos + 46, pos + 46 + nameLen));
           if (name.toLowerCase().includes('assetlinks.json')) {
+            const lNameLen = view.getUint16(localOff + 26, true);
+            const lExtraLen = view.getUint16(localOff + 28, true);
+            const dataStart = localOff + 30 + lNameLen + lExtraLen;
             const compData = bytes.slice(dataStart, dataStart + compSize);
             if (method === 0) {
               out.value = new TextDecoder().decode(compData);
@@ -34,12 +43,12 @@
             }
             return;
           }
-          pos = dataStart + compSize;
-        } else {
-          pos++;
+          pos += 46 + nameLen + extraLen + commLen;
         }
+        out.value = 'Not found';
+      } catch (err) {
+        out.value = 'Error: ' + err.message;
       }
-      out.value = 'assetlinks.json not found in ZIP';
     }
     function copyOut() {
       const t = document.getElementById('out');
