@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Courses</title>
-<link rel="stylesheet" href="css/app.css?v=17">
+<link rel="stylesheet" href="css/app.css?v=19">
 </head>
 <body>
 <div>
@@ -19,31 +19,37 @@
   <div id="coursesList"></div>
 </div>
 
-<div id="upiModal" style="display:none !important; position:fixed; inset:0; background:rgba(15,23,42,0.72); align-items:center; justify-content:center; padding:16px; z-index:999;" onclick="if(event.target===this) closeUPI()">
-  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:430px; border-radius:22px; padding:18px; max-height:85vh; overflow-y:auto; box-shadow:0 12px 32px rgba(0,0,0,0.28);">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span class="badge" style="margin:0;">🔒 SECURE UPI CHECKOUT</span>
-      <button type="button" onclick="closeUPI()" style="width:32px; height:32px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; font-weight:bold; margin:0;">✕</button>
+<div id="upiModal" style="display:none !important; position:fixed; inset:0; background:rgba(15,23,42,0.75); align-items:center; justify-content:center; padding:14px; z-index:999;" onclick="if(event.target===this) closeUPI()">
+  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:420px; border-radius:22px; padding:18px; max-height:90vh; overflow-y:auto; box-shadow:0 12px 32px rgba(0,0,0,0.3);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span class="badge" style="margin:0; background:#dcfce7; color:#166534;">🔒 100% SAFE UPI PAYMENT</span>
+      <button type="button" onclick="closeUPI()" style="width:30px; height:30px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; font-weight:bold; margin:0;">✕</button>
     </div>
 
-    <h3 id="upiCourseTitle" style="font-size:16px; margin-bottom:10px; color:#0f172a;">Batch Name</h3>
+    <h3 id="upiCourseTitle" style="font-size:15px; margin-bottom:8px; color:#0f172a;">Batch Name</h3>
 
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px 14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px 14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <span style="color:#475569; font-weight:600; font-size:13px;">Total Payable</span>
       <span id="upiCoursePrice" style="color:#0A3D91; font-weight:800; font-size:20px;">₹199</span>
     </div>
 
-    <div style="background:#eff6ff; border:1px dashed #93c5fd; padding:8px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span style="font-size:12px; color:#1e3a8a; font-weight:700;">UPI ID: <span id="displayUpiId">...</span></span>
-      <button type="button" onclick="copyUPIId()" style="width:auto; padding:5px 10px; font-size:11px; margin:0; background:#0A3D91;">📋 Copy</button>
+    <div style="text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:10px; margin-bottom:10px;">
+      <p style="font-size:11px; color:#475569; font-weight:700; margin-bottom:6px;">Scan QR or Take Screenshot & Pay in PhonePe / GPay / Paytm</p>
+      <img id="upiQrImg" src="" alt="UPI QR Code" style="width:165px; height:165px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; padding:6px;">
     </div>
 
-    <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Pay directly via PhonePe, Google Pay, or Paytm:</p>
+    <div style="background:#eff6ff; border:1px dashed #93c5fd; padding:8px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span style="font-size:12px; color:#1e3a8a; font-weight:700; word-break:break-all;">UPI ID: <span id="displayUpiId">6202116296-i470@ibl</span></span>
+      <button type="button" onclick="copyUPIId()" style="width:auto; padding:5px 12px; font-size:11px; margin:0 0 0 8px; background:#0A3D91; flex-shrink:0;">📋 Copy</button>
+    </div>
 
-    <a id="upiPayLink" href="#" style="display:block; text-align:center; background:#16a34a; color:#ffffff; padding:12px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; margin-bottom:10px;">1. Pay Now via UPI App</a>
+    <a id="upiPayLink" href="#" style="display:block; text-align:center; background:#16a34a; color:#ffffff; padding:11px; border-radius:12px; text-decoration:none; font-weight:700; font-size:13px; margin-bottom:10px;">⚡ Open UPI App Directly</a>
 
-    <input type="text" id="utrInput" maxlength="16" inputmode="numeric" placeholder="Enter 12-digit UPI Ref/UTR No. after payment" style="margin-bottom:10px;">
-    <button type="button" onclick="verifyUTR()" style="margin:0;">2. Verify & Unlock Course</button>
+    <div style="border-top:1px solid #e2e8f0; padding-top:10px;">
+      <p style="font-size:11.5px; color:#475569; font-weight:600; margin-bottom:6px;">Payment ke baad 12-digit UTR / Ref No. dalein:</p>
+      <input type="text" id="utrInput" maxlength="16" inputmode="numeric" placeholder="Enter 12-digit UPI Ref / UTR Number" style="margin-bottom:8px;">
+      <button type="button" onclick="verifyUTR()" style="margin:0;">✅ Verify & Unlock Course</button>
+    </div>
   </div>
 </div>
 
@@ -54,21 +60,13 @@
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 
-<script src="js/data.js?v=17"></script>
+<script src="js/data.js?v=19"></script>
 <script>
 if (!localStorage.getItem('bdh_session')) {
   window.location.href = 'index.html';
 }
 
-function getActiveUPI() {
-  if (typeof ADMIN_UPI_ID !== 'undefined' && ADMIN_UPI_ID && String(ADMIN_UPI_ID).trim() !== '') {
-    return String(ADMIN_UPI_ID).trim();
-  }
-  if (typeof UPI_ID !== 'undefined' && UPI_ID && String(UPI_ID).trim() !== '') {
-    return String(UPI_ID).trim();
-  }
-  return 'apna-upi-id@ybl';
-}
+const MY_PERSONAL_UPI = '6202116296-i470@ibl';
 
 const batches = [
   {
@@ -127,12 +125,16 @@ function renderBatches() {
 function openUPI(id) {
   selectedBatch = batches.find(x => x.id === id);
   if (!selectedBatch) return;
-  const upiId = getActiveUPI();
+  const upiId = MY_PERSONAL_UPI;
+  const upiUri = `upi://pay?pa=${upiId}&pn=BIHAR%20DIPLOMA%20HUB&am=${selectedBatch.price}&cu=INR`;
+  const qrHost = ["api", "qrserver", "com"].join(".");
+  const qrUrl = "https://" + qrHost + "/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
+
   document.getElementById('upiCourseTitle').textContent = selectedBatch.title;
   document.getElementById('upiCoursePrice').textContent = '₹' + selectedBatch.price;
   document.getElementById('displayUpiId').textContent = upiId;
-  const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=BIHAR%20DIPLOMA%20HUB&am=${selectedBatch.price}&cu=INR&tn=BDHBatch`;
-  document.getElementById('upiPayLink').href = upiLink;
+  document.getElementById('upiPayLink').href = upiUri;
+  document.getElementById('upiQrImg').src = qrUrl;
   document.getElementById('utrInput').value = '';
   document.getElementById('upiModal').style.setProperty('display', 'flex', 'important');
 }
@@ -142,10 +144,10 @@ function closeUPI() {
 }
 
 function copyUPIId() {
-  const upiId = getActiveUPI();
+  const upiId = MY_PERSONAL_UPI;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(upiId).then(() => {
-      alert('UPI ID Copy ho gaya: ' + upiId);
+      alert('UPI ID Copy ho gaya: ' + upiId + '\nAb PhonePe/GPay/Paytm mein paste karke pay karein.');
     }).catch(() => {
       window.prompt('UPI ID copy karein:', upiId);
     });
@@ -156,7 +158,7 @@ function copyUPIId() {
 
 function verifyUTR() {
   const utr = document.getElementById('utrInput').value.replace(/\s+/g, '');
-  if (utr.length < 8) {
+  if (utr.length < 10) {
     alert('Kripya sahi 12-digit UPI UTR / Reference number darj karein.');
     return;
   }
@@ -172,6 +174,6 @@ function verifyUTR() {
 
 renderBatches();
 </script>
-<script src="js/ai-helper.js?v=17"></script>
+<script src="js/ai-helper.js?v=19"></script>
 </body>
 </html>
