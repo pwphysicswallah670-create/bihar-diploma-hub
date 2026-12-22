@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = ""; // Optional: Google AI Studio se free key lekar yahan dalein
+const GEMINI_API_KEY = "AQ.Ab8RN6K3eLpRHs55Z4ewNi-BN3u1U4WH4z6VrTdew9N97qtIiw"; // Optional: Google AI Studio se free key lekar yahan dalein
 
 (function initBDHAIAssistant() {
     const btn = document.createElement('button');
