@@ -1,0 +1,8 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+html, body {
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+}
