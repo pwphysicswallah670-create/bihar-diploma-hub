@@ -83,6 +83,22 @@ function startAIVoice() {
   rec.start();
 }
 
+async function getActiveGroqModel(baseUrl, isVision) {
+  try {
+    const r = await fetch(baseUrl + "/models", {
+      headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY }
+    });
+    const d = await r.json();
+    const list = (d.data || []).map(m => m.id);
+    if (isVision) {
+      return list.find(id => id.includes('vision') || id.includes('scout') || id.includes('maverick') || id.includes('llama-4')) || list[0];
+    }
+    return list.find(id => id.includes('llama-3.3') || id.includes('llama-3.1') || id.includes('llama') || id.includes('gpt') || id.includes('qwen')) || list[0];
+  } catch (e) {
+    return isVision ? "meta-llama/llama-4-scout-17b-16e-instruct" : "llama-3.1-8b-instant";
+  }
+}
+
 async function sendAIDoubt() {
   const inp = document.getElementById('aiInput');
   const q = inp.value.trim();
@@ -108,13 +124,10 @@ async function sendAIDoubt() {
           ]
         : q;
 
-      const modelName = currentImg
-        ? "meta-llama/llama-4-scout-17b-16e-instruct"
-        : "llama-3.3-70b-versatile";
+      const baseUrl = "https://" + ["api", "groq", "com"].join(".") + "/openai/v1";
+      const modelName = await getActiveGroqModel(baseUrl, !!currentImg);
 
-      const host = ["api", "groq", "com"].join(".");
-      const apiUrl = "https://" + host + "/openai/v1/chat/completions";
-      const res = await fetch(apiUrl, {
+      const res = await fetch(baseUrl + "/chat/completions", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
