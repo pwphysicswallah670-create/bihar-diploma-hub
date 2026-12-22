@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "AQ.Ab8RN6LHDyf2Q0i-pes1A2CcSFkzdCAlRGks_N4NnJ0kUG1LSw";
+const GROQ_API_KEY = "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";
 
 (function initBDHAIAssistant() {
   const btn = document.createElement('button');
@@ -98,28 +98,44 @@ async function sendAIDoubt() {
   const currentMime = attachedMime;
   clearAIImage();
 
-  if (GEMINI_API_KEY) {
+  if (GROQ_API_KEY) {
     try {
-      const promptText = "You are BDH AI Tutor & Official Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic App). Answer student study doubts (with step-by-step formulas) or app help queries clearly in Hinglish: " + (q || "Solve this question from the image.");
-      const parts = [{ text: promptText }];
-      if (currentImg) {
-        parts.push({ inline_data: { mime_type: currentMime, data: currentImg } });
-      }
-      const host = ["generativelanguage", "googleapis", "com"].join(".");
-      const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY;
+      const sysPrompt = "You are BDH AI Tutor & Official Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic App). Reply politely to greetings (Hi/Hello). For study doubts, give exact, clear step-by-step exam-oriented solutions with formulas in simple Hinglish. For app help: Courses are in Courses tab (pay via UPI & enter 12-digit UTR to unlock), PDFs/PYQs are in Home tab under Notes/PYQs, Mock Tests are on Home tab.";
+      const userContent = currentImg
+        ? [
+            { type: "text", text: q || "Solve this question from the image step-by-step for SBTE Polytechnic exam." },
+            { type: "image_url", image_url: { url: `data:${currentMime};base64,${currentImg}` } }
+          ]
+        : q;
+
+      const modelName = currentImg
+        ? "meta-llama/llama-4-scout-17b-16e-instruct"
+        : "llama-3.3-70b-versatile";
+
+      const host = ["api", "groq", "com"].join(".");
+      const apiUrl = "https://" + host + "/openai/v1/chat/completions";
       const res = await fetch(apiUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts }] })
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + GROQ_API_KEY
+        },
+        body: JSON.stringify({
+          model: modelName,
+          messages: [
+            { role: "system", content: sysPrompt },
+            { role: "user", content: userContent }
+          ]
+        })
       });
       const data = await res.json();
-      if (data.candidates && data.candidates[0]) {
-        const ans = data.candidates[0].content.parts[0].text;
+      if (data.choices && data.choices[0]) {
+        const ans = data.choices[0].message.content;
         document.getElementById(loadingId).innerHTML = ans.replace(/\n/g, '<br>');
         box.scrollTop = box.scrollHeight;
         return;
       } else if (data.error) {
-        document.getElementById(loadingId).innerHTML = "⚠️ API Message: " + data.error.message;
+        document.getElementById(loadingId).innerHTML = "⚠️ AI Error: " + data.error.message;
         box.scrollTop = box.scrollHeight;
         return;
       }
@@ -130,17 +146,6 @@ async function sendAIDoubt() {
     }
   }
 
-  const ql = q.toLowerCase();
-  let reply = "<b>BDH Help & Study Guide:</b><br>• <b>App Help:</b> Courses kharidne ke liye 'Courses' tab par jayein, PDF ke liye 'Notes/PYQs' dabayein.<br>• <b>Study Doubt:</b> Apne topic ka naam (e.g., Viscosity, Bernoulli, Thermodynamics, DBMS) likhein ya photo upload karein.";
-  if (ql.includes('pay') || ql.includes('course') || ql.includes('unlock') || ql.includes('utr') || ql.includes('batch')) {
-    reply = "<b>💳 Course Payment & Unlock Help:</b><br>1. Niche <b>Courses</b> tab par jayein aur <b>Buy Now</b> dabayein.<br>2. <b>Pay Now via UPI App</b> par tap karke PhonePe/GPay/Paytm se payment karein.<br>3. Payment ke baad 12-digit <b>UTR / Ref Number</b> box mein daal kar <b>Verify & Unlock</b> dabayein—batch turant khul jayega!";
-  } else if (ql.includes('pdf') || ql.includes('download') || ql.includes('note') || ql.includes('pyq')) {
-    reply = "<b>📄 Notes & 5-Year PYQ Help:</b><br>1. Home screen par <b>Notes</b> ya <b>PYQs</b> icon par tap karein.<br>2. Apne subject ke niche <b>Open Material</b> dabayein—PDF seedha khul jayega aur upar download icon se save ho jayega.";
-  } else if (ql.includes('test') || ql.includes('mock') || ql.includes('score')) {
-    reply = "<b>⏱️ Online Mock Test Help:</b><br>Home screen par <b>Mock Test</b> dabayein, saare MCQs tick karein aur <b>Submit Test</b> par click karein—aapka score turant dikhega aur Profile mein save ho jayega.";
-  } else if (ql.includes('profile') || ql.includes('logout') || ql.includes('login') || ql.includes('password') || ql.includes('support') || ql.includes('contact')) {
-    reply = "<b>👤 Account & Support Help:</b><br>Niche <b>Profile</b> tab par jaakar aap apna Branch, Semester, aur Mock Test score dekh sakte hain, ya Logout karke naya account bana sakte hain.";
-  }
-  document.getElementById(loadingId).innerHTML = reply;
+  document.getElementById(loadingId).innerHTML = "<b>BDH Help Center:</b><br>• <b>Courses & UPI:</b> Courses tab par Buy Now dabayein aur payment ke baad UTR number daal kar unlock karein.<br>• <b>Notes & PYQs:</b> Home screen par Notes/PYQs icon dabayein.";
   box.scrollTop = box.scrollHeight;
 }
