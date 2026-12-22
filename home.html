@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BIHAR DIPLOMA HUB | Home</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-slate-100 min-h-screen flex justify-center p-0 sm:p-4 font-sans">
+
+    <div class="w-full max-w-md bg-slate-50 min-h-screen sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between border border-slate-200 pb-20">
+        <div>
+            <header class="bg-[#0A3D91] text-white px-5 pt-5 pb-6 rounded-b-3xl shadow-md">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="text-blue-200 text-xs">Hello, <span id="userBranchBadge" class="bg-blue-800 px-2 py-0.5 rounded text-amber-300 font-bold">SBTE</span></p>
+                        <h1 id="userNameDisplay" class="font-bold text-lg">Student</h1>
+                    </div>
+                    <a href="profile.html" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-sm">👤</a>
+                </div>
+                <input type="text" id="homeSearch" onkeyup="filterMaterials()" placeholder="🔍 Search Notes, PYQs, Subjects..." class="w-full px-3.5 py-2.5 rounded-xl text-xs text-slate-800 focus:outline-none">
+            </header>
+
+            <div class="px-4 mt-4">
+                <div class="bg-slate-900 rounded-2xl p-4 text-white shadow-md flex items-center justify-between">
+                    <div>
+                        <span class="bg-amber-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded">SBTE SPECIAL</span>
+                        <h2 class="font-bold text-base mt-1">All Semester Mastery Batch</h2>
+                        <p class="text-xs text-blue-200">Notes + PYQs + Mock Tests @ ₹199</p>
+                        <a href="courses.html" class="inline-block mt-2.5 bg-amber-400 text-slate-900 font-bold text-xs px-3.5 py-1.5 rounded-lg">Enroll Now →</a>
+                    </div>
+                    <div class="text-4xl">🎓</div>
+                </div>
+            </div>
+
+            <div class="px-4 mt-5">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-bold text-sm text-slate-800">Study Material</h3>
+                    <button onclick="filterByCategory('All')" class="text-xs font-semibold text-[#0A3D91]">Show All</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <button onclick="filterByCategory('Notes')" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">📄<br>Notes</button>
+                    <button onclick="filterByCategory('PYQs')" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">📚<br>PYQs</button>
+                    <button onclick="filterByCategory('VVI')" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">⭐<br>VVI Ques</button>
+                    <button onclick="filterByCategory('Videos')" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">▶️<br>Lectures</button>
+                    <button onclick="filterByCategory('E-Books')" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">📖<br>E-Books</button>
+                    <button onclick="openMockTest()" class="bg-white p-3 rounded-xl border shadow-sm text-xs font-semibold">⏱️<br>Mock Test</button>
+                </div>
+            </div>
+
+            <div class="px-4 mt-5">
+                <h3 id="listHeading" class="font-bold text-sm text-slate-800 mb-2">Latest Resources</h3>
+                <div id="materialList" class="space-y-2.5"></div>
+            </div>
+        </div>
+
+        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t px-6 py-2.5 flex justify-between items-center z-40 text-xs">
+            <a href="home.html" class="flex flex-col items-center text-[#0A3D91] font-bold"><span>🏠</span><span>Home</span></a>
+            <a href="courses.html" class="flex flex-col items-center text-slate-500"><span>🎓</span><span>Courses</span></a>
+            <button onclick="openMockTest()" class="flex flex-col items-center text-slate-500"><span>📝</span><span>Tests</span></button>
+            <a href="profile.html" class="flex flex-col items-center text-slate-500"><span>👤</span><span>Profile</span></a>
+        </nav>
+    </div>
+
+    <div id="mockModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2 mb-3">
+                <h3 class="font-bold text-base text-[#0A3D91]">SBTE Mock Test</h3>
+                <button onclick="closeMockTest()" class="text-slate-400 font-bold">✕</button>
+            </div>
+            <div id="quizContainer" class="space-y-3 text-xs"></div>
+            <button onclick="submitMockTest()" class="mt-4 w-full bg-[#0A3D91] text-white font-semibold py-2.5 rounded-xl text-sm">Submit Test</button>
+            <div id="quizResult" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 text-center font-bold text-emerald-800 text-xs"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+        if (!session) window.location.href = 'index.html';
+        else {
+            document.getElementById('userNameDisplay').textContent = session.name;
+            document.getElementById('userBranchBadge').textContent = session.branch + ' • ' + session.sem;
+        }
+        let currentCat = 'All';
+        function renderMaterials(items) {
+            document.getElementById('materialList').innerHTML = items.length ? items.map(m => `
+                <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                    <div class="pr-2">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#0A3D91]">${m.category} • ${m.branch}</span>
+                        <h4 class="text-xs font-bold text-slate-800 mt-1">${m.title}</h4>
+                        <p class="text-[10px] text-slate-500">Semester: ${m.sem}</p>
+                    </div>
+                    <button onclick="alert('Opening ${m.title}')" class="bg-[#0A3D91] text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Open</button>
+                </div>`).join('') : '<p class="text-xs text-center py-4 bg-white rounded-xl border">No material found.</p>';
+        }
+        function filterByCategory(c) { currentCat = c; document.getElementById('listHeading').textContent = c === 'All' ? 'Latest Resources' : c + ' Resources'; filterMaterials(); }
+        function filterMaterials() {
+            const q = document.getElementById('homeSearch').value.toLowerCase();
+            renderMaterials(BDH_DATA.materials.filter(m => (currentCat === 'All' || m.category === currentCat) && m.title.toLowerCase().includes(q)));
+        }
+        function openMockTest() {
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('quizContainer').innerHTML = BDH_DATA.mockQuestions.map((item, i) => `
+                <div class="p-2.5 bg-slate-50 rounded-xl border">
+                    <p class="font-bold mb-1.5">${item.q}</p>
+                    ${item.options.map((o, j) => `<label class="flex items-center gap-2 mb-1"><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join('')}
+                </div>`).join('');
+            document.getElementById('mockModal').classList.remove('hidden');
+        }
+        function closeMockTest() { document.getElementById('mockModal').classList.add('hidden'); }
+        function submitMockTest() {
+            let score = 0;
+            BDH_DATA.mockQuestions.forEach((item, i) => {
+                const s = document.querySelector(`input[name="q${i}"]:checked`);
+                if (s && parseInt(s.value) === item.ans) score++;
+            });
+            const r = document.getElementById('quizResult');
+            r.textContent = '🎉 Score: ' + score + ' / ' + BDH_DATA.mockQuestions.length + ' (Saved!)';
+            r.classList.remove('hidden');
+            localStorage.setItem('bdh_last_score', score + '/' + BDH_DATA.mockQuestions.length);
+        }
+        renderMaterials(BDH_DATA.materials);
+    </script>
+</body>
+</html>
