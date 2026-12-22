@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072B6B"/>
+      <stop offset="50%" stop-color="#0A3D91"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="476" height="476" rx="100" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+
+  <circle cx="256" cy="180" r="95" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="256" cy="180" r="72" fill="#ffffff" fill-opacity="0.08"/>
+
+  <path d="M256 112 L378 166 L256 220 L134 166 Z" fill="url(#goldGrad)"/>
+  <path d="M174 192 V246 C174 275 338 275 338 246 V192 L256 228 Z" fill="#ffffff"/>
+  <path d="M362 172 V232" stroke="#FBBF24" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="362" cy="238" r="8" fill="#F59E0B"/>
+
+  <rect x="136" y="294" width="240" height="76" rx="20" fill="#ffffff" fill-opacity="0.12"/>
+  <text x="256" y="352" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="64" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">BDH</text>
+
+  <rect x="116" y="392" width="280" height="36" rx="18" fill="url(#goldGrad)"/>
+  <text x="256" y="416" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="18" font-weight="800" fill="#0F172A" text-anchor="middle" letter-spacing="2">BIHAR DIPLOMA HUB</text>
+</svg>
