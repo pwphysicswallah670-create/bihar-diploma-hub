@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIHAR DIPLOMA HUB | Admin CMS</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div>
+<header>
+<h1>BDH Admin Panel</h1>
+<p>Upload Notes, PYQs & Video Links</p>
+<a href="home.html">Open Student App →</a>
+</header>
+<div id="adminLock" style="padding: 20px;">
+<h2>Admin Security Login</h2>
+<p style="margin-bottom: 10px; color: #64748b;">Enter Admin PIN (Default: <b>123456</b>)</p>
+<input type="password" id="adminPin" placeholder="Enter 6-digit Admin PIN">
+<button onclick="unlockAdmin()">Unlock Admin Panel</button>
+</div>
+<div id="adminBody" class="hidden">
+<form onsubmit="addMaterial(event)">
+<h2>+ Publish New Study Material</h2>
+<input type="text" id="matTitle" required placeholder="Title (e.g., Applied Physics Unit 1 Notes)">
+<select id="matCat">
+<option value="Notes">Notes (PDF)</option>
+<option value="PYQs">Previous Year Paper (PYQ)</option>
+<option value="VVI">VVI Guess Questions</option>
+<option value="Videos">Video Lecture</option>
+<option value="E-Books">E-Book</option>
+</select>
+<select id="matBranch">
+<option value="1st Year">1st Year (Group A & B)</option>
+<option value="CSE">Computer Science (CSE)</option>
+<option value="Civil">Civil Engineering</option>
+<option value="Mechanical">Mechanical Engineering</option>
+<option value="Electrical">Electrical Engineering</option>
+<option value="Electronics">Electronics Engineering</option>
+</select>
+<select id="matSem">
+<option value="1st Sem">1st Semester</option>
+<option value="2nd Sem">2nd Semester</option>
+<option value="3rd Sem">3rd Semester</option>
+<option value="4th Sem">4th Semester</option>
+<option value="5th Sem">5th Semester</option>
+<option value="6th Sem">6th Semester</option>
+</select>
+<input type="url" id="matLink" required placeholder="Google Drive PDF or YouTube Link">
+<button type="submit" style="background: #059669;">Publish Material Now</button>
+</form>
+<h3>Published Materials List</h3>
+<div id="materialList"></div>
+</div>
+</div>
+<script>
+function unlockAdmin() {
+if (document.getElementById('adminPin').value === '123456') {
+document.getElementById('adminLock').classList.add('hidden');
+document.getElementById('adminBody').classList.remove('hidden');
+renderCustom();
+} else { alert('Wrong Admin PIN!'); }
+}
+function addMaterial(e) {
+e.preventDefault();
+const list = JSON.parse(localStorage.getItem('bdh_custom_materials') || '[]');
+list.unshift({
+title: document.getElementById('matTitle').value,
+category: document.getElementById('matCat').value,
+branch: document.getElementById('matBranch').value,
+sem: document.getElementById('matSem').value,
+link: document.getElementById('matLink').value
+});
+localStorage.setItem('bdh_custom_materials', JSON.stringify(list));
+e.target.reset();
+alert('✅ Published Successfully!');
+renderCustom();
+}
+function deleteItem(idx) {
+const list = JSON.parse(localStorage.getItem('bdh_custom_materials') || '[]');
+list.splice(idx, 1);
+localStorage.setItem('bdh_custom_materials', JSON.stringify(list));
+renderCustom();
+}
+function renderCustom() {
+const list = JSON.parse(localStorage.getItem('bdh_custom_materials') || '[]');
+document.getElementById('materialList').innerHTML = list.length ? list.map((m, i) => `
+<div>
+<p style="font-weight:700; color:#0A3D91;">${m.category} • ${m.branch} (${m.sem})</p>
+<h4 style="font-size:13px; margin:4px 0;">${m.title}</h4>
+<a href="${m.link}" target="_blank">View Link</a>
+<button onclick="deleteItem(${i})" style="background:#dc2626; margin-left:6px;">Delete</button>
+</div>`).join('') : '<p style="text-align:center; padding:16px;">No materials added yet.</p>';
+}
+</script>
+</body>
+</html>
