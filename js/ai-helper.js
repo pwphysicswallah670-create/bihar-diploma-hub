@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "AQ.Ab8RN6K3eLpRHs55Z4ewNi-BN3u1U4WH4z6VrTdew9N97qtIiw";
+const GEMINI_API_KEY = "AQ.Ab8RN6k3elpRHs55Z4ewNi-BN3u1U4wH4z6VrIdew9N97qtIiw";
 
 (function initBDHAIAssistant() {
   const btn = document.createElement('button');
@@ -106,10 +106,13 @@ async function sendAIDoubt() {
         parts.push({ inline_data: { mime_type: currentMime, data: currentImg } });
       }
       const host = ["generativelanguage", "googleapis", "com"].join(".");
-      const apiUrl = "https://" + host + "/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_API_KEY;
+      const apiUrl = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent";
       const res = await fetch(apiUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': GEMINI_API_KEY
+        },
         body: JSON.stringify({ contents: [{ parts }] })
       });
       const data = await res.json();
@@ -118,8 +121,16 @@ async function sendAIDoubt() {
         document.getElementById(loadingId).innerHTML = ans.replace(/\n/g, '<br>');
         box.scrollTop = box.scrollHeight;
         return;
+      } else if (data.error) {
+        document.getElementById(loadingId).innerHTML = "⚠️ API Message: " + data.error.message;
+        box.scrollTop = box.scrollHeight;
+        return;
       }
-    } catch (err) {}
+    } catch (err) {
+      document.getElementById(loadingId).innerHTML = "⚠️ Network Error: " + err.message;
+      box.scrollTop = box.scrollHeight;
+      return;
+    }
   }
 
   const ql = q.toLowerCase();
@@ -132,14 +143,6 @@ async function sendAIDoubt() {
     reply = "<b>⏱️ Online Mock Test Help:</b><br>Home screen par <b>Mock Test</b> dabayein, saare MCQs tick karein aur <b>Submit Test</b> par click karein—aapka score turant dikhega aur Profile mein save ho jayega.";
   } else if (ql.includes('profile') || ql.includes('logout') || ql.includes('login') || ql.includes('password') || ql.includes('support') || ql.includes('contact')) {
     reply = "<b>👤 Account & Support Help:</b><br>Niche <b>Profile</b> tab par jaakar aap apna Branch, Semester, aur Mock Test score dekh sakte hain, ya Logout karke naya account bana sakte hain.";
-  } else if (ql.includes('viscosity')) {
-    reply = "<b>Viscosity:</b> Fluid ki woh property jo layers ke beech relative motion ka virodh karti hai.<br>• Formula: τ = μ(du/dy)<br>• SI Unit: Pa·s (N·s/m²).";
-  } else if (ql.includes('bernoulli')) {
-    reply = "<b>Bernoulli's Theorem:</b> Steady incompressible flow mein Pressure Head + Kinetic Head + Datum Head = Constant (P/ρg + v²/2g + z = C).";
-  } else if (ql.includes('thermodynamics')) {
-    reply = "<b>Thermodynamics Laws:</b><br>• <b>Zeroth Law:</b> Temperature measurement.<br>• <b>1st Law:</b> Energy conservation (δQ = dU + δW).<br>• <b>2nd Law:</b> Heat flow direction & entropy.";
-  } else if (ql.includes('exam') || ql.includes('pass') || ql.includes('tips')) {
-    reply = "<b>🎯 SBTE Exam Top Tips:</b><br>1. 70 marks ke paper mein 20 MCQ aate hain—last 5 years PYQs zaroor karein.<br>2. Har long answer mein neat pencil diagram banayein—is se 30% extra marks milte hain!";
   }
   document.getElementById(loadingId).innerHTML = reply;
   box.scrollTop = box.scrollHeight;
