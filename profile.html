@@ -4,66 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Profile</title>
-<link rel="stylesheet" href="css/app.css?v=15">
+<link rel="stylesheet" href="css/app.css?v=30">
 </head>
 <body>
 <div>
-<div class="top-header" style="display:flex; align-items:center; gap:14px;">
-<div id="avatarCircle" style="width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#fff; flex-shrink:0;">S</div>
-<div>
-<h1 id="profName" style="margin:0;">Student</h1>
-<p id="profMeta" style="margin:2px 0;">Branch • Semester</p>
-<p id="profEmail" style="font-size:11px; opacity:0.85;">student@email.com</p>
-</div>
-</div>
+  <div class="top-header" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div id="avatarCircle" style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#fff; flex-shrink:0;">S</div>
+      <div>
+        <h1 id="profName" style="margin:0; font-size:18px;">Student</h1>
+        <p id="profMeta" style="margin:2px 0;">Branch • Semester</p>
+        <p id="profEmail" style="font-size:11px; opacity:0.85;">student@email.com</p>
+      </div>
+    </div>
+    <button type="button" onclick="toggleEditProfile()" style="width:auto; padding:8px 13px; font-size:12px; background:rgba(255,255,255,0.22); margin:0; flex-shrink:0;">✏️ Edit</button>
+  </div>
 
-<div class="stat-grid">
-<div class="stat-box">
-<small>Enrolled Courses</small>
-<strong id="enrolledCount">1</strong>
-</div>
-<div class="stat-box">
-<small>Last Mock Score</small>
-<strong id="mockScore">Not Attempted</strong>
-</div>
-</div>
+  <div id="editProfileCard" class="clean-card hidden" style="border:2px solid #0A3D91;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">✏️ Edit Profile Details</h2>
+      <button type="button" onclick="toggleEditProfile()" style="width:28px; height:28px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; margin:0;">✕</button>
+    </div>
+    <input type="text" id="editName" placeholder="Full Name">
+    <select id="editBranch">
+      <option value="1st Year">1st Year (Group A & B)</option>
+      <option value="CSE">Computer Science (CSE)</option>
+      <option value="Civil">Civil Engineering</option>
+      <option value="Mechanical">Mechanical Engineering</option>
+      <option value="Electrical">Electrical Engineering</option>
+      <option value="Electronics">Electronics Engineering</option>
+    </select>
+    <select id="editSem">
+      <option value="1st Sem">1st Semester</option>
+      <option value="2nd Sem">2nd Semester</option>
+      <option value="3rd Sem">3rd Semester</option>
+      <option value="4th Sem">4th Semester</option>
+      <option value="5th Sem">5th Semester</option>
+      <option value="6th Sem">6th Semester</option>
+    </select>
+    <button type="button" id="saveProfBtn" onclick="saveProfileChanges()" style="margin:0;">💾 Save Changes</button>
+  </div>
 
-<div class="clean-card">
-<div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px;">
-<span>Semester Study Progress</span>
-<span style="color:#0A3D91;">65%</span>
-</div>
-<div style="width:100%; height:10px; background:#e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:14px;">
-<div style="width:65%; height:100%; background:linear-gradient(90deg,#0A3D91,#2563eb); border-radius:10px;"></div>
-</div>
-<button onclick="window.location.href='courses.html'" style="margin-bottom:0;">🎓 My Enrolled Batches →</button>
-</div>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <small>Enrolled Courses</small>
+      <strong id="enrolledCount">1</strong>
+    </div>
+    <div class="stat-box">
+      <small>Last Mock Score</small>
+      <strong id="mockScore">Not Attempted</strong>
+    </div>
+  </div>
 
-<div class="clean-card" style="background:#f8fafc; border:1px solid #e2e8f0;">
-<h3 style="font-size:13px; color:#475569;">ℹ️ Disclaimer</h3>
-<p style="font-size:12px; color:#64748b; margin-bottom:12px;">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
-<button onclick="logoutUser()" style="background:#dc2626; margin:0;">🚪 Logout from Account</button>
-</div>
+  <div class="clean-card">
+    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px;">
+      <span>Semester Study Progress</span>
+      <span style="color:#0A3D91;">65%</span>
+    </div>
+    <div style="width:100%; height:10px; background:#e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:14px;">
+      <div style="width:65%; height:100%; background:linear-gradient(90deg,#0A3D91,#2563eb); border-radius:10px;"></div>
+    </div>
+    <button type="button" onclick="window.location.href='courses.html'" style="margin-bottom:0;">🎓 My Enrolled Batches →</button>
+  </div>
+
+  <div class="clean-card" style="background:#f8fafc; border:1px solid #e2e8f0;">
+    <h3 style="font-size:13px; color:#475569;">ℹ️ Disclaimer</h3>
+    <p style="font-size:12px; color:#64748b; margin-bottom:12px;">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
+    <button type="button" onclick="logoutUser()" style="background:#dc2626; margin:0;">🚪 Logout from Account</button>
+  </div>
 </div>
 
 <nav>
-<a href="home.html"><span>🏠</span>Home</a>
-<a href="courses.html"><span>🎓</span>Courses</a>
-<a href="home.html"><span>📝</span>Tests</a>
-<a href="profile.html" class="active"><span>👤</span>Profile</a>
+  <a href="home.html"><span>🏠</span>Home</a>
+  <a href="courses.html"><span>🎓</span>Courses</a>
+  <a href="home.html"><span>📝</span>Tests</a>
+  <a href="profile.html" class="active"><span>👤</span>Profile</a>
 </nav>
 
+<script src="js/data.js?v=30"></script>
 <script>
-const s = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+let s = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!s) {
   window.location.href = 'index.html';
 } else {
+  renderProfileUI();
+}
+
+function renderProfileUI() {
   const n = s.name || 'Student';
   document.getElementById('avatarCircle').textContent = n.charAt(0).toUpperCase();
   document.getElementById('profName').textContent = n;
   document.getElementById('profMeta').textContent = `${s.branch || 'SBTE'} • ${s.sem || 'Semester'}`;
   document.getElementById('profEmail').textContent = s.email || '';
 }
+
+function toggleEditProfile() {
+  const card = document.getElementById('editProfileCard');
+  card.classList.toggle('hidden');
+  if (!card.classList.contains('hidden')) {
+    document.getElementById('editName').value = s.name || '';
+    document.getElementById('editBranch').value = s.branch || '1st Year';
+    document.getElementById('editSem').value = s.sem || '1st Sem';
+  }
+}
+
+async function saveProfileChanges() {
+  const btn = document.getElementById('saveProfBtn');
+  btn.textContent = 'Saving...';
+  s.name = document.getElementById('editName').value.trim() || s.name;
+  s.branch = document.getElementById('editBranch').value;
+  s.sem = document.getElementById('editSem').value;
+  localStorage.setItem('bdh_session', JSON.stringify(s));
+
+  try {
+    if (typeof SUPABASE_URL !== 'undefined' && s.email) {
+      await fetch(`${SUPABASE_URL}/rest/v1/students?email=eq.${encodeURIComponent(s.email)}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name: s.name, branch: s.branch, sem: s.sem })
+      });
+    }
+  } catch (err) {}
+
+  btn.textContent = '💾 Save Changes';
+  renderProfileUI();
+  toggleEditProfile();
+  alert('✅ Profile updated successfully!');
+}
+
 const unlocked = JSON.parse(localStorage.getItem('bdh_unlocked') || '[]');
 document.getElementById('enrolledCount').textContent = unlocked.length + 1;
 document.getElementById('mockScore').textContent = localStorage.getItem('bdh_last_score') || 'Not Attempted';
@@ -73,6 +144,6 @@ function logoutUser() {
   window.location.href = 'index.html';
 }
 </script>
-<script src="js/ai-helper.js?v=15"></script>
+<script src="js/ai-helper.js?v=30"></script>
 </body>
 </html>
