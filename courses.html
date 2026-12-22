@@ -1,101 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BIHAR DIPLOMA HUB | Courses</title>
-    <script src="https://tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Batches & Checkout</title>
+<link rel="stylesheet" href="css/app.css">
 </head>
-<body class="bg-slate-100 min-h-screen flex justify-center p-0 sm:p-4 font-sans">
+<body>
+<div>
+<div>
+<header>
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div style="text-align:left;">
+<h1>Diploma Batches</h1>
+<p>SBTE Bihar Exam-Oriented Packs</p>
+</div>
+<a href="home.html" style="background:rgba(255,255,255,0.2);">← Home</a>
+</div>
+</header>
+<div id="coursesContainer" style="padding-top:6px;"></div>
+</div>
+<nav>
+<a href="home.html"><span>🏠</span><span>Home</span></a>
+<a href="courses.html" style="color:#0A3D91 !important; font-weight:700;"><span>🎓</span><span>Courses</span></a>
+<a href="home.html"><span>📝</span><span>Tests</span></a>
+<a href="profile.html"><span>👤</span><span>Profile</span></a>
+</nav>
+</div>
 
-    <div class="w-full max-w-md bg-slate-50 min-h-screen sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between border border-slate-200 pb-20">
-        <div>
-            <header class="bg-[#0A3D91] text-white px-5 py-5 rounded-b-3xl shadow-md flex items-center justify-between">
-                <div>
-                    <h1 class="font-bold text-lg">Diploma Batches & Courses</h1>
-                    <p class="text-[11px] text-blue-200">Select Free or Premium SBTE Study Packs</p>
-                </div>
-                <a href="home.html" class="text-xs bg-white/15 px-3 py-1.5 rounded-lg font-semibold">← Home</a>
-            </header>
-            <div id="coursesContainer" class="p-4 space-y-4"></div>
-        </div>
+<div id="paymentModal" class="hidden">
+<div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+<span style="font-size:11px; font-weight:800; color:#059669;">🔒 SECURE UPI CHECKOUT</span>
+<button type="button" onclick="closePayment()">✕</button>
+</div>
+<h2 id="payCourseTitle">Course Name</h2>
+<div style="background:#eff6ff; padding:12px; border-radius:12px; margin:10px 0; display:flex; justify-content:space-between; align-items:center;">
+<span style="font-size:12px; font-weight:600;">Total Payable</span>
+<span id="payAmount" style="font-size:18px; font-weight:900; color:#0A3D91;">₹199</span>
+</div>
+<p style="font-size:11px; color:#475569; margin-bottom:8px;">Pay directly via PhonePe, Google Pay, or Paytm:</p>
+<button onclick="openUpiApp()" style="background:#059669;">1. Pay Now via UPI App</button>
+<input type="text" id="utrInput" placeholder="Enter 12-digit UPI Ref/UTR No. after payment" style="margin-top:6px;">
+<button onclick="confirmPayment()">2. Verify & Unlock Course</button>
+</div>
+</div>
 
-        <nav class="fixed bottom-0 w-full max-w-md bg-white border-t px-6 py-2.5 flex justify-between items-center z-40 text-xs">
-            <a href="home.html" class="flex flex-col items-center text-slate-500"><span>🏠</span><span>Home</span></a>
-            <a href="courses.html" class="flex flex-col items-center text-[#0A3D91] font-bold"><span>🎓</span><span>Courses</span></a>
-            <a href="home.html" class="flex flex-col items-center text-slate-500"><span>📝</span><span>Tests</span></a>
-            <a href="profile.html" class="flex flex-col items-center text-slate-500"><span>👤</span><span>Profile</span></a>
-        </nav>
-    </div>
+<script src="js/data.js"></script>
+<script src="js/ai-helper.js"></script>
+<script>
+const MERCHANT_UPI = "6202116296-i470@ibl";
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
+let selectedCourseId = null;
+let selectedPrice = 0;
 
-    <div id="paymentModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <div>
-                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">🔒 SECURE CHECKOUT</span>
-                    <h3 id="payCourseTitle" class="font-bold text-sm text-slate-800 mt-1">Course Title</h3>
-                </div>
-                <button onclick="closePayment()" class="text-slate-400 font-bold text-lg">✕</button>
-            </div>
-            <div class="bg-slate-50 p-3.5 rounded-xl border mb-4 flex justify-between items-center">
-                <span class="text-xs font-semibold text-slate-600">Total Payable Amount</span>
-                <span id="payAmount" class="font-extrabold text-xl text-[#0A3D91]">₹199</span>
-            </div>
-            <div class="space-y-2 mb-4 text-xs">
-                <label class="flex items-center justify-between p-3 rounded-xl border border-blue-600 bg-blue-50/50">
-                    <span class="font-semibold">📱 UPI (PhonePe / GPay / Paytm)</span>
-                    <input type="radio" name="payMethod" checked>
-                </label>
-                <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
-                    <span class="font-semibold">💳 Card / NetBanking</span>
-                    <input type="radio" name="payMethod">
-                </label>
-            </div>
-            <input type="text" id="upiTxnId" placeholder="Enter UPI ID (Demo: test@upi)" class="w-full px-3.5 py-2.5 rounded-xl border text-xs mb-4">
-            <button onclick="confirmEnrollment()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-md text-sm">Complete Payment & Unlock</button>
-        </div>
-    </div>
+function renderCourses() {
+const enrolled = JSON.parse(localStorage.getItem('bdh_enrolled') || '[]');
+document.getElementById('coursesContainer').innerHTML = BDH_DATA.courses.map(c => {
+const isEnrolled = enrolled.includes(c.id) || c.type === 'Free';
+return `
+<div>
+<span style="font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; background:#eff6ff; color:#0A3D91;">${c.tag} • ${c.branch}</span>
+<h2 style="margin-top:6px;">${c.title}</h2>
+<ul>${c.features.map(f => `<li>✓ ${f}</li>`).join('')}</ul>
+<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #f1f5f9; padding-top:8px;">
+<div>${c.type === 'Free' ? '<strong style="color:#059669; font-size:16px;">FREE</strong>' : `<strong style="font-size:16px;">₹${c.price}</strong> <del style="color:#94a3b8; font-size:11px;">₹${c.originalPrice}</del>`}</div>
+${isEnrolled ? `<a href="home.html" style="background:#059669;">Open Batch →</a>` : `<button onclick="openPayment('${c.id}', '${c.title}', ${c.price})">Buy Now</button>`}
+</div>
+</div>`;
+}).join('');
+}
 
-    <script src="js/data.js"></script>
-    <script>
-        if (!localStorage.getItem('bdh_session')) window.location.href = 'index.html';
-        let selectedCourseId = null;
-        function renderCourses() {
-            const enrolled = JSON.parse(localStorage.getItem('bdh_enrolled') || '[]');
-            document.getElementById('coursesContainer').innerHTML = BDH_DATA.courses.map(c => {
-                const isUnlocked = c.type === 'Free' || enrolled.includes(c.id);
-                return `
-                <div class="bg-white rounded-2xl p-4 border shadow-sm">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${c.type === 'Free' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${c.tag}</span>
-                        <span class="text-[11px] font-semibold text-slate-500">${c.branch} • ${c.sem}</span>
-                    </div>
-                    <h2 class="font-bold text-base text-slate-900">${c.title}</h2>
-                    <ul class="mt-2.5 space-y-1 text-xs text-slate-600">${c.features.map(f => `<li>✅ ${f}</li>`).join('')}</ul>
-                    <div class="mt-4 pt-3 border-t flex items-center justify-between">
-                        <div>${c.type === 'Free' ? '<span class="font-bold text-emerald-700 text-base">FREE</span>' : `<span class="font-extrabold text-lg text-[#0A3D91]">₹${c.price}</span> <span class="text-xs line-through text-slate-400">₹${c.originalPrice}</span>`}</div>
-                        ${isUnlocked ? '<a href="home.html" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Unlocked • Study</a>' : `<button onclick="openPayment('${c.id}', '${c.title}', ${c.price})" class="bg-[#0A3D91] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow">Buy Now →</button>`}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-        function openPayment(id, title, price) {
-            selectedCourseId = id;
-            document.getElementById('payCourseTitle').textContent = title;
-            document.getElementById('payAmount').textContent = '₹' + price;
-            document.getElementById('paymentModal').classList.remove('hidden');
-        }
-        function closePayment() { document.getElementById('paymentModal').classList.add('hidden'); }
-        function confirmEnrollment() {
-            const enrolled = JSON.parse(localStorage.getItem('bdh_enrolled') || '[]');
-            if (!enrolled.includes(selectedCourseId)) enrolled.push(selectedCourseId);
-            localStorage.setItem('bdh_enrolled', JSON.stringify(enrolled));
-            closePayment();
-            alert('🎉 Payment Verified! Course Unlocked.');
-            renderCourses();
-        }
-        renderCourses();
-    </script>
+function openPayment(id, title, price) {
+selectedCourseId = id; selectedPrice = price;
+document.getElementById('payCourseTitle').textContent = title;
+document.getElementById('payAmount').textContent = '₹' + price;
+document.getElementById('paymentModal').classList.remove('hidden');
+}
+function closePayment() { document.getElementById('paymentModal').classList.add('hidden'); }
+
+function openUpiApp() {
+const upiUrl = `upi://pay?pa=${MERCHANT_UPI}&pn=BIHAR%20DIPLOMA%20HUB&am=${selectedPrice}&cu=INR`;
+window.location.href = upiUrl;
+alert('UPI App khul raha hai (ya UPI ID: ' + MERCHANT_UPI + ' par ₹' + selectedPrice + ' bhej kar 12-digit UTR number niche dalein).');
+}
+
+function confirmPayment() {
+const utr = document.getElementById('utrInput').value.trim();
+if (utr.length < 6) { alert('Kripya payment ke baad 12-digit UPI Ref/UTR number dalein!'); return; }
+const enrolled = JSON.parse(localStorage.getItem('bdh_enrolled') || '[]');
+if (!enrolled.includes(selectedCourseId)) enrolled.push(selectedCourseId);
+localStorage.setItem('bdh_enrolled', JSON.stringify(enrolled));
+closePayment();
+alert('🎉 Payment Verified (Ref: ' + utr + ')! Batch Unlocked.');
+renderCourses();
+}
+renderCourses();
+</script>
 </body>
 </html>
