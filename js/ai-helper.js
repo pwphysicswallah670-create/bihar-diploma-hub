@@ -1,20 +1,31 @@
 const GROQ_API_KEY = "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";
 
+function openBDHAI() {
+  const m = document.getElementById('aiModal');
+  if (m) m.style.setProperty('display', 'flex', 'important');
+}
+
+function closeBDHAI() {
+  const m = document.getElementById('aiModal');
+  if (m) m.style.setProperty('display', 'none', 'important');
+}
+
 (function initBDHAIAssistant() {
   const btn = document.createElement('button');
   btn.id = 'aiSideBtn';
   btn.innerHTML = '🤖<span>AI</span>';
-  btn.onclick = () => document.getElementById('aiModal').classList.remove('hidden');
+  btn.onclick = openBDHAI;
   document.body.appendChild(btn);
 
   const modal = document.createElement('div');
   modal.id = 'aiModal';
-  modal.className = 'hidden';
+  modal.style.setProperty('display', 'none', 'important');
+  modal.onclick = (e) => { if (e.target === modal) closeBDHAI(); };
   modal.innerHTML = `
-  <div>
+  <div style="position:relative;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-      <h2>🤖 BDH AI Tutor & Help Center</h2>
-      <button type="button" onclick="document.getElementById('aiModal').classList.add('hidden')">✕</button>
+      <h2 style="margin:0;">🤖 BDH AI Tutor & Help Center</h2>
+      <button type="button" onclick="closeBDHAI()" style="width:32px; height:32px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; font-weight:bold; font-size:15px;">✕</button>
     </div>
     <div style="margin-bottom:6px;">
       <button type="button" class="quick-chip" onclick="quickAsk('Course payment kaise kare?')">💳 Payment Help</button>
@@ -24,12 +35,12 @@ const GROQ_API_KEY = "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";
     <div id="aiChatBox" style="height:220px; overflow-y:auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:10px; margin-bottom:8px;">
       <div class="chat-ai">Namaste! Main <b>BDH AI Assistant & Help Center</b> hoon.<br>• <b>Study Doubt:</b> Text likhein, Mic (🎤) se bolein, ya Question Photo (📷) bhejein.<br>• <b>App Help:</b> Payment, Course Unlock, PDF Download, ya Test se judi koi bhi query poochein!</div>
     </div>
-    <div id="imgPreviewBox" class="hidden" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; background:#eff6ff; padding:6px 10px; border-radius:10px; font-size:11px;">
+    <div id="imgPreviewBox" style="display:none; margin-bottom:8px; align-items:center; justify-content:space-between; background:#eff6ff; padding:6px 10px; border-radius:10px; font-size:11px;">
       <span id="imgFileName">📷 Photo attached</span>
       <button type="button" onclick="clearAIImage()" style="padding:2px 8px; background:#fee2e2; color:#b91c1c;">Remove</button>
     </div>
     <div style="display:flex; gap:6px; align-items:center;">
-      <input type="file" id="aiImageInput" accept="image/*" class="hidden" onchange="handleAIImage(event)">
+      <input type="file" id="aiImageInput" accept="image/*" style="display:none;" onchange="handleAIImage(event)">
       <button type="button" class="ai-tool-btn" onclick="document.getElementById('aiImageInput').click()" title="Upload Photo">📷</button>
       <button type="button" id="aiMicBtn" class="ai-tool-btn" onclick="startAIVoice()" title="Speak">🎤</button>
       <input type="text" id="aiInput" placeholder="Ask study doubt or app help..." style="margin:0;">
@@ -51,13 +62,13 @@ function handleAIImage(e) {
   if (!file) return;
   attachedFile = file;
   document.getElementById('imgFileName').textContent = '📷 ' + file.name.slice(0, 22);
-  document.getElementById('imgPreviewBox').classList.remove('hidden');
+  document.getElementById('imgPreviewBox').style.display = 'flex';
 }
 
 function clearAIImage() {
   attachedFile = null;
   document.getElementById('aiImageInput').value = '';
-  document.getElementById('imgPreviewBox').classList.add('hidden');
+  document.getElementById('imgPreviewBox').style.display = 'none';
 }
 
 function startAIVoice() {
