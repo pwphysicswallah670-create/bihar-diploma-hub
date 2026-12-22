@@ -53,7 +53,7 @@ const BDH_DATA = {
 async function fetchLiveMaterials() {
     try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+            headers: { "apikey": SUPABASE_KEY }
         });
         if (!res.ok) return BDH_DATA.materials;
         const liveRows = await res.json();
