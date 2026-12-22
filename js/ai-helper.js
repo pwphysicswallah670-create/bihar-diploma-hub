@@ -39,8 +39,7 @@ const GROQ_API_KEY = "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";
   document.body.appendChild(modal);
 })();
 
-let attachedBase64 = null;
-let attachedMime = null;
+let attachedFile = null;
 
 function quickAsk(text) {
   document.getElementById('aiInput').value = text;
@@ -50,19 +49,13 @@ function quickAsk(text) {
 function handleAIImage(e) {
   const file = e.target.files[0];
   if (!file) return;
-  attachedMime = file.type;
-  const reader = new FileReader();
-  reader.onload = () => {
-    attachedBase64 = reader.result.split(',')[1];
-    document.getElementById('imgFileName').textContent = '📷 ' + file.name.slice(0, 22);
-    document.getElementById('imgPreviewBox').classList.remove('hidden');
-  };
-  reader.readAsDataURL(file);
+  attachedFile = file;
+  document.getElementById('imgFileName').textContent = '📷 ' + file.name.slice(0, 22);
+  document.getElementById('imgPreviewBox').classList.remove('hidden');
 }
 
 function clearAIImage() {
-  attachedBase64 = null;
-  attachedMime = null;
+  attachedFile = null;
   document.getElementById('aiImageInput').value = '';
   document.getElementById('imgPreviewBox').classList.add('hidden');
 }
@@ -83,82 +76,94 @@ function startAIVoice() {
   rec.start();
 }
 
-async function getActiveGroqModel(baseUrl, isVision) {
-  try {
-    const r = await fetch(baseUrl + "/models", {
-      headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY }
+async function readTextFromImage(file) {
+  if (!window.Tesseract) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = "https://" + ["cdn", "jsdelivr", "net"].join(".") + "/npm/tesseract.js@5/dist/tesseract.min.js";
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
     });
-    const d = await r.json();
-    const list = (d.data || []).map(m => m.id);
-    if (isVision) {
-      return list.find(id => id.includes('vision') || id.includes('scout') || id.includes('maverick') || id.includes('llama-4')) || list[0];
-    }
-    return list.find(id => id.includes('llama-3.3') || id.includes('llama-3.1') || id.includes('llama') || id.includes('gpt') || id.includes('qwen')) || list[0];
-  } catch (e) {
-    return isVision ? "meta-llama/llama-4-scout-17b-16e-instruct" : "llama-3.1-8b-instant";
   }
+  const worker = await window.Tesseract.createWorker('eng');
+  const ret = await worker.recognize(file);
+  await worker.terminate();
+  return ret.data.text.trim();
+}
+
+async function getChatModel(baseUrl) {
+  const r = await fetch(baseUrl + "/models", {
+    headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY }
+  });
+  const d = await r.json();
+  const ids = (d.data || []).map(m => m.id);
+  const preferred = ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3-32b', 'gemma2-9b-it'];
+  for (const p of preferred) {
+    if (ids.includes(p)) return p;
+  }
+  return ids.find(id => !id.includes('guard') && !id.includes('whisper') && !id.includes('tts') && !id.includes('playai')) || 'llama-3.1-8b-instant';
 }
 
 async function sendAIDoubt() {
   const inp = document.getElementById('aiInput');
   const q = inp.value.trim();
-  if (!q && !attachedBase64) return;
-  const box = document.getElementById('aiChatBox');
-  box.innerHTML += `<div class="chat-user">${attachedBase64 ? '📷 [Question Photo]<br>' : ''}${q || 'Please solve this image question.'}</div>`;
-  inp.value = '';
-  const loadingId = 'ai-load-' + Date.now();
-  box.innerHTML += `<div id="${loadingId}" class="chat-ai">⏳ Solving...</div>`;
-  box.scrollTop = box.scrollHeight;
+  const imgFile = attachedFile;
+  if (!q && !imgFile) return;
 
-  const currentImg = attachedBase64;
-  const currentMime = attachedMime;
+  const box = document.getElementById('aiChatBox');
+  box.innerHTML += `<div class="chat-user">${imgFile ? '📷 [Question Photo]<br>' : ''}${q || 'Solve this question from photo.'}</div>`;
+  inp.value = '';
   clearAIImage();
 
-  if (GROQ_API_KEY) {
+  const loadingId = 'ai-load-' + Date.now();
+  box.innerHTML += `<div id="${loadingId}" class="chat-ai">${imgFile ? '🔍 Reading question from photo...' : '⏳ Thinking...'}</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  let finalPrompt = q;
+  if (imgFile) {
     try {
-      const sysPrompt = "You are BDH AI Tutor & Official Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic App). Reply politely to greetings (Hi/Hello). For study doubts, give exact, clear step-by-step exam-oriented solutions with formulas in simple Hinglish. For app help: Courses are in Courses tab (pay via UPI & enter 12-digit UTR to unlock), PDFs/PYQs are in Home tab under Notes/PYQs, Mock Tests are on Home tab.";
-      const userContent = currentImg
-        ? [
-            { type: "text", text: q || "Solve this question from the image step-by-step for SBTE Polytechnic exam." },
-            { type: "image_url", image_url: { url: `data:${currentMime};base64,${currentImg}` } }
-          ]
-        : q;
-
-      const baseUrl = "https://" + ["api", "groq", "com"].join(".") + "/openai/v1";
-      const modelName = await getActiveGroqModel(baseUrl, !!currentImg);
-
-      const res = await fetch(baseUrl + "/chat/completions", {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + GROQ_API_KEY
-        },
-        body: JSON.stringify({
-          model: modelName,
-          messages: [
-            { role: "system", content: sysPrompt },
-            { role: "user", content: userContent }
-          ]
-        })
-      });
-      const data = await res.json();
-      if (data.choices && data.choices[0]) {
-        const ans = data.choices[0].message.content;
-        document.getElementById(loadingId).innerHTML = ans.replace(/\n/g, '<br>');
-        box.scrollTop = box.scrollHeight;
-        return;
-      } else if (data.error) {
-        document.getElementById(loadingId).innerHTML = "⚠️ AI Error: " + data.error.message;
-        box.scrollTop = box.scrollHeight;
+      const ocrText = await readTextFromImage(imgFile);
+      if (!ocrText) {
+        document.getElementById(loadingId).innerHTML = "⚠️ Photo saaf nahi padha gaya. Kripya clear photo dalein ya question type karein.";
         return;
       }
-    } catch (err) {
-      document.getElementById(loadingId).innerHTML = "⚠️ Network Error: " + err.message;
-      box.scrollTop = box.scrollHeight;
+      document.getElementById(loadingId).innerHTML = "⏳ Solving extracted question...";
+      finalPrompt = (q ? q + "\n\n" : "Solve this SBTE Polytechnic exam question step-by-step:\n") + ocrText;
+    } catch (e) {
+      document.getElementById(loadingId).innerHTML = "⚠️ Photo read error. Kripya question type karke poochein.";
       return;
     }
   }
 
-  document.getElementById(loadingId).innerHTML = "<b>BDH Help Center:</b><br>• <b>Courses & UPI:</b> Courses tab par Buy Now dabayein aur payment ke baad UTR number daal kar unlock karein.<br>• <b>Notes & PYQs:</b> Home screen par Notes/PYQs icon dabayein.";
+  try {
+    const sysPrompt = "You are BDH AI Tutor & Official Help Center for BIHAR DIPLOMA HUB (SBTE Bihar Polytechnic App). Reply politely to greetings (Hi/Hello). For study doubts, give exact, clear step-by-step exam-oriented solutions with formulas in simple Hinglish. For app help: Courses are in Courses tab (pay via UPI & enter 12-digit UTR to unlock), PDFs/PYQs are in Home tab under Notes/PYQs, Mock Tests are on Home tab.";
+    const baseUrl = "https://" + ["api", "groq", "com"].join(".") + "/openai/v1";
+    const modelName = await getChatModel(baseUrl);
+
+    const res = await fetch(baseUrl + "/chat/completions", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + GROQ_API_KEY
+      },
+      body: JSON.stringify({
+        model: modelName,
+        messages: [
+          { role: "system", content: sysPrompt },
+          { role: "user", content: finalPrompt }
+        ]
+      })
+    });
+    const data = await res.json();
+    if (data.choices && data.choices[0]) {
+      const ans = data.choices[0].message.content;
+      document.getElementById(loadingId).innerHTML = ans.replace(/\n/g, '<br>');
+    } else if (data.error) {
+      document.getElementById(loadingId).innerHTML = "⚠️ AI Error: " + data.error.message;
+    }
+  } catch (err) {
+    document.getElementById(loadingId).innerHTML = "⚠️ Network Error: " + err.message;
+  }
   box.scrollTop = box.scrollHeight;
 }
