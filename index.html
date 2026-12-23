@@ -3,155 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | SBTE Portal</title>
-<link rel="stylesheet" href="css/app.css?v=20">
+<title>BIHAR DIPLOMA HUB - SBTE Bihar Polytechnic Notes, PYQs & Mock Tests</title>
+<meta name="description" content="Official digital learning portal for SBTE Bihar Polytechnic students. Access semester-wise handwritten notes, 5-year PYQs, VVI guess papers, video lectures, and AI study tutor.">
+<meta property="og:site_name" content="BIHAR DIPLOMA HUB">
+<meta property="og:title" content="BIHAR DIPLOMA HUB - SBTE Bihar Polytechnic Portal">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-</head>
-<body>
-<div>
-<div>
-<p>Welcome To</p>
-<h1>BIHAR DIPLOMA HUB</h1>
-<p>SBTE Bihar Polytechnic Digital Learning App</p>
-<p style="font-size:14px; font-weight:700; margin-top:4px;">BDH SBTE Portal</p>
-</div>
-<div id="authAlert" class="hidden"></div>
-<div id="welcomeButtons">
-<h2>Start Your SBTE Preparation</h2>
-<p style="margin-bottom:14px; color:#475569;">Access Semester Notes, PYQs, Video Lectures & Mock Tests in one app.</p>
-<button onclick="showForm('login')">Student Login</button>
-<button onclick="showForm('register')">Create New Account</button>
-</div>
-<form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
-<h2>Student Login</h2>
-<button type="button" onclick="showWelcome()" style="margin-bottom:12px;">← Back</button>
-<input type="email" id="loginEmail" required placeholder="Email Address">
-<input type="password" id="loginPass" required placeholder="Password">
-<button type="submit" id="loginBtn">Login Securely</button>
-</form>
-<form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-<h2>Student Registration</h2>
-<button type="button" onclick="showWelcome()" style="margin-bottom:12px;">← Back</button>
-<input type="text" id="regName" required placeholder="Full Name">
-<input type="email" id="regEmail" required placeholder="Email Address">
-<select id="regBranch">
-<option value="1st Year">1st Year (Group A & B)</option>
-<option value="CSE">Computer Science (CSE)</option>
-<option value="Civil">Civil Engineering</option>
-<option value="Mechanical">Mechanical Engineering</option>
-<option value="Electrical">Electrical Engineering</option>
-<option value="Electronics">Electronics Engineering</option>
-</select>
-<select id="regSem">
-<option value="1st Sem">1st Semester</option>
-<option value="2nd Sem">2nd Semester</option>
-<option value="3rd Sem">3rd Semester</option>
-<option value="4th Sem">4th Semester</option>
-<option value="5th Sem">5th Semester</option>
-<option value="6th Sem">6th Semester</option>
-</select>
-<input type="password" id="regPass" required placeholder="Create Password">
-<button type="submit" id="regBtn">Register & Enter App</button>
-</form>
-<div style="text-align:center; padding:12px; font-size:11px; color:#64748b;">
-SBTE Bihar Exam Oriented • <a href="admin.html" style="color:#0A3D91; font-weight:700;">Admin CMS</a>
-</div>
-</div>
-<script src="js/data.js?v=20"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0A3D91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/app.css?v=41">
+
 <script>
-if (localStorage.getItem('bdh_session')) {
+  (function () {
+    const baseUrl = window.location.origin + '/';
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = baseUrl;
+    document.head.appendChild(canonical);
+
+    const ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    ogUrl.content = baseUrl;
+    document.head.appendChild(ogUrl);
+
+    const schema = document.createElement('script');
+    schema.type = 'application/ld+json';
+    schema.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "BIHAR DIPLOMA HUB",
+      "alternateName": ["BDH SBTE", "Bihar Polytechnic Hub"],
+      "url": baseUrl
+    });
+    document.head.appendChild(schema);
+  })();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</head>
+<body style="background:linear-gradient(135deg,#0A3D91 0%,#1E3A8A 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;">
+
+<div class="clean-card" style="width:100%; max-width:400px; margin:0; padding:24px 20px; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+  <div style="text-align:center; margin-bottom:18px;">
+    <img src="icon.png" alt="BIHAR DIPLOMA HUB" style="width:74px; height:74px; border-radius:18px; box-shadow:0 6px 16px rgba(10,61,145,0.25); margin-bottom:10px;">
+    <h1 style="margin:0; font-size:20px; color:#0f172a; font-weight:800; letter-spacing:0.3px;">BIHAR DIPLOMA HUB</h1>
+    <p style="margin:4px 0 0; font-size:12px; color:#64748b; font-weight:600;">SBTE Bihar Polytechnic Digital Portal</p>
+  </div>
+
+  <div style="display:flex; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
+    <button type="button" id="tabLogin" onclick="switchAuthTab('login')" style="flex:1; margin:0; padding:9px; border-radius:9px; font-size:13px; font-weight:700; background:#0A3D91; color:#fff;">Student Login</button>
+    <button type="button" id="tabReg" onclick="switchAuthTab('register')" style="flex:1; margin:0; padding:9px; border-radius:9px; font-size:13px; font-weight:700; background:transparent; color:#475569;">New Registration</button>
+  </div>
+
+  <div id="authAlert" style="display:none; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:600; margin-bottom:12px;"></div>
+
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <label style="font-size:12px; font-weight:700; color:#334155;">Email ID</label>
+    <input type="email" id="loginEmail" required placeholder="Enter your email" style="margin:4px 0 12px;">
+
+    <label style="font-size:12px; font-weight:700; color:#334155;">Password</label>
+    <input type="password" id="loginPass" required placeholder="Enter your password" style="margin:4px 0 16px;">
+
+    <button type="submit" id="loginBtn" style="margin:0; background:#0A3D91; font-size:14px;">Login to Portal →</button>
+  </form>
+
+  <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+    <label style="font-size:12px; font-weight:700; color:#334155;">Full Name</label>
+    <input type="text" id="regName" required placeholder="Enter student full name" style="margin:4px 0 10px;">
+
+    <label style="font-size:12px; font-weight:700; color:#334155;">Email ID</label>
+    <input type="email" id="regEmail" required placeholder="Enter active email" style="margin:4px 0 10px;">
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+      <div>
+        <label style="font-size:12px; font-weight:700; color:#334155;">Branch</label>
+        <select id="regBranch" required style="margin:4px 0 0;">
+          <option value="CSE">Computer Science (CSE)</option>
+          <option value="Civil">Civil Engineering</option>
+          <option value="Electrical">Electrical Engineering</option>
+          <option value="Mechanical">Mechanical Engineering</option>
+          <option value="Electronics">Electronics (ECE)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; font-weight:700; color:#334155;">Semester</label>
+        <select id="regSem" required style="margin:4px 0 0;">
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+          <option value="3rd Sem">3rd Semester</option>
+          <option value="4th Sem">4th Semester</option>
+          <option value="5th Sem">5th Semester</option>
+          <option value="6th Sem">6th Semester</option>
+        </select>
+      </div>
+    </div>
+
+    <label style="font-size:12px; font-weight:700; color:#334155;">Create Password</label>
+    <input type="password" id="regPass" required minlength="6" placeholder="Minimum 6 characters" style="margin:4px 0 14px;">
+
+    <button type="submit" id="regBtn" style="margin:0; background:#0A3D91; font-size:14px;">Create Student Account →</button>
+  </form>
+
+  <p style="text-align:center; font-size:11px; color:#94a3b8; margin:16px 0 0;">© 2026 BIHAR DIPLOMA HUB • SBTE Bihar</p>
+</div>
+
+<script src="js/data.js?v=41"></script>
+<script>
+const existingSession = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (existingSession && existingSession.email) {
   window.location.href = 'home.html';
 }
-function showAlert(msg, ok) {
-  const a = document.getElementById('authAlert');
-  a.textContent = msg;
-  a.style.background = ok ? '#dcfce7' : '#fee2e2';
-  a.style.color = ok ? '#166534' : '#b91c1c';
-  a.classList.remove('hidden');
+
+function showMsg(text, isError) {
+  const box = document.getElementById('authAlert');
+  box.style.display = 'block';
+  box.style.background = isError ? '#fee2e2' : '#dcfce7';
+  box.style.color = isError ? '#b91c1c' : '#15803d';
+  box.textContent = text;
 }
-function showWelcome() {
-  document.getElementById('authAlert').classList.add('hidden');
-  document.getElementById('welcomeButtons').classList.remove('hidden');
-  document.getElementById('loginForm').classList.add('hidden');
-  document.getElementById('registerForm').classList.add('hidden');
+
+function switchAuthTab(tab) {
+  document.getElementById('authAlert').style.display = 'none';
+  if (tab === 'login') {
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('tabLogin').style.background = '#0A3D91';
+    document.getElementById('tabLogin').style.color = '#fff';
+    document.getElementById('tabReg').style.background = 'transparent';
+    document.getElementById('tabReg').style.color = '#475569';
+  } else {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'block';
+    document.getElementById('tabReg').style.background = '#0A3D91';
+    document.getElementById('tabReg').style.color = '#fff';
+    document.getElementById('tabLogin').style.background = 'transparent';
+    document.getElementById('tabLogin').style.color = '#475569';
+  }
 }
-function showForm(t) {
-  document.getElementById('authAlert').classList.add('hidden');
-  document.getElementById('welcomeButtons').classList.add('hidden');
-  document.getElementById('loginForm').classList.toggle('hidden', t !== 'login');
-  document.getElementById('registerForm').classList.toggle('hidden', t !== 'register');
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Checking...';
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+
+  try {
+    const user = await loginStudent(email, pass);
+    if (user) {
+      localStorage.setItem('bdh_session', JSON.stringify(user));
+      window.location.href = 'home.html';
+    } else {
+      showMsg('Invalid email or password. Please check and try again.', true);
+    }
+  } catch (err) {
+    showMsg('Connection error. Please try again.', true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Login to Portal →';
 }
+
 async function handleRegister(e) {
   e.preventDefault();
   const btn = document.getElementById('regBtn');
+  btn.disabled = true;
   btn.textContent = 'Creating Account...';
-  const user = {
+
+  const payload = {
     name: document.getElementById('regName').value.trim(),
     email: document.getElementById('regEmail').value.trim().toLowerCase(),
     branch: document.getElementById('regBranch').value,
     sem: document.getElementById('regSem').value,
     password: document.getElementById('regPass').value
   };
+
   try {
-    await fetch(`${SUPABASE_URL}/rest/v1/students`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify(user)
-    });
-  } catch (err) {}
-  localStorage.setItem('bdh_session', JSON.stringify(user));
-  showAlert('Account Ready! Entering App...', true);
-  setTimeout(() => window.location.href = 'home.html', 400);
-}
-async function handleLogin(e) {
-  e.preventDefault();
-  const btn = document.getElementById('loginBtn');
-  btn.textContent = 'Logging in...';
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-  const pass = document.getElementById('loginPass').value;
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/students?email=eq.${encodeURIComponent(email)}&select=*`, {
-      headers: { 'apikey': SUPABASE_KEY }
-    });
-    const rows = await res.json();
-    if (Array.isArray(rows) && rows.length > 0) {
-      localStorage.setItem('bdh_session', JSON.stringify(rows[0]));
-      showAlert('Login successful! Entering App...', true);
-      setTimeout(() => window.location.href = 'home.html', 400);
-      return;
+    const res = await registerStudent(payload);
+    if (res && res.success) {
+      localStorage.setItem('bdh_session', JSON.stringify(res.user || payload));
+      showMsg('Account created! Opening portal...', false);
+      setTimeout(() => { window.location.href = 'home.html'; }, 600);
+    } else {
+      showMsg((res && res.message) || 'Email already registered or error occurred.', true);
     }
-    const autoUser = {
-      name: email.split('@')[0],
-      email: email,
-      branch: '1st Year',
-      sem: '1st Sem',
-      password: pass
-    };
-    await fetch(`${SUPABASE_URL}/rest/v1/students`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify(autoUser)
-    });
-    localStorage.setItem('bdh_session', JSON.stringify(autoUser));
-    showAlert('Login successful! Entering App...', true);
-    setTimeout(() => window.location.href = 'home.html', 400);
   } catch (err) {
-    const fallbackUser = { name: email.split('@')[0], email: email, branch: '1st Year', sem: '1st Sem' };
-    localStorage.setItem('bdh_session', JSON.stringify(fallbackUser));
-    window.location.href = 'home.html';
+    showMsg('Registration failed. Please try again.', true);
   }
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+  btn.disabled = false;
+  btn.textContent = 'Create Student Account →';
 }
 </script>
 </body>
