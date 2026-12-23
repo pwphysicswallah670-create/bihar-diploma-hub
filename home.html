@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0A3D91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=38">
+<link rel="stylesheet" href="css/app.css?v=42">
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -24,7 +24,7 @@
   <div class="top-header">
     <p id="greetMeta" style="font-size:12px; opacity:0.9; margin:0;">Hello, SBTE Student</p>
     <h1 id="greetName" style="margin:2px 0 12px; font-size:20px;">Student</h1>
-    <input type="text" id="searchInput" onkeyup="filterMaterials()" placeholder="🔍 Search Notes, PYQs, Subjects..." style="margin:0; background:#fff; color:#0f172a; border:none;">
+    <input type="text" id="searchInput" onkeyup="filterMaterials()" placeholder="🔍 Search Notes, PYQs, Subjects..." style="margin:0; border:none;">
   </div>
 
   <div class="clean-card" style="background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border:none;">
@@ -40,7 +40,7 @@
       <div style="font-size:22px;">📘</div>
       <div style="font-size:11px; font-weight:700; margin-top:4px;">Notes</div>
     </div>
-    <div class="clean-card" onclick="filterByType('PYQ')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+    <div class="clean-card" onclick="filterByType('PYQs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
       <div style="font-size:22px;">📄</div>
       <div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div>
     </div>
@@ -48,11 +48,11 @@
       <div style="font-size:22px;">⭐</div>
       <div style="font-size:11px; font-weight:700; margin-top:4px;">VVI Ques</div>
     </div>
-    <div class="clean-card" onclick="filterByType('Lecture')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+    <div class="clean-card" onclick="filterByType('Videos')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
       <div style="font-size:22px;">▶️</div>
       <div style="font-size:11px; font-weight:700; margin-top:4px;">Lectures</div>
     </div>
-    <div class="clean-card" onclick="filterByType('EBook')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+    <div class="clean-card" onclick="filterByType('E-Books')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
       <div style="font-size:22px;">📚</div>
       <div style="font-size:11px; font-weight:700; margin-top:4px;">E-Books</div>
     </div>
@@ -79,7 +79,7 @@
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 
-<script src="js/data.js?v=38"></script>
+<script src="js/data.js?v=42"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) {
@@ -92,7 +92,42 @@ if (!session) {
 let allMaterials = [];
 let activeType = 'All';
 
+function normalizeCat(cat) {
+  const c = (cat || '').toLowerCase();
+  if (c.includes('pyq')) return 'PYQs';
+  if (c.includes('vvi')) return 'VVI';
+  if (c.includes('video') || c.includes('lecture')) return 'Videos';
+  if (c.includes('book')) return 'E-Books';
+  return 'Notes';
+}
+
+function openSafeMaterial(rawUrl) {
+  let clean = (rawUrl || '').trim();
+  if (!clean || clean === '#') {
+    alert('Link not added yet by Admin.');
+    return;
+  }
+  if (!/^https?:\/\//i.test(clean)) {
+    clean = 'https://' + clean;
+  }
+  window.open(clean, '_blank', 'noopener');
+}
+
 async function loadHomeMaterials() {
+  try {
+    if (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_KEY) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+      });
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        allMaterials = rows;
+        renderMaterials();
+        return;
+      }
+    }
+  } catch (e) {}
+
   allMaterials = await fetchMaterials();
   renderMaterials();
 }
@@ -109,31 +144,42 @@ function filterMaterials() {
 function renderMaterials() {
   const q = (document.getElementById('searchInput').value || '').toLowerCase();
   const list = document.getElementById('materialsList');
+  const userBranch = (session && session.branch ? session.branch : '').toLowerCase();
+
   const filtered = allMaterials.filter(m => {
-    const matchType = (activeType === 'All' || (m.type || '').toLowerCase() === activeType.toLowerCase());
-    const matchSearch = !q || (m.title || '').toLowerCase().includes(q) || (m.subject || '').toLowerCase().includes(q);
-    return matchType && matchSearch;
+    const itemCat = normalizeCat(m.category || m.type);
+    const matchType = (activeType === 'All') || (itemCat === activeType);
+
+    const itemBranch = (m.branch || 'All').toLowerCase();
+    const matchBranch = !userBranch || itemBranch === 'all' || itemBranch === '1st year' || itemBranch.includes(userBranch) || userBranch.includes(itemBranch);
+
+    const matchSearch = !q || (m.title || '').toLowerCase().includes(q) || (m.branch || '').toLowerCase().includes(q) || (m.sem || '').toLowerCase().includes(q);
+    return matchType && matchBranch && matchSearch;
   });
 
   if (filtered.length === 0) {
-    list.innerHTML = `<div class="clean-card" style="text-align:center; color:#64748b; font-size:13px;">No materials found for "${activeType}". Tap "Show All".</div>`;
+    list.innerHTML = `<div class="clean-card" style="text-align:center; color:#64748b; font-size:13px;">No ${activeType === 'All' ? '' : activeType + ' '}materials uploaded yet for <b>${session.branch || 'your branch'}</b>.</div>`;
     return;
   }
 
-  list.innerHTML = filtered.map(m => `
-    <div class="clean-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-        <span style="font-size:10px; font-weight:800; color:#0A3D91; background:#dbeafe; padding:2px 8px; border-radius:6px;">${m.type || 'Notes'} • ${m.branch || 'All'} • ${m.sem || 'All'}</span>
+  list.innerHTML = filtered.map(m => {
+    const catLabel = normalizeCat(m.category || m.type);
+    const finalLink = (m.link || m.url || '').replace(/'/g, "\\'");
+    return `
+      <div class="clean-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <span style="font-size:10px; font-weight:800; color:#0A3D91; background:#dbeafe; padding:2px 8px; border-radius:6px;">${catLabel} • ${m.branch || 'SBTE'} • ${m.sem || 'All Sem'}</span>
+        </div>
+        <h3 style="margin:6px 0 3px; font-size:14px; color:#0f172a;">${m.title}</h3>
+        <p style="margin:0 0 10px; font-size:12px; color:#64748b;">SBTE Bihar Official Study Resource</p>
+        <button type="button" onclick="openSafeMaterial('${finalLink}')" style="margin:0; padding:9px; font-size:12px;">Open Material ↗</button>
       </div>
-      <h3 style="margin:6px 0 3px; font-size:14px; color:#0f172a;">${m.title}</h3>
-      <p style="margin:0 0 10px; font-size:12px; color:#64748b;">${m.subject || 'SBTE Bihar Study Material'}</p>
-      <button type="button" onclick="window.open('${m.url}', '_blank')" style="margin:0; padding:9px; font-size:12px;">Open Material ↗</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 loadHomeMaterials();
 </script>
-<script src="js/ai-helper.js?v=38"></script>
+<script src="js/ai-helper.js?v=42"></script>
 </body>
 </html>
