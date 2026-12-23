@@ -7,43 +7,24 @@
   <script>
     async function getApkSha(e) {
       const out = document.getElementById('out');
-      out.value = 'Checking APK signature...';
+      out.value = 'Extracting SHA-256...';
       const buf = await e.target.files[0].arrayBuffer();
-      const view = new DataView(buf);
       const bytes = new Uint8Array(buf);
-      let eocd = -1;
-      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-      }
-      let pos = view.getUint32(eocd + 16, true);
-      const total = view.getUint16(eocd + 10, true);
-      for (let n = 0; n < total; n++) {
-        if (view.getUint32(pos, true) !== 0x02014b50) break;
-        const nameLen = view.getUint16(pos + 28, true);
-        const extraLen = view.getUint16(pos + 30, true);
-        const commLen = view.getUint16(pos + 32, true);
-        const compSize = view.getUint32(pos + 20, true);
-        const localOff = view.getUint32(pos + 42, true);
-        const name = new TextDecoder().decode(bytes.slice(pos + 46, pos + 46 + nameLen));
-        if (/META-INF\/.*\.(RSA|DSA|EC)$/i.test(name)) {
-          const lNameLen = view.getUint16(localOff + 26, true);
-          const lExtraLen = view.getUint16(localOff + 28, true);
-          const dataStart = localOff + 30 + lNameLen + lExtraLen;
-          const certData = bytes.slice(dataStart, dataStart + compSize);
-          for (let j = 0; j < certData.length - 4; j++) {
-            if (certData[j] === 0x30 && certData[j+1] === 0x82) {
-              const certLen = ((certData[j+2] << 8) | certData[j+3]) + 4;
-              if (j + certLen <= certData.length) {
-                const hash = await crypto.subtle.digest('SHA-256', certData.slice(j, j + certLen));
-                const hex = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
-                if (hex.length === 95) { out.value = hex; return; }
-              }
+      for (let j = 0; j < bytes.length - 10; j++) {
+        if (bytes[j] === 0x30 && bytes[j+1] === 0x82) {
+          const certLen = ((bytes[j+2] << 8) | bytes[j+3]) + 4;
+          if (certLen > 400 && certLen < 2500 && j + certLen <= bytes.length) {
+            const slice = bytes.slice(j, j + certLen);
+            const str = new TextDecoder('latin1').decode(slice);
+            if (str.includes('BIHAR DIPLOMA HUB') || str.includes('BDH SBTE')) {
+              const hash = await crypto.subtle.digest('SHA-256', slice);
+              out.value = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
+              return;
             }
           }
         }
-        pos += 46 + nameLen + extraLen + commLen;
       }
-      out.value = 'V2 signed APK - Play Store par App Inspector install karein';
+      out.value = 'Not found';
     }
   </script>
 </body>
