@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Study Materials</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 80px; }
+  .top-bar {
+    background: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1.5px solid #e2e8f0; position: sticky; top: 0; z-index: 50;
+  }
+  .back-btn {
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 7px 12px;
+    border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .page-title { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+  .page-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; font-weight: 600; }
+  .container { padding: 14px 12px; max-width: 600px; margin: 0 auto; }
+  .mat-card {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .num-row { display: flex; gap: 10px; align-items: flex-start; }
+  .num-box {
+    min-width: 28px; height: 28px; border-radius: 8px; background: #dcfce7; color: #15803d;
+    font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .mat-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.4; }
+  .free-pill {
+    background: #16a34a; color: #fff; font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle;
+  }
+  .mat-meta {
+    display: inline-block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin: 8px 0 10px;
+  }
+  .btn-open {
+    width: 100%; background: #16a34a; color: #fff; border: none; padding: 11px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0;
+    display: flex; justify-content: space-around; padding: 8px 0; z-index: 50;
+  }
+  nav a {
+    text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  nav a.active { color: #831843; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
+  <div>
+    <h1 class="page-title" id="headTitle">Study Materials</h1>
+    <p class="page-sub" id="headSub">SBTE Bihar Polytechnic • Official Portal</p>
+  </div>
+</div>
+
+<div class="container" id="listArea">
+  <div class="mat-card" style="text-align:center; color:#64748b; font-size:13px;">Loading published materials...</div>
+</div>
+
+<nav>
+  <a href="home.html" class="active"><span>🏠</span>Home</a>
+  <a href="courses.html"><span>🎓</span>Courses</a>
+  <a href="test.html"><span>📝</span>Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+
+<script src="js/data.js?v=47"></script>
+<script>
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
+
+const params = new URLSearchParams(window.location.search);
+const reqSem = params.get('sem') || 'All';
+const reqCat = params.get('cat') || 'Notes';
+const userBranch = (session && session.branch ? session.branch : 'CSE');
+
+document.getElementById('headTitle').textContent = `${reqSem} • ${reqCat}`;
+document.getElementById('headSub').textContent = `${userBranch} • SBTE Bihar Polytechnic`;
+
+function openSafeFile(raw) {
+  let u = (raw || '').trim();
+  if (!u || u === '#') { alert('Link not added yet.'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  window.open(u, '_blank', 'noopener');
+}
+
+async function loadSeparateFolder() {
+  const area = document.getElementById('listArea');
+  let rows = [];
+  try {
+    const sbHost = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+    const sbUrl = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg'))
+      ? SUPABASE_URL : ('https://' + sbHost);
+    const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY)
+      ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+
+    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, {
+      headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` }
+    });
+    const data = await res.json();
+    if (Array.isArray(data)) rows = data;
+  } catch (e) {}
+
+  const uBranchLow = userBranch.toLowerCase();
+  const sLow = reqSem.toLowerCase();
+  const cLow = reqCat.toLowerCase();
+
+  const matched = rows.filter(m => {
+    const mBranch = (m.branch || 'All').toLowerCase();
+    const okBranch = mBranch === 'all' || mBranch.includes('1st year') || mBranch.includes(uBranchLow) || uBranchLow.includes(mBranch);
+
+    const mSem = (m.sem || 'All').toLowerCase();
+    const okSem = (sLow === 'all') || mSem.includes(sLow) || sLow.includes(mSem);
+
+    const mCat = (m.category || 'Notes').toLowerCase();
+    let okCat = mCat.includes(cLow) || cLow.includes(mCat);
+    if (cLow === 'model set' || cLow === 'imp. qs') {
+      okCat = mCat.includes('vvi') || mCat.includes('model') || mCat.includes('imp');
+    }
+    return okBranch && okSem && okCat;
+  });
+
+  if (matched.length === 0) {
+    area.innerHTML = `
+      <div class="mat-card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:28px; margin-bottom:8px;">📂</div>
+        <div style="font-size:14px; font-weight:800; color:#0f172a;">No ${reqCat} Uploaded Yet</div>
+        <p style="font-size:12px; color:#64748b; margin:6px 0 14px;">${userBranch} (${reqSem}) ke liye abhi koi ${reqCat} publish nahi hua hai.</p>
+        <button type="button" class="btn-open" style="background:#0A3D91;" onclick="window.location.href='home.html'">← Go Back to Folders</button>
+      </div>`;
+    return;
+  }
+
+  area.innerHTML = matched.map((m, i) => {
+    const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
+    return `
+      <div class="mat-card">
+        <div class="num-row">
+          <div class="num-box">${i + 1}</div>
+          <div>
+            <h3 class="mat-title">${m.title}<span class="free-pill">FREE</span></h3>
+            <div style="font-size:12px; color:#64748b; margin-top:4px;">${m.branch || 'SBTE'} • ${m.sem || reqSem} • Bilingual (English + Hindi)</div>
+          </div>
+        </div>
+        <div class="mat-meta">📄 ${m.category || reqCat} PDF • Instant Access • Bina Payment</div>
+        <button type="button" class="btn-open" onclick="openSafeFile('${safeLink}')">Download / Open PDF ↗</button>
+      </div>`;
+  }).join('');
+}
+
+loadSeparateFolder();
+</script>
+</body>
+</html>
