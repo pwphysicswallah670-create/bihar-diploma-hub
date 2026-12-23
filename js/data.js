@@ -1,5 +1,5 @@
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://farwkvotkhoahkwuqpeg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
 
 const DEFAULT_SBTE_MATERIALS = [
   { title: "Applied Mathematics-I Complete Handwritten Notes", subject: "1st Sem • Common to All Branches", branch: "All", sem: "1st Sem", type: "Notes", url: "https://bihar.gov.in" },
@@ -74,7 +74,7 @@ async function registerStudent(payload) {
 
   const localUsers = getLocalUsers();
   if (localUsers.some(u => u.email === cleanUser.email)) {
-    return { success: false, message: 'This email is already registered on this device. Please Login.' };
+    return { success: false, message: 'This email is already registered. Please Login.' };
   }
   saveLocalUser(cleanUser);
   return { success: true, user: cleanUser };
