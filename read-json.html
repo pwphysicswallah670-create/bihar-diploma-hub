@@ -1,60 +1,49 @@
 <!DOCTYPE html>
 <html>
 <body style="padding:20px; font-family:sans-serif;">
-  <h3>Select your ZIP file (__REDACTED__...zip):</h3>
-  <input type="file" onchange="extractAssetLinks(event)" style="font-size:16px; margin-bottom:15px;">
-  <textarea id="out" rows="12" style="width:100%; font-size:13px;" placeholder="Code yahan dikhega..."></textarea><br><br>
-  <button onclick="copyOut()" style="padding:12px 20px; background:#0A3D91; color:#fff; border:none; border-radius:10px; font-weight:bold;">📋 Copy assetlinks.json</button>
+  <h3>Select BIHAR DIPLOMA HUB.apk file:</h3>
+  <input type="file" onchange="getApkSha(event)" style="font-size:16px; margin-bottom:15px;">
+  <textarea id="out" rows="6" style="width:100%; font-size:13px;" placeholder="SHA-256 yahan aayega..."></textarea>
   <script>
-    async function extractAssetLinks(e) {
+    async function getApkSha(e) {
       const out = document.getElementById('out');
-      try {
-        const buf = await e.target.files[0].arrayBuffer();
-        const view = new DataView(buf);
-        const bytes = new Uint8Array(buf);
-        let eocd = -1;
-        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-        }
-        let pos = view.getUint32(eocd + 16, true);
-        const total = view.getUint16(eocd + 10, true);
-        for (let n = 0; n < total; n++) {
-          if (view.getUint32(pos, true) !== 0x02014b50) break;
-          const method = view.getUint16(pos + 10, true);
-          const compSize = view.getUint32(pos + 20, true);
-          const nameLen = view.getUint16(pos + 28, true);
-          const extraLen = view.getUint16(pos + 30, true);
-          const commLen = view.getUint16(pos + 32, true);
-          const localOff = view.getUint32(pos + 42, true);
-          const name = new TextDecoder().decode(bytes.slice(pos + 46, pos + 46 + nameLen));
-          if (name.toLowerCase().includes('assetlinks.json')) {
-            const lNameLen = view.getUint16(localOff + 26, true);
-            const lExtraLen = view.getUint16(localOff + 28, true);
-            const dataStart = localOff + 30 + lNameLen + lExtraLen;
-            const compData = bytes.slice(dataStart, dataStart + compSize);
-            if (method === 0) {
-              out.value = new TextDecoder().decode(compData);
-            } else {
-              const ds = new DecompressionStream('deflate-raw');
-              const w = ds.writable.getWriter();
-              w.write(compData);
-              w.close();
-              out.value = await new Response(ds.readable).text();
-            }
-            return;
-          }
-          pos += 46 + nameLen + extraLen + commLen;
-        }
-        out.value = 'Not found';
-      } catch (err) {
-        out.value = 'Error: ' + err.message;
+      out.value = 'Checking APK signature...';
+      const buf = await e.target.files[0].arrayBuffer();
+      const view = new DataView(buf);
+      const bytes = new Uint8Array(buf);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
       }
-    }
-    function copyOut() {
-      const t = document.getElementById('out');
-      t.select();
-      navigator.clipboard.writeText(t.value);
-      alert('Copied! Ab GitHub par .well-known/assetlinks.json mein paste kar dein.');
+      let pos = view.getUint32(eocd + 16, true);
+      const total = view.getUint16(eocd + 10, true);
+      for (let n = 0; n < total; n++) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commLen = view.getUint16(pos + 32, true);
+        const compSize = view.getUint32(pos + 20, true);
+        const localOff = view.getUint32(pos + 42, true);
+        const name = new TextDecoder().decode(bytes.slice(pos + 46, pos + 46 + nameLen));
+        if (/META-INF\/.*\.(RSA|DSA|EC)$/i.test(name)) {
+          const lNameLen = view.getUint16(localOff + 26, true);
+          const lExtraLen = view.getUint16(localOff + 28, true);
+          const dataStart = localOff + 30 + lNameLen + lExtraLen;
+          const certData = bytes.slice(dataStart, dataStart + compSize);
+          for (let j = 0; j < certData.length - 4; j++) {
+            if (certData[j] === 0x30 && certData[j+1] === 0x82) {
+              const certLen = ((certData[j+2] << 8) | certData[j+3]) + 4;
+              if (j + certLen <= certData.length) {
+                const hash = await crypto.subtle.digest('SHA-256', certData.slice(j, j + certLen));
+                const hex = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
+                if (hex.length === 95) { out.value = hex; return; }
+              }
+            }
+          }
+        }
+        pos += 46 + nameLen + extraLen + commLen;
+      }
+      out.value = 'V2 signed APK - Play Store par App Inspector install karein';
     }
   </script>
 </body>
