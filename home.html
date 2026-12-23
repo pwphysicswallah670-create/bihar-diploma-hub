@@ -4,145 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Home</title>
-<link rel="stylesheet" href="css/app.css?v=12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0A3D91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/app.css?v=38">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
 </head>
 <body>
 <div>
-<div>
-<p id="userMeta">SBTE Bihar Polytechnic</p>
-<h1 id="userName">Student</h1>
-<input type="text" id="searchInput" placeholder="🔍 Search Notes, PYQs, Subjects..." onkeyup="filterMaterials()" style="margin-top:10px; margin-bottom:0; color:#0f172a;">
-</div>
+  <div class="top-header">
+    <p id="greetMeta" style="font-size:12px; opacity:0.9; margin:0;">Hello, SBTE Student</p>
+    <h1 id="greetName" style="margin:2px 0 12px; font-size:20px;">Student</h1>
+    <input type="text" id="searchInput" onkeyup="filterMaterials()" placeholder="🔍 Search Notes, PYQs, Subjects..." style="margin:0; background:#fff; color:#0f172a; border:none;">
+  </div>
 
-<div style="background:linear-gradient(135deg,#1e293b,#0f172a); color:#fff; padding:16px; border-radius:18px; margin-bottom:14px;">
-<span class="badge" style="background:#f59e0b; color:#000;">SBTE SPECIAL</span>
-<h2 style="color:#fff; margin:4px 0;">All Semester Mastery Batch</h2>
-<p style="color:#cbd5e1; font-size:12px; margin-bottom:10px;">Complete Handwritten Notes, 5-Year PYQs & VVI Guess Questions.</p>
-<button onclick="window.location.href='courses.html'" style="background:#f59e0b; color:#000; margin:0;">Explore Courses →</button>
-</div>
+  <div class="clean-card" style="background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border:none;">
+    <span style="background:#f59e0b; color:#000; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">SBTE SPECIAL</span>
+    <h2 style="color:#fff; margin:8px 0 4px; font-size:16px;">All Semester Mastery Batch</h2>
+    <p style="color:#cbd5e1; font-size:12px; margin-bottom:12px;">Complete Handwritten Notes, 5-Year PYQs & VVI Guess Questions.</p>
+    <button type="button" onclick="window.location.href='courses.html'" style="background:#f59e0b; color:#000; margin:0;">Explore Courses →</button>
+  </div>
 
-<h2>Study Material</h2>
-<div class="grid-menu">
-<div class="grid-card" onclick="filterByType('Notes')"><span>📘</span>Notes</div>
-<div class="grid-card" onclick="filterByType('PYQ')"><span>📄</span>PYQs</div>
-<div class="grid-card" onclick="filterByType('VVI')"><span>⭐</span>VVI Ques</div>
-<div class="grid-card" onclick="filterByType('Lecture')"><span>▶️</span>Lectures</div>
-<div class="grid-card" onclick="filterByType('EBook')"><span>📚</span>E-Books</div>
-<div class="grid-card" onclick="openMockTest()"><span>⏱️</span>Mock Test</div>
-</div>
+  <h2 style="font-size:15px; margin:14px 12px 8px; color:#0f172a;">Study Material</h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 12px 14px;">
+    <div class="clean-card" onclick="filterByType('Notes')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">📘</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">Notes</div>
+    </div>
+    <div class="clean-card" onclick="filterByType('PYQ')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">📄</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div>
+    </div>
+    <div class="clean-card" onclick="filterByType('VVI')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">⭐</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">VVI Ques</div>
+    </div>
+    <div class="clean-card" onclick="filterByType('Lecture')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">▶️</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">Lectures</div>
+    </div>
+    <div class="clean-card" onclick="filterByType('EBook')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">📚</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">E-Books</div>
+    </div>
+    <div class="clean-card" onclick="window.location.href='test.html'" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;">
+      <div style="font-size:22px;">⏱️</div>
+      <div style="font-size:11px; font-weight:700; margin-top:4px;">Mock Test</div>
+    </div>
+  </div>
 
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-<h2 id="listHeading" style="margin:0;">Latest Resources</h2>
-<button onclick="filterByType('ALL')" style="width:auto; padding:5px 12px; font-size:11px; margin:0;">Show All</button>
-</div>
-<div id="materialsList"><p style="color:#64748b;">Loading SBTE materials...</p></div>
-</div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:0 12px 8px;">
+    <h2 style="font-size:15px; margin:0; color:#0f172a;">Latest Resources</h2>
+    <button type="button" onclick="filterByType('All')" style="width:auto; padding:4px 10px; font-size:11px; margin:0;">Show All</button>
+  </div>
 
-<div id="testModal" class="hidden" onclick="if(event.target===this) closeMockTest()">
-<div>
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-<h2 style="margin:0;">⏱️ SBTE Mock Test</h2>
-<button type="button" onclick="closeMockTest()" style="width:32px; height:32px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; font-weight:bold;">✕</button>
-</div>
-<div id="quizContainer"></div>
-<button onclick="submitMockTest()" style="margin-top:8px;">Submit Test</button>
-<div id="testResult" class="hidden" style="margin-top:10px; padding:10px; background:#dcfce7; color:#166534; border-radius:10px; font-weight:700; text-align:center;"></div>
-</div>
+  <div id="materialsList" style="padding-bottom:20px;">
+    <div class="clean-card" style="text-align:center; color:#64748b; font-size:13px;">Loading SBTE Materials...</div>
+  </div>
 </div>
 
 <nav>
-<a href="home.html" class="active"><span>🏠</span>Home</a>
-<a href="courses.html"><span>🎓</span>Courses</a>
-<a href="javascript:void(0)" onclick="openMockTest()"><span>📝</span>Tests</a>
-<a href="profile.html"><span>👤</span>Profile</a>
+  <a href="home.html" class="active"><span>🏠</span>Home</a>
+  <a href="courses.html"><span>🎓</span>Courses</a>
+  <a href="test.html"><span>📝</span>Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 
-<script src="js/data.js?v=12"></script>
+<script src="js/data.js?v=38"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) {
   window.location.href = 'index.html';
 } else {
-  document.getElementById('userName').textContent = session.name || 'Student';
-  document.getElementById('userMeta').textContent = `Hello, ${session.branch || 'SBTE'} • ${session.sem || 'Semester'}`;
+  document.getElementById('greetName').textContent = session.name || 'Student';
+  document.getElementById('greetMeta').textContent = `Hello, ${session.branch || 'SBTE'} • ${session.sem || 'Semester'}`;
 }
 
 let allMaterials = [];
+let activeType = 'All';
+
 async function loadHomeMaterials() {
   allMaterials = await fetchMaterials();
-  renderMaterials(allMaterials);
+  renderMaterials();
 }
 
-function renderMaterials(list) {
-  const box = document.getElementById('materialsList');
-  if (!list || list.length === 0) {
-    box.innerHTML = '<div class="mat-card"><p>No study material found for this filter.</p></div>';
-    return;
-  }
-  box.innerHTML = list.map(m => `
-    <div class="mat-card">
-      <span class="badge">${m.type || 'Notes'} • ${m.branch || 'All'} • ${m.sem || 'All'}</span>
-      <h3>${m.title}</h3>
-      <p style="color:#64748b; font-size:12px; margin-bottom:10px;">${m.subject || 'SBTE Bihar Syllabus'}</p>
-      <a href="${m.url}" target="_blank" style="display:block; text-align:center; background:#0A3D91; color:#fff; padding:9px; border-radius:10px; text-decoration:none; font-size:12px; font-weight:700;">Open Material ↗</a>
-    </div>
-  `).join('');
-}
-
-function filterByType(t) {
-  document.getElementById('listHeading').textContent = t === 'ALL' ? 'Latest Resources' : `${t} Resources`;
-  if (t === 'ALL') return renderMaterials(allMaterials);
-  renderMaterials(allMaterials.filter(m => (m.type || '').toLowerCase().includes(t.toLowerCase())));
+function filterByType(type) {
+  activeType = type;
+  renderMaterials();
 }
 
 function filterMaterials() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  renderMaterials(allMaterials.filter(m =>
-    (m.title || '').toLowerCase().includes(q) ||
-    (m.subject || '').toLowerCase().includes(q) ||
-    (m.branch || '').toLowerCase().includes(q)
-  ));
+  renderMaterials();
 }
 
-const sampleQuiz = [
-  { q: "1. SI unit of Dynamic Viscosity is:", opts: ["N·s/m² (Pascal-second)", "m²/s", "N/m²", "kg/m³"], ans: 0 },
-  { q: "2. Bernoulli's equation is based on conservation of:", opts: ["Mass", "Momentum", "Energy", "Force"], ans: 2 },
-  { q: "3. Which memory is volatile in a computer?", opts: ["ROM", "Hard Disk", "RAM", "SSD"], ans: 2 }
-];
+function renderMaterials() {
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const list = document.getElementById('materialsList');
+  const filtered = allMaterials.filter(m => {
+    const matchType = (activeType === 'All' || (m.type || '').toLowerCase() === activeType.toLowerCase());
+    const matchSearch = !q || (m.title || '').toLowerCase().includes(q) || (m.subject || '').toLowerCase().includes(q);
+    return matchType && matchSearch;
+  });
 
-function openMockTest() {
-  document.getElementById('testResult').classList.add('hidden');
-  document.getElementById('quizContainer').innerHTML = sampleQuiz.map((item, idx) => `
-    <div style="margin-bottom:12px; padding:10px; background:#f8fafc; border-radius:12px;">
-      <p style="font-weight:700; margin-bottom:6px; color:#0f172a;">${item.q}</p>
-      ${item.opts.map((o, oi) => `
-        <label style="display:flex; align-items:center; gap:8px; font-size:12px; margin-bottom:4px; cursor:pointer;">
-          <input type="radio" name="q${idx}" value="${oi}" style="width:auto; margin:0;"> ${o}
-        </label>
-      `).join('')}
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="clean-card" style="text-align:center; color:#64748b; font-size:13px;">No materials found for "${activeType}". Tap "Show All".</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(m => `
+    <div class="clean-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-size:10px; font-weight:800; color:#0A3D91; background:#dbeafe; padding:2px 8px; border-radius:6px;">${m.type || 'Notes'} • ${m.branch || 'All'} • ${m.sem || 'All'}</span>
+      </div>
+      <h3 style="margin:6px 0 3px; font-size:14px; color:#0f172a;">${m.title}</h3>
+      <p style="margin:0 0 10px; font-size:12px; color:#64748b;">${m.subject || 'SBTE Bihar Study Material'}</p>
+      <button type="button" onclick="window.open('${m.url}', '_blank')" style="margin:0; padding:9px; font-size:12px;">Open Material ↗</button>
     </div>
   `).join('');
-  document.getElementById('testModal').classList.remove('hidden');
-}
-
-function closeMockTest() {
-  document.getElementById('testModal').classList.add('hidden');
-}
-
-function submitMockTest() {
-  let score = 0;
-  sampleQuiz.forEach((item, idx) => {
-    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
-    if (sel && Number(sel.value) === item.ans) score++;
-  });
-  localStorage.setItem('bdh_last_score', `${score} / ${sampleQuiz.length}`);
-  const res = document.getElementById('testResult');
-  res.textContent = `🎉 Your Score: ${score} / ${sampleQuiz.length} (Saved to Profile!)`;
-  res.classList.remove('hidden');
 }
 
 loadHomeMaterials();
 </script>
-<script src="js/ai-helper.js?v=12"></script>
+<script src="js/ai-helper.js?v=38"></script>
 </body>
 </html>
