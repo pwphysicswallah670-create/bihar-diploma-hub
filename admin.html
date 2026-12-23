@@ -4,113 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BIHAR DIPLOMA HUB | Cloud Admin CMS</title>
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=44">
 </head>
 <body>
 <div>
-<header>
-<h1>BDH Cloud Admin</h1>
-<p>Publish Live to All Students</p>
-<a href="home.html">Student App →</a>
-</header>
-<div id="adminLock" style="padding: 20px;">
-<h2>Admin Security Login</h2>
-<p style="margin-bottom: 10px; color: #64748b;">Enter Admin PIN (Default: <b>123456</b>)</p>
-<input type="password" id="adminPin" placeholder="Enter 6-digit Admin PIN">
-<button onclick="unlockAdmin()">Unlock Cloud Admin</button>
+  <header>
+    <h1>BDH Cloud Admin</h1>
+    <p>Publish Live to All Students</p>
+    <a href="home.html">Student App →</a>
+  </header>
+
+  <div id="adminLock" style="padding: 20px;">
+    <h2>Admin Security Login</h2>
+    <p style="margin-bottom: 10px; color: #64748b;">Enter Admin PIN (Default: <b>123456</b>)</p>
+    <input type="password" id="adminPin" placeholder="Enter 6-digit Admin PIN">
+    <button type="button" onclick="unlockAdmin()">Unlock Cloud Admin</button>
+  </div>
+
+  <div id="adminBody" class="hidden">
+    <form onsubmit="addMaterial(event)">
+      <h2>+ Publish Live Study Material</h2>
+      <input type="text" id="matTitle" required placeholder="Title (e.g., Applied Physics Unit 1 PDF)">
+      <select id="matCat">
+        <option value="Notes">Notes (PDF)</option>
+        <option value="PYQs">Previous Year Paper (PYQ)</option>
+        <option value="VVI">VVI Guess Questions</option>
+        <option value="Videos">Video Lecture</option>
+        <option value="E-Books">E-Book</option>
+      </select>
+      <select id="matBranch">
+        <option value="1st Year">1st Year (Group A & B)</option>
+        <option value="CSE">Computer Science (CSE)</option>
+        <option value="Civil">Civil Engineering</option>
+        <option value="Mechanical">Mechanical Engineering</option>
+        <option value="Electrical">Electrical Engineering</option>
+        <option value="Electronics">Electronics Engineering</option>
+      </select>
+      <select id="matSem">
+        <option value="1st Sem">1st Semester</option>
+        <option value="2nd Sem">2nd Semester</option>
+        <option value="3rd Sem">3rd Semester</option>
+        <option value="4th Sem">4th Semester</option>
+        <option value="5th Sem">5th Semester</option>
+        <option value="6th Sem">6th Semester</option>
+      </select>
+      <input type="url" id="matLink" required placeholder="Google Drive PDF or YouTube Link">
+      <button type="submit" id="pubBtn" style="background: #059669;">Publish Live Now</button>
+    </form>
+
+    <h3>Live Cloud Materials</h3>
+    <div id="materialList"></div>
+  </div>
 </div>
-<div id="adminBody" class="hidden">
-<form onsubmit="addMaterial(event)">
-<h2>+ Publish Live Study Material</h2>
-<input type="text" id="matTitle" required placeholder="Title (e.g., Applied Physics Unit 1 PDF)">
-<select id="matCat">
-<option value="Notes">Notes (PDF)</option>
-<option value="PYQs">Previous Year Paper (PYQ)</option>
-<option value="VVI">VVI Guess Questions</option>
-<option value="Videos">Video Lecture</option>
-<option value="E-Books">E-Book</option>
-</select>
-<select id="matBranch">
-<option value="1st Year">1st Year (Group A & B)</option>
-<option value="CSE">Computer Science (CSE)</option>
-<option value="Civil">Civil Engineering</option>
-<option value="Mechanical">Mechanical Engineering</option>
-<option value="Electrical">Electrical Engineering</option>
-<option value="Electronics">Electronics Engineering</option>
-</select>
-<select id="matSem">
-<option value="1st Sem">1st Semester</option>
-<option value="2nd Sem">2nd Semester</option>
-<option value="3rd Sem">3rd Semester</option>
-<option value="4th Sem">4th Semester</option>
-<option value="5th Sem">5th Semester</option>
-<option value="6th Sem">6th Semester</option>
-</select>
-<input type="url" id="matLink" required placeholder="Google Drive PDF or YouTube Link">
-<button type="submit" id="pubBtn" style="background: #059669;">Publish Live Now</button>
-</form>
-<h3>Live Cloud Materials</h3>
-<div id="materialList"></div>
-</div>
-</div>
-<script src="js/data.js"></script>
+
+<script src="js/data.js?v=44"></script>
 <script>
+const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
+const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_PROJECT_ID))
+  ? SUPABASE_URL
+  : ("https://" + SB_PROJECT_ID + ".supabase.co");
+const ADMIN_SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY)
+  ? SUPABASE_KEY
+  : "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
+
 function unlockAdmin() {
-if (document.getElementById('adminPin').value === '123456') {
-document.getElementById('adminLock').classList.add('hidden');
-document.getElementById('adminBody').classList.remove('hidden');
-loadCloudItems();
-} else { alert('Wrong Admin PIN!'); }
+  if (document.getElementById('adminPin').value === '123456') {
+    document.getElementById('adminLock').classList.add('hidden');
+    document.getElementById('adminBody').classList.remove('hidden');
+    loadCloudItems();
+  } else {
+    alert("Wrong Admin PIN!");
+  }
 }
+
 async function addMaterial(e) {
-e.preventDefault();
-const btn = document.getElementById('pubBtn');
-btn.textContent = 'Publishing to Cloud...';
-const payload = {
-title: document.getElementById('matTitle').value,
-category: document.getElementById('matCat').value,
-branch: document.getElementById('matBranch').value,
-sem: document.getElementById('matSem').value,
-link: document.getElementById('matLink').value
-};
-const res = await fetch(`${SUPABASE_URL}/rest/v1/materials`, {
-method: 'POST',
-headers: {
-'apikey': SUPABASE_KEY,
-'Content-Type': 'application/json',
-'Prefer': 'return=minimal'
-},
-body: JSON.stringify(payload)
-});
-btn.textContent = 'Publish Live Now';
-if (res.ok) {
-e.target.reset();
-alert('✅ Published Live! All students can now see this.');
-loadCloudItems();
-} else {
-const err = await res.text();
-alert('Error: ' + err);
+  e.preventDefault();
+  const btn = document.getElementById('pubBtn');
+  btn.disabled = true;
+  btn.textContent = 'Publishing to Cloud...';
+
+  let rawLink = document.getElementById('matLink').value.trim();
+  if (rawLink && !/^https?:\/\//i.test(rawLink)) {
+    rawLink = 'https://' + rawLink;
+  }
+
+  const payload = {
+    title: document.getElementById('matTitle').value.trim(),
+    category: document.getElementById('matCat').value,
+    branch: document.getElementById('matBranch').value,
+    sem: document.getElementById('matSem').value,
+    link: rawLink
+  };
+
+  try {
+    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
+      method: 'POST',
+      headers: {
+        'apikey': ADMIN_SB_KEY,
+        'Authorization': `Bearer ${ADMIN_SB_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      e.target.reset();
+      alert('✅ Published Live! All students can now see this.');
+      loadCloudItems();
+    } else {
+      const err = await res.text();
+      alert('Error: ' + err);
+    }
+  } catch (err) {
+    alert('Network Error: ' + err.message);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Publish Live Now';
 }
-}
+
 async function deleteItem(id) {
-await fetch(`${SUPABASE_URL}/rest/v1/materials?id=eq.${id}`, {
-method: 'DELETE',
-headers: { 'apikey': SUPABASE_KEY }
-});
-loadCloudItems();
+  if (!confirm('Delete this material?')) return;
+  await fetch(`${ADMIN_SB_URL}/rest/v1/materials?id=eq.${id}`, {
+    method: 'DELETE',
+    headers: {
+      'apikey': ADMIN_SB_KEY,
+      'Authorization': `Bearer ${ADMIN_SB_KEY}`
+    }
+  });
+  loadCloudItems();
 }
+
 async function loadCloudItems() {
-const res = await fetch(`${SUPABASE_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-headers: { 'apikey': SUPABASE_KEY }
-});
-const list = await res.json();
-document.getElementById('materialList').innerHTML = Array.isArray(list) && list.length ? list.map(m => `
-<div>
-<p style="font-weight:700; color:#0A3D91;">${m.category} • ${m.branch} (${m.sem})</p>
-<h4 style="font-size:13px; margin:4px 0;">${m.title}</h4>
-<a href="${m.link}" target="_blank">Open Link</a>
-<button onclick="deleteItem(${m.id})" style="background:#dc2626; margin-left:6px;">Delete</button>
-</div>`).join('') : '<p style="text-align:center; padding:16px;">No cloud materials yet.</p>';
+  const box = document.getElementById('materialList');
+  box.innerHTML = '<p style="text-align:center; padding:12px;">Loading...</p>';
+  try {
+    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+      headers: {
+        'apikey': ADMIN_SB_KEY,
+        'Authorization': `Bearer ${ADMIN_SB_KEY}`
+      }
+    });
+    const list = await res.json();
+    box.innerHTML = Array.isArray(list) && list.length ? list.map(m => `
+      <div class="clean-card" style="margin-bottom:10px;">
+        <p style="font-weight:700; color:#0A3D91; font-size:12px;">${m.category} • ${m.branch} (${m.sem})</p>
+        <h4 style="font-size:14px; margin:4px 0;">${m.title}</h4>
+        <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669;">Open Link ↗</a>
+        <button type="button" onclick="deleteItem(${m.id})" style="background:#dc2626; width:auto; padding:6px 12px; font-size:11px; margin-left:10px;">Delete</button>
+      </div>
+    `).join('') : '<p style="text-align:center; padding:16px;">No cloud materials yet.</p>';
+  } catch (e) {
+    box.innerHTML = '<p style="text-align:center; color:#dc2626;">Could not load materials.</p>';
+  }
 }
 </script>
 </body>
