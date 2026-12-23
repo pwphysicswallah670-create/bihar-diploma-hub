@@ -3,154 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | SBTE Bihar Portal</title>
+<title>BIHAR DIPLOMA HUB | Home</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0A3D91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/app.css?v=51">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #f8fafc; color: #0f172a; padding-bottom: 82px; }
-  .top-hero {
-    background: #ffffff; padding: 18px 16px 15px; text-align: center;
-    border-bottom: 1.5px solid #e2e8f0;
-  }
-  .top-hero h1 { margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; }
-  .top-hero p { margin: 4px 0 0; font-size: 12px; color: #64748b; font-weight: 500; }
-  .pill-row {
-    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 14px 12px 4px;
-  }
-  .jump-pill {
-    background: #ffffff; border: 1px solid #e2e8f0; color: #1e293b;
-    padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .job-pill {
-    background: #fdf2f8; border: 1px solid #fbcfe8; color: #831843;
-    padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .year-card {
-    background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px;
-    border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
-  }
-  .year-title {
-    display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800;
-    color: #0f172a; margin: 0 0 10px;
-  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 4px 12px 6px; }
+  .jump-pill { background: #ffffff; border: 1px solid #e2e8f0; color: #1e293b; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .job-pill { background: #fdf2f8; border: 1px solid #fbcfe8; color: #831843; padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; width: auto; margin: 0; }
+  .year-card { background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+  .year-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
   .sem-heading { font-size: 13px; font-weight: 700; color: #475569; margin: 14px 0 8px; }
   .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mat-btn {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
-    padding: 13px 8px; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 6px; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: 0.15s;
-  }
+  .mat-btn { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: 0.15s; }
   .mat-btn:active { background: #fdf2f8; border-color: #f472b6; transform: scale(0.98); }
   .mat-btn .ico { font-size: 18px; color: #831843; }
   .mat-btn .txt { font-size: 12px; font-weight: 700; color: #1e293b; }
-  nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff;
-    border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around;
-    padding: 8px 0; z-index: 50;
-  }
-  nav a {
-    text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  nav a.active { color: #831843; }
 </style>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
+</script>
 </head>
 <body>
-
-<div class="top-hero">
-  <h1 id="branchHeader">Computer Science & Engg.</h1>
-  <p>Complete Study Materials for 1st to 6th Semester</p>
+<div style="padding-bottom: 90px;">
+  <div class="top-header">
+    <p id="greetMeta" style="font-size:12px; opacity:0.9; margin:0;">Hello, SBTE Student</p>
+    <h1 id="greetName" style="margin:2px 0 12px; font-size:20px;">Student</h1>
+    <form onsubmit="searchRedirect(event)" style="margin:0;">
+      <input type="text" id="searchInput" placeholder="🔍 Search Notes, PYQs, Subjects..." style="margin:0; border:none;">
+    </form>
+  </div>
+  <div class="clean-card" style="background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border:none;">
+    <span style="background:#f59e0b; color:#000; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">SBTE SPECIAL</span>
+    <h2 style="color:#fff; margin:8px 0 4px; font-size:16px;">All Semester Mastery Batch</h2>
+    <p style="color:#cbd5e1; font-size:12px; margin-bottom:12px;">Complete Handwritten Notes, 5-Year PYQs & VVI Guess Questions.</p>
+    <button type="button" onclick="window.location.href='courses.html'" style="background:#f59e0b; color:#000; margin:0;">Explore Courses →</button>
+  </div>
+  <h2 style="font-size:15px; margin:14px 12px 8px; color:#0f172a;">Study Material</h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 12px 14px;">
+    <div class="clean-card" onclick="goFolder('All','Notes')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📘</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Notes</div></div>
+    <div class="clean-card" onclick="goFolder('All','PYQs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📄</div><div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div></div>
+    <div class="clean-card" onclick="goFolder('All','Imp. Qs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">⭐</div><div style="font-size:11px; font-weight:700; margin-top:4px;">VVI Ques</div></div>
+    <div class="clean-card" onclick="goFolder('All','Videos')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">▶️</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Lectures</div></div>
+    <div class="clean-card" onclick="goFolder('All','E-Books')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📚</div><div style="font-size:11px; font-weight:700; margin-top:4px;">E-Books</div></div>
+    <div class="clean-card" onclick="window.location.href='test.html'" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">⏱️</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Mock Test</div></div>
+  </div>
+  <div style="text-align:center; margin:16px 12px 8px;">
+    <h2 id="branchHeader" style="margin:0; font-size:17px; font-weight:800; color:#0f172a;">Semester-Wise Folders</h2>
+    <p style="margin:2px 0 8px; font-size:11px; color:#64748b;">Complete Study Materials for 1st to 6th Semester</p>
+  </div>
+  <div class="pill-row">
+    <a href="#secYear1" class="jump-pill">↓ 1st Year</a>
+    <a href="#secYear2" class="jump-pill">↓ 2nd Year</a>
+    <a href="#secYear3" class="jump-pill">↓ 3rd Year</a>
+    <button type="button" class="job-pill" onclick="window.location.href='courses.html'">💼 Placements / Jobs</button>
+  </div>
+  <div class="year-card" id="secYear1">
+    <div class="year-title">🎓 1st Year (Common)</div>
+    <div class="sem-heading">Semester 1</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('1st Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('1st Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('1st Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('1st Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('1st Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+    <div class="sem-heading">Semester 2</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('2nd Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('2nd Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('2nd Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('2nd Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('2nd Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+  </div>
+  <div class="year-card" id="secYear2">
+    <div class="year-title" id="y2Heading">&lt;/&gt; 2nd Year</div>
+    <div class="sem-heading">Semester 3</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('3rd Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('3rd Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('3rd Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('3rd Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('3rd Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+    <div class="sem-heading">Semester 4</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('4th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('4th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('4th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('4th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('4th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+  </div>
+  <div class="year-card" id="secYear3">
+    <div class="year-title" id="y3Heading">🏛️ 3rd Year</div>
+    <div class="sem-heading">Semester 5</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('5th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('5th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('5th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('5th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('5th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+    <div class="sem-heading">Semester 6</div>
+    <div class="grid-6">
+      <div class="mat-btn" onclick="goFolder('6th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
+      <div class="mat-btn" onclick="goFolder('6th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goFolder('6th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
+      <div class="mat-btn" onclick="goFolder('6th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
+      <div class="mat-btn" onclick="goFolder('6th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
+      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+    </div>
+  </div>
 </div>
-
-<div class="pill-row">
-  <a href="#secYear1" class="jump-pill">↓ 1st Year</a>
-  <a href="#secYear2" class="jump-pill">↓ 2nd Year</a>
-  <a href="#secYear3" class="jump-pill">↓ 3rd Year</a>
-  <button type="button" class="job-pill" onclick="window.location.href='courses.html'">💼 Placements / Jobs</button>
-</div>
-
-<div class="year-card" id="secYear1">
-  <div class="year-title">🎓 1st Year (Common)</div>
-  <div class="sem-heading">Semester 1</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('1st Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('1st Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('1st Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('1st Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('1st Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-
-  <div class="sem-heading">Semester 2</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('2nd Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('2nd Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('2nd Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('2nd Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('2nd Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-</div>
-
-<div class="year-card" id="secYear2">
-  <div class="year-title" id="y2Heading">&lt;/&gt; 2nd Year (CSE)</div>
-  <div class="sem-heading">Semester 3</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('3rd Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('3rd Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('3rd Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('3rd Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('3rd Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-
-  <div class="sem-heading">Semester 4</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('4th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('4th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('4th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('4th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('4th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-</div>
-
-<div class="year-card" id="secYear3">
-  <div class="year-title" id="y3Heading">🏛️ 3rd Year (CSE)</div>
-  <div class="sem-heading">Semester 5</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('5th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('5th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('5th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('5th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('5th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-
-  <div class="sem-heading">Semester 6</div>
-  <div class="grid-6">
-    <div class="mat-btn" onclick="goFolder('6th Sem','Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-    <div class="mat-btn" onclick="goFolder('6th Sem','PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
-    <div class="mat-btn" onclick="goFolder('6th Sem','Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
-    <div class="mat-btn" onclick="goFolder('6th Sem','Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-    <div class="mat-btn" onclick="goFolder('6th Sem','E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-    <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
-  </div>
-</div>
-
 <nav>
   <a href="home.html" class="active"><span>🏠</span>Home</a>
   <a href="courses.html"><span>🎓</span>Courses</a>
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-
 <script>
 const BRANCH_NAMES = {
   'CSE': 'Computer Science & Engg.',
@@ -159,25 +143,30 @@ const BRANCH_NAMES = {
   'Electrical': 'Electrical Engineering',
   'Electronics': 'Electronics & Comm. Engg.'
 };
-
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) {
   window.location.href = 'index.html';
 } else {
   const b = session.branch || 'CSE';
+  document.getElementById('greetName').textContent = session.name || 'Student';
+  document.getElementById('greetMeta').textContent = `Hello, ${b} • ${session.sem || 'Semester'}`;
   document.getElementById('branchHeader').textContent = BRANCH_NAMES[b] || b;
   document.getElementById('y2Heading').textContent = `</> 2nd Year (${b})`;
   document.getElementById('y3Heading').textContent = `🏛️ 3rd Year (${b})`;
 }
-
 function goFolder(sem, cat) {
   window.location.href = `materials.html?sem=${encodeURIComponent(sem)}&cat=${encodeURIComponent(cat)}`;
 }
-
+function searchRedirect(e) {
+  e.preventDefault();
+  goFolder('All', 'Notes');
+}
 function openSyllabus() {
   const sbteUrl = 'https://' + ['sbte', 'bihar', 'gov', 'in'].join('.') + '/';
   window.open(sbteUrl, '_blank', 'noopener');
 }
 </script>
+<script src="js/ai-helper.js?v=51"></script>
 </body>
 </html>
+
