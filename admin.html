@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BIHAR DIPLOMA HUB | Cloud Admin CMS</title>
-<link rel="stylesheet" href="css/app.css?v=44">
+<link rel="stylesheet" href="css/app.css?v=68">
 </head>
 <body>
 <div>
   <header>
     <h1>BDH Cloud Admin</h1>
-    <p>Publish Live to All Students</p>
+    <p>Publish Live to Semester &amp; Placement Portals</p>
     <a href="home.html">Student App →</a>
   </header>
 
@@ -24,16 +24,18 @@
   <div id="adminBody" class="hidden">
     <form onsubmit="addMaterial(event)">
       <h2>+ Publish Live Study Material</h2>
-      <input type="text" id="matTitle" required placeholder="Title (e.g., Applied Physics Unit 1 PDF)">
+      <input type="text" id="matTitle" required placeholder="Title (e.g., Aptitude Shortcut Notes or Unit 1 PDF)">
       <select id="matCat">
         <option value="Notes">Notes (PDF)</option>
         <option value="PYQs">Previous Year Paper (PYQ)</option>
-        <option value="VVI">VVI Guess Questions</option>
+        <option value="VVI">VVI / Model Set / Imp. Qs</option>
         <option value="Videos">Video Lecture</option>
         <option value="E-Books">E-Book</option>
+        <option value="Placements">Placements / JE Competition</option>
       </select>
       <select id="matBranch">
-        <option value="1st Year">1st Year (Group A & B)</option>
+        <option value="1st Year">1st Year (Group A &amp; B)</option>
+        <option value="All">All Branches (Common / Aptitude / Reasoning)</option>
         <option value="CSE">Computer Science (CSE)</option>
         <option value="Civil">Civil Engineering</option>
         <option value="Mechanical">Mechanical Engineering</option>
@@ -41,12 +43,18 @@
         <option value="Electronics">Electronics Engineering</option>
       </select>
       <select id="matSem">
-        <option value="1st Sem">1st Semester</option>
-        <option value="2nd Sem">2nd Semester</option>
-        <option value="3rd Sem">3rd Semester</option>
-        <option value="4th Sem">4th Semester</option>
-        <option value="5th Sem">5th Semester</option>
-        <option value="6th Sem">6th Semester</option>
+        <optgroup label="College Semester">
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+          <option value="3rd Sem">3rd Semester</option>
+          <option value="4th Sem">4th Semester</option>
+          <option value="5th Sem">5th Semester</option>
+          <option value="6th Sem">6th Semester</option>
+        </optgroup>
+        <optgroup label="Placement &amp; Competition">
+          <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+          <option value="SSC JE / RRB JE">SSC JE / RRB JE</option>
+        </optgroup>
       </select>
       <input type="url" id="matLink" required placeholder="Google Drive PDF or YouTube Link">
       <button type="submit" id="pubBtn" style="background: #059669;">Publish Live Now</button>
@@ -57,7 +65,7 @@
   </div>
 </div>
 
-<script src="js/data.js?v=44"></script>
+<script src="js/data.js?v=68"></script>
 <script>
 const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
 const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_PROJECT_ID))
@@ -110,7 +118,7 @@ async function addMaterial(e) {
 
     if (res.ok) {
       e.target.reset();
-      alert('✅ Published Live! All students can now see this.');
+      alert('✅ Published Live! Students can now see this in their respective portal.');
       loadCloudItems();
     } else {
       const err = await res.text();
