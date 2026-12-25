@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB - SBTE Bihar Polytechnic Notes, PYQs & Mock Tests</title>
-<meta name="description" content="Official digital learning portal for SBTE Bihar Polytechnic students. Access semester-wise handwritten notes, 5-year PYQs, VVI guess papers, video lectures, and AI study tutor.">
+<title>BIHAR DIPLOMA HUB - SBTE Bihar Polytechnic & JE Prep Portal</title>
+<meta name="description" content="Official digital learning portal for SBTE Bihar Polytechnic students. Access semester notes, 5-year PYQs, VVI guess papers, and Campus Placement / SSC JE preparation.">
 <meta property="og:site_name" content="BIHAR DIPLOMA HUB">
 <meta property="og:title" content="BIHAR DIPLOMA HUB - SBTE Bihar Polytechnic Portal">
 <meta property="og:type" content="website">
@@ -15,8 +15,7 @@
 <meta name="theme-color" content="#0A3D91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=41">
-
+<link rel="stylesheet" href="css/app.css?v=65">
 <script>
   (function () {
     const baseUrl = window.location.origin + '/';
@@ -24,11 +23,6 @@
     canonical.rel = 'canonical';
     canonical.href = baseUrl;
     document.head.appendChild(canonical);
-
-    const ogUrl = document.createElement('meta');
-    ogUrl.setAttribute('property', 'og:url');
-    ogUrl.content = baseUrl;
-    document.head.appendChild(ogUrl);
 
     const schema = document.createElement('script');
     schema.type = 'application/ld+json';
@@ -41,21 +35,18 @@
     });
     document.head.appendChild(schema);
   })();
-
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
 </script>
 </head>
 <body style="background:linear-gradient(135deg,#0A3D91 0%,#1E3A8A 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;">
 
-<div class="clean-card" style="width:100%; max-width:400px; margin:0; padding:24px 20px; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+<div class="clean-card" style="width:100%; max-width:410px; margin:0; padding:24px 20px; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.25);">
   <div style="text-align:center; margin-bottom:18px;">
-    <img src="icon.png" alt="BIHAR DIPLOMA HUB" style="width:74px; height:74px; border-radius:18px; box-shadow:0 6px 16px rgba(10,61,145,0.25); margin-bottom:10px;">
-    <h1 style="margin:0; font-size:20px; color:#0f172a; font-weight:800; letter-spacing:0.3px;">BIHAR DIPLOMA HUB</h1>
-    <p style="margin:4px 0 0; font-size:12px; color:#64748b; font-weight:600;">SBTE Bihar Polytechnic Digital Portal</p>
+    <img src="icon.png" alt="BIHAR DIPLOMA HUB" style="width:72px; height:72px; border-radius:18px; box-shadow:0 6px 16px rgba(10,61,145,0.25); margin-bottom:10px;">
+    <h1 style="margin:0; font-size:20px; color:#0f172a; font-weight:800;">BIHAR DIPLOMA HUB</h1>
+    <p style="margin:4px 0 0; font-size:12px; color:#64748b; font-weight:600;">SBTE Semester &amp; Placement / JE Portal</p>
   </div>
 
   <div style="display:flex; background:#f1f5f9; padding:4px; border-radius:12px; margin-bottom:16px;">
@@ -94,14 +85,20 @@
         </select>
       </div>
       <div>
-        <label style="font-size:12px; font-weight:700; color:#334155;">Semester</label>
+        <label style="font-size:12px; font-weight:700; color:#334155;">Semester / Goal</label>
         <select id="regSem" required style="margin:4px 0 0;">
-          <option value="1st Sem">1st Semester</option>
-          <option value="2nd Sem">2nd Semester</option>
-          <option value="3rd Sem">3rd Semester</option>
-          <option value="4th Sem">4th Semester</option>
-          <option value="5th Sem">5th Semester</option>
-          <option value="6th Sem">6th Semester</option>
+          <optgroup label="College Semester">
+            <option value="1st Sem">1st Semester</option>
+            <option value="2nd Sem">2nd Semester</option>
+            <option value="3rd Sem">3rd Semester</option>
+            <option value="4th Sem">4th Semester</option>
+            <option value="5th Sem">5th Semester</option>
+            <option value="6th Sem">6th Semester</option>
+          </optgroup>
+          <optgroup label="Competition &amp; Jobs">
+            <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+            <option value="SSC JE / RRB JE">SSC JE / RRB JE</option>
+          </optgroup>
         </select>
       </div>
     </div>
@@ -115,11 +112,20 @@
   <p style="text-align:center; font-size:11px; color:#94a3b8; margin:16px 0 0;">© 2026 BIHAR DIPLOMA HUB • SBTE Bihar</p>
 </div>
 
-<script src="js/data.js?v=41"></script>
+<script src="js/data.js?v=65"></script>
 <script>
+function routeUser(user) {
+  const goal = (user && user.sem ? user.sem : '').toLowerCase();
+  if (goal.includes('placement') || goal.includes('je')) {
+    window.location.href = 'placement.html';
+  } else {
+    window.location.href = 'home.html';
+  }
+}
+
 const existingSession = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (existingSession && existingSession.email) {
-  window.location.href = 'home.html';
+  routeUser(existingSession);
 }
 
 function showMsg(text, isError) {
@@ -161,7 +167,7 @@ async function handleLogin(e) {
     const user = await loginStudent(email, pass);
     if (user) {
       localStorage.setItem('bdh_session', JSON.stringify(user));
-      window.location.href = 'home.html';
+      routeUser(user);
     } else {
       showMsg('Invalid email or password. Please check and try again.', true);
     }
@@ -189,9 +195,10 @@ async function handleRegister(e) {
   try {
     const res = await registerStudent(payload);
     if (res && res.success) {
-      localStorage.setItem('bdh_session', JSON.stringify(res.user || payload));
-      showMsg('Account created! Opening portal...', false);
-      setTimeout(() => { window.location.href = 'home.html'; }, 600);
+      const savedUser = res.user || payload;
+      localStorage.setItem('bdh_session', JSON.stringify(savedUser));
+      showMsg('Account created! Opening your dedicated portal...', false);
+      setTimeout(() => { routeUser(savedUser); }, 600);
     } else {
       showMsg((res && res.message) || 'Email already registered or error occurred.', true);
     }
