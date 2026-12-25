@@ -3,147 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Profile</title>
-<link rel="stylesheet" href="css/app.css?v=30">
+<title>BIHAR DIPLOMA HUB | Student Profile</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="css/app.css?v=67">
 </head>
 <body>
-<div>
-  <div class="top-header" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+<div style="padding-bottom: 90px;">
+  <div class="top-header" style="display:flex; justify-content:space-between; align-items:center;">
     <div style="display:flex; align-items:center; gap:12px;">
-      <div id="avatarCircle" style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#fff; flex-shrink:0;">S</div>
+      <div id="avatarCircle" style="width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800;">S</div>
       <div>
         <h1 id="profName" style="margin:0; font-size:18px;">Student</h1>
-        <p id="profMeta" style="margin:2px 0;">Branch • Semester</p>
-        <p id="profEmail" style="font-size:11px; opacity:0.85;">student@email.com</p>
+        <p id="profMeta" style="margin:2px 0; font-size:12px; opacity:0.9;">Branch • Goal</p>
+        <p id="profEmail" style="margin:0; font-size:11px; opacity:0.8;">email@example.com</p>
       </div>
     </div>
-    <button type="button" onclick="toggleEditProfile()" style="width:auto; padding:8px 13px; font-size:12px; background:rgba(255,255,255,0.22); margin:0; flex-shrink:0;">✏️ Edit</button>
+    <button type="button" onclick="toggleEdit()" style="width:auto; padding:7px 14px; font-size:12px; background:rgba(255,255,255,0.2); margin:0;">✏️ Edit</button>
   </div>
 
-  <div id="editProfileCard" class="clean-card hidden" style="border:2px solid #0A3D91;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0;">✏️ Edit Profile Details</h2>
-      <button type="button" onclick="toggleEditProfile()" style="width:28px; height:28px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; margin:0;">✕</button>
-    </div>
-    <input type="text" id="editName" placeholder="Full Name">
-    <select id="editBranch">
-      <option value="1st Year">1st Year (Group A & B)</option>
+  <div id="editBox" class="clean-card" style="display:none; border:1.5px solid #0A3D91;">
+    <h3 style="margin:0 0 10px; font-size:15px; color:#0A3D91;">Switch Branch or Study Mode</h3>
+    <label style="font-size:12px; font-weight:700;">Full Name</label>
+    <input type="text" id="editName" style="margin:4px 0 10px;">
+
+    <label style="font-size:12px; font-weight:700;">Branch</label>
+    <select id="editBranch" style="margin:4px 0 10px;">
       <option value="CSE">Computer Science (CSE)</option>
       <option value="Civil">Civil Engineering</option>
-      <option value="Mechanical">Mechanical Engineering</option>
       <option value="Electrical">Electrical Engineering</option>
-      <option value="Electronics">Electronics Engineering</option>
+      <option value="Mechanical">Mechanical Engineering</option>
+      <option value="Electronics">Electronics (ECE)</option>
     </select>
-    <select id="editSem">
-      <option value="1st Sem">1st Semester</option>
-      <option value="2nd Sem">2nd Semester</option>
-      <option value="3rd Sem">3rd Semester</option>
-      <option value="4th Sem">4th Semester</option>
-      <option value="5th Sem">5th Semester</option>
-      <option value="6th Sem">6th Semester</option>
+
+    <label style="font-size:12px; font-weight:700;">Select Portal Mode (Semester OR Placement/JE)</label>
+    <select id="editSem" style="margin:4px 0 14px;">
+      <optgroup label="College Semester Mode">
+        <option value="1st Sem">1st Semester</option>
+        <option value="2nd Sem">2nd Semester</option>
+        <option value="3rd Sem">3rd Semester</option>
+        <option value="4th Sem">4th Semester</option>
+        <option value="5th Sem">5th Semester</option>
+        <option value="6th Sem">6th Semester</option>
+      </optgroup>
+      <optgroup label="Competition &amp; Placement Mode">
+        <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+        <option value="SSC JE / RRB JE">SSC JE / RRB JE</option>
+      </optgroup>
     </select>
-    <button type="button" id="saveProfBtn" onclick="saveProfileChanges()" style="margin:0;">💾 Save Changes</button>
+
+    <button type="button" onclick="saveProfileChanges()" style="margin:0; background:#059669;">Save &amp; Open Portal →</button>
   </div>
 
-  <div class="stat-grid">
-    <div class="stat-box">
-      <small>Enrolled Courses</small>
-      <strong id="enrolledCount">1</strong>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px;">
+    <div class="clean-card" style="margin:0; text-align:center;">
+      <div style="font-size:11px; color:#64748b; font-weight:700;">Active Portal Mode</div>
+      <div id="modeStat" style="font-size:15px; font-weight:800; color:#0A3D91; margin-top:4px;">Semester</div>
     </div>
-    <div class="stat-box">
-      <small>Last Mock Score</small>
-      <strong id="mockScore">Not Attempted</strong>
+    <div class="clean-card" style="margin:0; text-align:center;">
+      <div style="font-size:11px; color:#64748b; font-weight:700;">Last Mock Score</div>
+      <div style="font-size:15px; font-weight:800; color:#0f172a; margin-top:4px;">Ready</div>
     </div>
   </div>
 
   <div class="clean-card">
-    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px;">
-      <span>Semester Study Progress</span>
-      <span style="color:#0A3D91;">65%</span>
-    </div>
-    <div style="width:100%; height:10px; background:#e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:14px;">
-      <div style="width:65%; height:100%; background:linear-gradient(90deg,#0A3D91,#2563eb); border-radius:10px;"></div>
-    </div>
-    <button type="button" onclick="window.location.href='courses.html'" style="margin-bottom:0;">🎓 My Enrolled Batches →</button>
+    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Quick Portal Switcher</div>
+    <button type="button" onclick="window.location.href='home.html'" style="margin:0 0 8px; background:#0A3D91;">🎓 Open College Semester Portal</button>
+    <button type="button" onclick="window.location.href='placement.html'" style="margin:0; background:#4f46e5;">💼 Open Placement &amp; JE Competition Hub</button>
   </div>
 
-  <div class="clean-card" style="background:#f8fafc; border:1px solid #e2e8f0;">
-    <h3 style="font-size:13px; color:#475569;">ℹ️ Disclaimer</h3>
-    <p style="font-size:12px; color:#64748b; margin-bottom:12px;">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
-    <button type="button" onclick="logoutUser()" style="background:#dc2626; margin:0;">🚪 Logout from Account</button>
+  <div class="clean-card">
+    <div style="font-size:12px; font-weight:800; color:#334155;">ℹ️ Disclaimer</div>
+    <p style="font-size:11px; color:#64748b; margin:4px 0 12px;">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
+    <button type="button" onclick="logoutUser()" style="margin:0; background:#dc2626;">🚪 Logout from Account</button>
   </div>
 </div>
 
 <nav>
-  <a href="home.html"><span>🏠</span>Home</a>
+  <a href="home.html" id="navHome"><span>🏠</span>Home</a>
   <a href="courses.html"><span>🎓</span>Courses</a>
-  <a href="home.html"><span>📝</span>Tests</a>
+  <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html" class="active"><span>👤</span>Profile</a>
 </nav>
 
-<script src="js/data.js?v=30"></script>
 <script>
-let s = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (!s) {
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) {
   window.location.href = 'index.html';
 } else {
-  renderProfileUI();
+  document.getElementById('profName').textContent = session.name || 'Student';
+  document.getElementById('avatarCircle').textContent = (session.name || 'S')[0].toUpperCase();
+  document.getElementById('profMeta').textContent = `${session.branch || 'CSE'} • ${session.sem || '1st Sem'}`;
+  document.getElementById('profEmail').textContent = session.email || '';
+  document.getElementById('editName').value = session.name || '';
+  document.getElementById('editBranch').value = session.branch || 'CSE';
+  document.getElementById('editSem').value = session.sem || '1st Sem';
+
+  const isComp = (session.sem || '').toLowerCase().includes('placement') || (session.sem || '').toLowerCase().includes('je');
+  document.getElementById('modeStat').textContent = isComp ? 'Placement / JE' : 'Semester';
+  if (isComp) document.getElementById('navHome').href = 'placement.html';
 }
 
-function renderProfileUI() {
-  const n = s.name || 'Student';
-  document.getElementById('avatarCircle').textContent = n.charAt(0).toUpperCase();
-  document.getElementById('profName').textContent = n;
-  document.getElementById('profMeta').textContent = `${s.branch || 'SBTE'} • ${s.sem || 'Semester'}`;
-  document.getElementById('profEmail').textContent = s.email || '';
+function toggleEdit() {
+  const box = document.getElementById('editBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
 }
 
-function toggleEditProfile() {
-  const card = document.getElementById('editProfileCard');
-  card.classList.toggle('hidden');
-  if (!card.classList.contains('hidden')) {
-    document.getElementById('editName').value = s.name || '';
-    document.getElementById('editBranch').value = s.branch || '1st Year';
-    document.getElementById('editSem').value = s.sem || '1st Sem';
-  }
+function saveProfileChanges() {
+  const updated = {
+    ...session,
+    name: document.getElementById('editName').value.trim() || session.name,
+    branch: document.getElementById('editBranch').value,
+    sem: document.getElementById('editSem').value
+  };
+  localStorage.setItem('bdh_session', JSON.stringify(updated));
+  const isComp = updated.sem.toLowerCase().includes('placement') || updated.sem.toLowerCase().includes('je');
+  window.location.href = isComp ? 'placement.html' : 'home.html';
 }
-
-async function saveProfileChanges() {
-  const btn = document.getElementById('saveProfBtn');
-  btn.textContent = 'Saving...';
-  s.name = document.getElementById('editName').value.trim() || s.name;
-  s.branch = document.getElementById('editBranch').value;
-  s.sem = document.getElementById('editSem').value;
-  localStorage.setItem('bdh_session', JSON.stringify(s));
-
-  try {
-    if (typeof SUPABASE_URL !== 'undefined' && s.email) {
-      await fetch(`${SUPABASE_URL}/rest/v1/students?email=eq.${encodeURIComponent(s.email)}`, {
-        method: 'PATCH',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ name: s.name, branch: s.branch, sem: s.sem })
-      });
-    }
-  } catch (err) {}
-
-  btn.textContent = '💾 Save Changes';
-  renderProfileUI();
-  toggleEditProfile();
-  alert('✅ Profile updated successfully!');
-}
-
-const unlocked = JSON.parse(localStorage.getItem('bdh_unlocked') || '[]');
-document.getElementById('enrolledCount').textContent = unlocked.length + 1;
-document.getElementById('mockScore').textContent = localStorage.getItem('bdh_last_score') || 'Not Attempted';
 
 function logoutUser() {
   localStorage.removeItem('bdh_session');
   window.location.href = 'index.html';
 }
 </script>
-<script src="js/ai-helper.js?v=30"></script>
+<script src="js/ai-helper.js?v=67"></script>
 </body>
 </html>
