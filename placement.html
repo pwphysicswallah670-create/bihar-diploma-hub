@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Placements &amp; JE Competition Hub</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 86px; }
+  .hero-box { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; padding: 18px 16px 20px; border-radius: 0 0 22px 22px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .switch-btn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .badge-pro { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 20px; }
+  .hero-box h1 { margin: 0; font-size: 19px; font-weight: 800; }
+  .hero-box p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+  .sec-card { background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .track-card { border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 10px; text-align: center; background: #ffffff; cursor: pointer; transition: 0.15s; }
+  .track-card.active, .track-card:active { border-color: #4f46e5; background: #eef2ff; transform: scale(0.98); }
+  .track-ico { font-size: 24px; margin-bottom: 5px; }
+  .track-name { font-size: 13px; font-weight: 800; color: #0f172a; }
+  .track-sub { font-size: 10px; color: #64748b; margin-top: 2px; font-weight: 600; }
+  .mat-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-top: 10px; background: #fff; }
+  .pill-tag { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 5px; }
+  .btn-open { width: 100%; background: #4f46e5; color: #fff; border: none; padding: 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  .opt-btn { width: 100%; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; margin-top: 6px; cursor: pointer; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 50; }
+  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav a.active { color: #4f46e5; }
+</style>
+</head>
+<body>
+<div class="hero-box">
+  <div class="top-row">
+    <button type="button" class="switch-btn" onclick="window.location.href='home.html'">⇄ Semester Mode</button>
+    <span class="badge-pro" id="branchPill">JE &amp; CAMPUS MODE</span>
+  </div>
+  <h1>Placements &amp; Competition Hub</h1>
+  <p id="welcomeSub">Dedicated Portal for Campus Drives, SSC JE, RRB JE &amp; AE/JE</p>
+</div>
+<div class="sec-card">
+  <div style="font-size:15px; font-weight:800; color:#0f172a;">Select Competition Folder</div>
+  <div style="font-size:11px; color:#64748b;">Only placement &amp; competitive exam materials appear here</div>
+  <div class="grid-4">
+    <div class="track-card active" id="tab-All" onclick="filterTrack('All')"><div class="track-ico">🎯</div><div class="track-name">All Vault</div><div class="track-sub">Complete Prep</div></div>
+    <div class="track-card" id="tab-Aptitude" onclick="filterTrack('Aptitude')"><div class="track-ico">🧠</div><div class="track-name">Aptitude</div><div class="track-sub">Quant &amp; Speed Math</div></div>
+    <div class="track-card" id="tab-Reasoning" onclick="filterTrack('Reasoning')"><div class="track-ico">🧩</div><div class="track-name">Reasoning</div><div class="track-sub">Logical &amp; Analytical</div></div>
+    <div class="track-card" id="tab-English" onclick="filterTrack('English')"><div class="track-ico">🗣️</div><div class="track-name">English &amp; HR</div><div class="track-sub">Grammar, GD &amp; Resume</div></div>
+    <div class="track-card" id="tab-Technical" onclick="filterTrack('Technical')" style="grid-column: span 2;"><div class="track-ico">⚙️</div><div class="track-name" id="techTitle">Technical Core (Branch Special)</div><div class="track-sub">SSC JE / RRB JE / Campus Technical Interview Qs</div></div>
+  </div>
+</div>
+<div class="sec-card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 id="listHead" style="margin:0; font-size:15px; font-weight:800;">📘 All Placement Materials</h2>
+    <span style="font-size:11px; font-weight:700; color:#059669;">FREE ACCESS</span>
+  </div>
+  <div id="placementList"></div>
+</div>
+<div class="sec-card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h2 style="margin:0; font-size:15px; font-weight:800;">⚡ Daily Placement &amp; JE Quick Quiz</h2>
+    <button type="button" onclick="nextQuiz()" style="background:#f1f5f9; border:none; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Next Q →</button>
+  </div>
+  <div id="quizBox"></div>
+</div>
+<nav>
+  <a href="placement.html" class="active"><span>💼</span>Placements</a>
+  <a href="courses.html"><span>🎓</span>Batches</a>
+  <a href="test.html"><span>📝</span>Mock Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+<script src="js/data.js?v=66"></script>
+<script>
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
+const userBranch = (session && session.branch ? session.branch : 'CSE');
+document.getElementById('branchPill').textContent = `${userBranch} • ${session.sem || 'JE & CAMPUS'}`;
+document.getElementById('welcomeSub').textContent = `Welcome ${session.name || 'Aspirant'} • Dedicated ${userBranch} Competition Vault`;
+document.getElementById('techTitle').textContent = `Technical Core (${userBranch} Special)`;
+
+const STARTER_PACK = [
+  { title: "Quantitative Aptitude Complete Formula & Shortcut Capsule", track: "Aptitude", info: "Percentage, Profit-Loss, Time & Work, Ratio, Number System (Hindi + English)", link: "https://" + ["www", "indiabix", "com"].join(".") + "/aptitude/questions-and-answers/" },
+  { title: "Logical Reasoning Top 200 Campus & SSC JE Practice Set", track: "Reasoning", info: "Coding-Decoding, Blood Relation, Series, Syllogism & Seating Arrangement", link: "https://" + ["www", "indiabix", "com"].join(".") + "/logical-reasoning/questions-and-answers/" },
+  { title: "English Communication, Resume Template & HR Interview Guide", track: "English", info: "Top 30 HR Questions with Best Answers + ATS Resume Format for Diploma", link: "https://" + ["www", "indiabix", "com"].join(".") + "/hr-interview/questions-and-answers/" },
+  { title: `${userBranch} Core Technical Interview & JE Master Notes`, track: "Technical", info: `Most asked ${userBranch} core subject questions for Campus Placement & SSC/RRB JE`, link: "https://" + ["ssc", "gov", "in"].join(".") + "/" }
+];
+
+let allItems = [...STARTER_PACK];
+
+function openSafe(url) {
+  let u = (url || '').trim();
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  window.open(u, '_blank', 'noopener');
+}
+
+async function loadCloudPlacements() {
+  try {
+    const sbHost = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+    const sbUrl = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg')) ? SUPABASE_URL : ('https://' + sbHost);
+    const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, { headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` } });
+    const rows = await res.json();
+    if (Array.isArray(rows)) {
+      const cloudOnly = rows.filter(r => {
+        const c = (r.category || '').toLowerCase();
+        const s = (r.sem || '').toLowerCase();
+        const b = (r.branch || '').toLowerCase();
+        const matchBranch = b === 'all' || b.includes(userBranch.toLowerCase()) || userBranch.toLowerCase().includes(b);
+        return matchBranch && (c.includes('place') || s.includes('place') || s.includes('je'));
+      }).map(r => {
+        const tLow = (r.title || '').toLowerCase();
+        let tr = 'Technical';
+        if (tLow.includes('aptitude') || tLow.includes('quant') || tLow.includes('math')) tr = 'Aptitude';
+        else if (tLow.includes('reason')) tr = 'Reasoning';
+        else if (tLow.includes('english') || tLow.includes('hr') || tLow.includes('resume')) tr = 'English';
+        return { title: r.title, track: tr, info: `${r.branch || 'All Branch'} • ${r.sem || 'Placement/JE'} • Live Cloud`, link: r.link || r.url };
+      });
+      allItems = [...cloudOnly, ...STARTER_PACK];
+    }
+  } catch (e) {}
+  filterTrack('All');
+}
+
+function filterTrack(track) {
+  document.querySelectorAll('.track-card').forEach(el => el.classList.remove('active'));
+  const activeEl = document.getElementById('tab-' + track);
+  if (activeEl) activeEl.classList.add('active');
+  document.getElementById('listHead').textContent = track === 'All' ? '📘 All Placement Materials' : `📘 ${track} Folder`;
+  const box = document.getElementById('placementList');
+  const list = track === 'All' ? allItems : allItems.filter(i => i.track === track);
+  box.innerHTML = list.map((item, idx) => {
+    const safeUrl = (item.link || '').replace(/'/g, "\\'");
+    return `<div class="mat-item"><span class="pill-tag">${item.track} • FREE</span><div style="font-size:14px; font-weight:800; color:#0f172a;">${idx + 1}. ${item.title}</div><div style="font-size:11px; color:#64748b; margin-top:4px;">${item.info}</div><button type="button" class="btn-open" onclick="openSafe('${safeUrl}')">Open Study Material ↗</button></div>`;
+  }).join('');
+}
+
+const QUIZZES = [
+  { q: "[Aptitude] A train 150m long passes a pole in 15 seconds. What is its speed in km/hr?", opts: ["36 km/hr", "45 km/hr", "54 km/hr", "60 km/hr"], ans: 0 },
+  { q: "[Reasoning] Find the next number in the series: 2, 6, 12, 20, 30, ?", opts: ["38", "40", "42", "44"], ans: 2 },
+  { q: "[English] Choose the correct synonym of 'ABUNDANT':", opts: ["Scarce", "Plentiful", "Rare", "Empty"], ans: 1 }
+];
+let qIdx = 0;
+
+function renderQuiz() {
+  const item = QUIZZES[qIdx];
+  document.getElementById('quizBox').innerHTML = `<div style="font-size:13px; font-weight:700; color:#1e293b; margin-bottom:6px;">${item.q}</div>` +
+    item.opts.map((o, i) => `<button type="button" class="opt-btn" onclick="checkQuiz(this, ${i === item.ans})">${o}</button>`).join('');
+}
+
+function checkQuiz(btn, isRight) {
+  btn.classList.add(isRight ? 'correct' : 'wrong');
+}
+
+function nextQuiz() {
+  qIdx = (qIdx + 1) % QUIZZES.length;
+  renderQuiz();
+}
+
+renderQuiz();
+loadCloudPlacements();
+</script>
+<script src="js/ai-helper.js?v=66"></script>
+</body>
+</html>
