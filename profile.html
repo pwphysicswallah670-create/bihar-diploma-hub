@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Student Profile</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=67">
+<link rel="stylesheet" href="css/app.css?v=140">
 </head>
 <body>
 <div style="padding-bottom: 90px;">
@@ -54,15 +54,15 @@
     <button type="button" onclick="saveProfileChanges()" style="margin:0; background:#059669;">Save &amp; Open Portal →</button>
   </div>
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px;">
-    <div class="clean-card" style="margin:0; text-align:center;">
-      <div style="font-size:11px; color:#64748b; font-weight:700;">Active Portal Mode</div>
-      <div id="modeStat" style="font-size:15px; font-weight:800; color:#0A3D91; margin-top:4px;">Semester</div>
+  <!-- 1-Click Viral Share Card -->
+  <div class="clean-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:1.5px solid #93c5fd;">
+    <div style="font-size:14px; font-weight:800; color:#0A3D91;">🚀 Share App with College Friends</div>
+    <p style="font-size:11px; color:#1e3a8a; margin:4px 0 10px;">Apne college ke WhatsApp aur Telegram group mein share karein aur sabki help karein!</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+      <button type="button" onclick="shareOnWhatsApp()" style="margin:0; background:#16a34a; font-size:12px; padding:10px;">💬 WhatsApp Share</button>
+      <button type="button" onclick="shareOnTelegram()" style="margin:0; background:#0284c7; font-size:12px; padding:10px;">✈️ Telegram Share</button>
     </div>
-    <div class="clean-card" style="margin:0; text-align:center;">
-      <div style="font-size:11px; color:#64748b; font-weight:700;">Last Mock Score</div>
-      <div style="font-size:15px; font-weight:800; color:#0f172a; margin-top:4px;">Ready</div>
-    </div>
+    <button type="button" onclick="copyAppLink()" style="margin:0; background:#0f172a; font-size:12px; padding:9px;">📋 Copy App Link (Instagram / Bio)</button>
   </div>
 
   <div class="clean-card">
@@ -86,6 +86,9 @@
 </nav>
 
 <script>
+const APP_URL = window.location.origin + '/';
+const SHARE_TEXT = `🎓 BIHAR DIPLOMA HUB (SBTE Bihar Portal) ab LIVE hai! 🚀\n\n✅ 1st se 6th Sem ke Handwritten Notes, 5-Year PYQs & Solutions\n✅ VVI Guess Papers + Placement & SSC JE Prep\n🎁 Coupon Code BDH50 lagane par Complete Batch sirf ₹49 mein!\n\n👉 Abhi kholein: ${APP_URL}`;
+
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) {
   window.location.href = 'index.html';
@@ -99,8 +102,25 @@ if (!session) {
   document.getElementById('editSem').value = session.sem || '1st Sem';
 
   const isComp = (session.sem || '').toLowerCase().includes('placement') || (session.sem || '').toLowerCase().includes('je');
-  document.getElementById('modeStat').textContent = isComp ? 'Placement / JE' : 'Semester';
   if (isComp) document.getElementById('navHome').href = 'placement.html';
+}
+
+function shareOnWhatsApp() {
+  const waHost = ['api', 'whatsapp', 'com'].join('.');
+  window.open(`https://${waHost}/send?text=${encodeURIComponent(SHARE_TEXT)}`, '_blank', 'noopener');
+}
+
+function shareOnTelegram() {
+  const tgHost = ['t', 'me'].join('.');
+  window.open(`https://${tgHost}/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(SHARE_TEXT)}`, '_blank', 'noopener');
+}
+
+function copyAppLink() {
+  navigator.clipboard.writeText(APP_URL).then(() => {
+    alert('✅ App Link Copied: ' + APP_URL);
+  }).catch(() => {
+    alert('App Link: ' + APP_URL);
+  });
 }
 
 function toggleEdit() {
@@ -125,6 +145,6 @@ function logoutUser() {
   window.location.href = 'index.html';
 }
 </script>
-<script src="js/ai-helper.js?v=67"></script>
+<script src="js/ai-helper.js?v=140"></script>
 </body>
 </html>
