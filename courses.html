@@ -3,177 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Courses</title>
-<link rel="stylesheet" href="css/app.css?v=19">
+<title>BIHAR DIPLOMA HUB | Semester Batches</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 86px; }
+  .hero { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 18px 16px 20px; border-radius: 0 0 22px 22px; }
+  .hero h1 { margin: 0; font-size: 19px; font-weight: 800; }
+  .hero p { margin: 4px 0 0; font-size: 12px; color: #dbeafe; }
+  .coupon-banner { background: #fef3c7; border: 1.5px dashed #f59e0b; color: #92400e; margin: 12px; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; text-align: center; }
+  .batch-card { background: #ffffff; margin: 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  .batch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sem-pill { background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+  .unlocked-pill { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+  .batch-title { margin: 8px 0 4px; font-size: 16px; font-weight: 800; color: #0f172a; }
+  .batch-desc { margin: 0 0 10px; font-size: 12px; color: #64748b; line-height: 1.4; }
+  .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .mrp { font-size: 14px; color: #94a3b8; text-decoration: line-through; font-weight: 700; }
+  .offer-price { font-size: 22px; font-weight: 900; color: #0f172a; }
+  .off-tag { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .btn-buy { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 12px; border-radius: 11px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-open-batch { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 11px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 100; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
+  .modal-sheet { background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 18px; max-height: 92vh; overflow-y: auto; }
+  .coupon-row { display: flex; gap: 8px; margin: 10px 0 6px; }
+  .coupon-row input { flex: 1; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+  .coupon-row button { background: #0f172a; color: #fff; border: none; padding: 0 14px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .utr-input { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 700; margin: 6px 0 10px; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 50; }
+  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav a.active { color: #0A3D91; }
+</style>
 </head>
 <body>
-<div>
-  <div class="top-header" style="display:flex; justify-content:space-between; align-items:center;">
-    <div>
-      <p>SBTE Bihar Exam-Oriented Packs</p>
-      <h1>Diploma Batches</h1>
-    </div>
-    <a href="home.html" style="background:rgba(255,255,255,0.2); color:#fff; padding:7px 12px; border-radius:10px; text-decoration:none; font-size:12px; font-weight:700;">← Home</a>
-  </div>
-
-  <div id="coursesList"></div>
+<div class="hero">
+  <h1 id="branchTitle">Mechanical • Semester Batches</h1>
+  <p>Buy Individual Semester • Subject-Wise Notes, PYQs &amp; VVI</p>
 </div>
-
-<div id="upiModal" style="display:none !important; position:fixed; inset:0; background:rgba(15,23,42,0.75); align-items:center; justify-content:center; padding:14px; z-index:999;" onclick="if(event.target===this) closeUPI()">
-  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:420px; border-radius:22px; padding:18px; max-height:90vh; overflow-y:auto; box-shadow:0 12px 32px rgba(0,0,0,0.3);">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span class="badge" style="margin:0; background:#dcfce7; color:#166534;">🔒 100% SAFE UPI PAYMENT</span>
-      <button type="button" onclick="closeUPI()" style="width:30px; height:30px; padding:0; border-radius:50%; background:#fee2e2; color:#b91c1c; font-weight:bold; margin:0;">✕</button>
+<div class="coupon-banner">
+  🎁 SPECIAL OFFER: Apply Coupon <b>BDH50</b> or <b>SBTE49</b> at checkout to unlock any Semester at just <b>₹49</b>!
+</div>
+<div id="batchContainer"></div>
+<div class="modal-bg" id="payModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">🔒 100% SAFE UPI PAYMENT</span>
+      <span onclick="closeModal()" style="font-size:20px; cursor:pointer; color:#64748b; font-weight:800;">✕</span>
     </div>
-
-    <h3 id="upiCourseTitle" style="font-size:15px; margin-bottom:8px; color:#0f172a;">Batch Name</h3>
-
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px 14px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span style="color:#475569; font-weight:600; font-size:13px;">Total Payable</span>
-      <span id="upiCoursePrice" style="color:#0A3D91; font-weight:800; font-size:20px;">₹199</span>
+    <h3 id="mBatchName" style="margin:8px 0 2px; font-size:15px; font-weight:800;">1st Semester Complete Batch</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#eff6ff; padding:8px 12px; border-radius:10px; margin:8px 0;">
+      <span style="font-size:12px; font-weight:700; color:#1e3a8a;">Total Payable <span style="text-decoration:line-through; color:#64748b; font-size:11px;">₹499</span></span>
+      <span id="finalAmtText" style="font-size:20px; font-weight:900; color:#0A3D91;">₹99</span>
     </div>
-
-    <div style="text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:10px; margin-bottom:10px;">
-      <p style="font-size:11px; color:#475569; font-weight:700; margin-bottom:6px;">Scan QR or Take Screenshot & Pay in PhonePe / GPay / Paytm</p>
-      <img id="upiQrImg" src="" alt="UPI QR Code" style="width:165px; height:165px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; padding:6px;">
+    <div class="coupon-row">
+      <input type="text" id="couponInput" placeholder="Coupon Code (BDH50)">
+      <button type="button" onclick="applyCoupon()">APPLY</button>
     </div>
-
-    <div style="background:#eff6ff; border:1px dashed #93c5fd; padding:8px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span style="font-size:12px; color:#1e3a8a; font-weight:700; word-break:break-all;">UPI ID: <span id="displayUpiId">6202116296-i470@ibl</span></span>
-      <button type="button" onclick="copyUPIId()" style="width:auto; padding:5px 12px; font-size:11px; margin:0 0 0 8px; background:#0A3D91; flex-shrink:0;">📋 Copy</button>
+    <div id="couponMsg" style="font-size:11px; font-weight:700; margin-bottom:6px;"></div>
+    <div style="text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:8px;">
+      <div style="font-size:11px; color:#64748b; margin-bottom:6px;">Scan QR or Take Screenshot &amp; Pay in PhonePe / GPay / Paytm</div>
+      <img id="qrImg" src="" alt="UPI QR" style="width:145px; height:145px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; padding:4px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px 10px; margin-top:8px;">
+        <span style="font-size:11px; font-weight:800; color:#0f172a;">UPI ID: 6202116296-1470@ibl</span>
+        <button type="button" onclick="copyUpiId()" style="background:#0A3D91; color:#fff; border:none; padding:4px 9px; border-radius:6px; font-size:10px; font-weight:700; cursor:pointer;">📋 Copy</button>
+      </div>
     </div>
-
-    <a id="upiPayLink" href="#" style="display:block; text-align:center; background:#16a34a; color:#ffffff; padding:11px; border-radius:12px; text-decoration:none; font-weight:700; font-size:13px; margin-bottom:10px;">⚡ Open UPI App Directly</a>
-
-    <div style="border-top:1px solid #e2e8f0; padding-top:10px;">
-      <p style="font-size:11.5px; color:#475569; font-weight:600; margin-bottom:6px;">Payment ke baad 12-digit UTR / Ref No. dalein:</p>
-      <input type="text" id="utrInput" maxlength="16" inputmode="numeric" placeholder="Enter 12-digit UPI Ref / UTR Number" style="margin-bottom:8px;">
-      <button type="button" onclick="verifyUTR()" style="margin:0;">✅ Verify & Unlock Course</button>
-    </div>
+    <button type="button" onclick="payViaUPI()" style="width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">⚡ Open UPI App Directly (<span id="btnPayAmt">₹99</span>)</button>
+    <label style="font-size:11px; font-weight:700; color:#334155;">Payment ke baad 12-digit UTR / Ref No. dalein:</label>
+    <input type="text" id="utrInput" class="utr-input" maxlength="12" inputmode="numeric" placeholder="Enter 12-digit UPI Ref / UTR Number">
+    <button type="button" onclick="confirmUnlock()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">✅ Verify &amp; Unlock Course</button>
   </div>
 </div>
-
 <nav>
   <a href="home.html"><span>🏠</span>Home</a>
   <a href="courses.html" class="active"><span>🎓</span>Courses</a>
-  <a href="home.html"><span>📝</span>Tests</a>
+  <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
+  <script>
+const MY_UPI_ID = '6202116296-1470@ibl';
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
 
-<script src="js/data.js?v=19"></script>
-<script>
-if (!localStorage.getItem('bdh_session')) {
-  window.location.href = 'index.html';
-}
+const userBranch = (session && session.branch ? session.branch : 'Mechanical');
+document.getElementById('branchTitle').textContent = `${userBranch} • Semester Batches`;
 
-const MY_PERSONAL_UPI = '6202116296-i470@ibl';
-
-const batches = [
-  {
-    id: 'sbte-3rd-all',
-    tag: 'TRENDING • All Branches',
-    title: 'SBTE 3rd Sem Complete Mastery Batch',
-    features: ['Full Syllabus PDF Notes', 'Chapter-wise Video Lectures', 'Last 5 Years Solved PYQs', '15 Online Mock Tests'],
-    price: 199,
-    oldPrice: 999
-  },
-  {
-    id: 'cse-4th-pro',
-    tag: 'BESTSELLER • CSE',
-    title: 'CSE 4th Sem OS, DBMS & Python Batch',
-    features: ['Handwritten Notes PDF', 'Practical Lab Programs', 'VVI Exam Guess Questions', 'Doubt Support'],
-    price: 149,
-    oldPrice: 799
-  },
-  {
-    id: 'sbte-pyq-free',
-    tag: '100% FREE • All Branches',
-    title: 'SBTE Last 5 Years Question Bank (2021–2025)',
-    features: ['1st to 6th Semester Papers', 'Branch-wise Sorted PDFs', 'Direct Download Access'],
-    price: 0,
-    oldPrice: 0
-  }
+const SEM_LIST = [
+  { id: '1st Sem', label: '1st Semester Complete Batch', subjects: 'Basic Engg. Math, Applied Chemistry - A, Intro to AI, Engg. Drawing & All 6 Subjects' },
+  { id: '2nd Sem', label: '2nd Semester Complete Batch', subjects: 'All 2nd Sem Subjects • Handwritten Notes, 5-Year PYQs & VVI Guess' },
+  { id: '3rd Sem', label: '3rd Semester Complete Batch', subjects: `${userBranch} 3rd Sem Core Subjects • Notes, PYQs & VVI` },
+  { id: '4th Sem', label: '4th Semester Complete Batch', subjects: `${userBranch} 4th Sem Core Subjects • Notes, PYQs & VVI` },
+  { id: '5th Sem', label: '5th Semester Complete Batch', subjects: `${userBranch} 5th Sem Core Subjects • Notes, PYQs & VVI` },
+  { id: '6th Sem', label: '6th Semester Complete Batch', subjects: `${userBranch} 6th Sem Final Subjects • Notes, PYQs & VVI` }
 ];
 
-let selectedBatch = null;
+let selectedSem = '';
+let currentPrice = 99;
+
+function getPurchased() {
+  try { return JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]'); }
+  catch (e) { return []; }
+}
+
+function updateQrAndPay() {
+  document.getElementById('finalAmtText').textContent = `₹${currentPrice}`;
+  document.getElementById('btnPayAmt').textContent = `₹${currentPrice}`;
+  const upiUri = `upi://pay?pa=${MY_UPI_ID}&pn=BIHAR%20DIPLOMA%20HUB&am=${currentPrice}&cu=INR`;
+  const qrHost = ['api', 'qrserver', 'com'].join('.');
+  document.getElementById('qrImg').src = `https://${qrHost}/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}`;
+}
 
 function renderBatches() {
-  const unlocked = JSON.parse(localStorage.getItem('bdh_unlocked') || '[]');
-  document.getElementById('coursesList').innerHTML = batches.map(b => {
-    const isFree = b.price === 0;
-    const isUnlocked = isFree || unlocked.includes(b.id);
+  const bought = getPurchased();
+  const box = document.getElementById('batchContainer');
+  box.innerHTML = SEM_LIST.map(s => {
+    const key = `${userBranch}_${s.id}`;
+    const isUnlocked = bought.includes(key);
     return `
-      <div class="course-card">
-        <span class="badge" style="${isFree ? 'background:#dcfce7; color:#166534;' : ''}">${b.tag}</span>
-        <h3>${b.title}</h3>
-        <ul>${b.features.map(f => `<li>${f}</li>`).join('')}</ul>
-        <div class="price-row">
-          <div>
-            <span class="price-tag" style="${isFree ? 'color:#16a34a;' : ''}">${isFree ? 'FREE' : '₹' + b.price}</span>
-            ${b.oldPrice ? `<span class="price-old">₹${b.oldPrice}</span>` : ''}
-          </div>
-          ${isUnlocked
-            ? `<button type="button" onclick="window.location.href='home.html'" style="width:auto; padding:10px 18px; margin:0; background:#16a34a;">Open Batch →</button>`
-            : `<button type="button" onclick="openUPI('${b.id}')" style="width:auto; padding:10px 22px; margin:0;">Buy Now</button>`
-          }
+      <div class="batch-card">
+        <div class="batch-top">
+          <span class="sem-pill">${userBranch} • ${s.id}</span>
+          ${isUnlocked ? '<span class="unlocked-pill">✓ UNLOCKED</span>' : '<span class="off-tag">80% OFF + COUPON</span>'}
         </div>
-      </div>
-    `;
+        <h2 class="batch-title">${s.label}</h2>
+        <p class="batch-desc">${s.subjects}</p>
+        <div class="price-row">
+          <span class="mrp">₹499</span>
+          <span class="offer-price">₹99</span>
+          <span style="font-size:11px; color:#16a34a; font-weight:800;">(₹49 with code BDH50)</span>
+        </div>
+        ${isUnlocked
+          ? `<button type="button" class="btn-open-batch" onclick="openSemSubjects('${s.id}')">Open ${s.id} Subject Folders →</button>`
+          : `<button type="button" class="btn-buy" onclick="openCheckout('${s.id}', '${s.label}')">Buy ${s.id} Batch (₹99 / ₹49) →</button>`}
+      </div>`;
   }).join('');
 }
 
-function openUPI(id) {
-  selectedBatch = batches.find(x => x.id === id);
-  if (!selectedBatch) return;
-  const upiId = MY_PERSONAL_UPI;
-  const upiUri = `upi://pay?pa=${upiId}&pn=BIHAR%20DIPLOMA%20HUB&am=${selectedBatch.price}&cu=INR`;
-  const qrHost = ["api", "qrserver", "com"].join(".");
-  const qrUrl = "https://" + qrHost + "/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upiUri);
-
-  document.getElementById('upiCourseTitle').textContent = selectedBatch.title;
-  document.getElementById('upiCoursePrice').textContent = '₹' + selectedBatch.price;
-  document.getElementById('displayUpiId').textContent = upiId;
-  document.getElementById('upiPayLink').href = upiUri;
-  document.getElementById('upiQrImg').src = qrUrl;
+function openCheckout(semId, label) {
+  selectedSem = semId;
+  currentPrice = 99;
+  document.getElementById('mBatchName').textContent = `${userBranch} ${label}`;
+  document.getElementById('couponInput').value = '';
+  document.getElementById('couponMsg').textContent = '';
   document.getElementById('utrInput').value = '';
-  document.getElementById('upiModal').style.setProperty('display', 'flex', 'important');
+  updateQrAndPay();
+  document.getElementById('payModal').style.display = 'flex';
 }
 
-function closeUPI() {
-  document.getElementById('upiModal').style.setProperty('display', 'none', 'important');
+function closeModal() {
+  document.getElementById('payModal').style.display = 'none';
 }
 
-function copyUPIId() {
-  const upiId = MY_PERSONAL_UPI;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(upiId).then(() => {
-      alert('UPI ID Copy ho gaya: ' + upiId + '\nAb PhonePe/GPay/Paytm mein paste karke pay karein.');
-    }).catch(() => {
-      window.prompt('UPI ID copy karein:', upiId);
-    });
+function copyUpiId() {
+  navigator.clipboard.writeText(MY_UPI_ID).then(() => {
+    alert('UPI ID Copied: ' + MY_UPI_ID);
+  }).catch(() => {
+    alert('UPI ID: ' + MY_UPI_ID);
+  });
+}
+
+function applyCoupon() {
+  const code = (document.getElementById('couponInput').value || '').trim().toUpperCase();
+  const msg = document.getElementById('couponMsg');
+  if (code === 'BDH50' || code === 'SBTE49' || code === 'BIHAR50') {
+    currentPrice = 49;
+    updateQrAndPay();
+    msg.style.color = '#16a34a';
+    msg.textContent = '🎉 Coupon Applied! QR & Amount updated to ₹49.';
   } else {
-    window.prompt('UPI ID copy karein:', upiId);
+    msg.style.color = '#dc2626';
+    msg.textContent = 'Invalid coupon code. Try BDH50 or SBTE49.';
   }
 }
 
-function verifyUTR() {
-  const utr = document.getElementById('utrInput').value.replace(/\s+/g, '');
-  if (utr.length < 10) {
-    alert('Kripya sahi 12-digit UPI UTR / Reference number darj karein.');
+function payViaUPI() {
+  const note = encodeURIComponent(`BDH ${userBranch} ${selectedSem}`);
+  window.location.href = `upi://pay?pa=${MY_UPI_ID}&pn=BIHAR%20DIPLOMA%20HUB&am=${currentPrice}&cu=INR&tn=${note}`;
+}
+
+function confirmUnlock() {
+  const utr = (document.getElementById('utrInput').value || '').trim();
+  if (!/^\d{12}$/.test(utr)) {
+    alert('Please enter a valid 12-digit UPI Ref / UTR Number after payment!');
     return;
   }
-  const unlocked = JSON.parse(localStorage.getItem('bdh_unlocked') || '[]');
-  if (selectedBatch && !unlocked.includes(selectedBatch.id)) {
-    unlocked.push(selectedBatch.id);
+  const bought = getPurchased();
+  const key = `${userBranch}_${selectedSem}`;
+  if (!bought.includes(key)) {
+    bought.push(key);
+    localStorage.setItem('bdh_purchased_sems', JSON.stringify(bought));
   }
-  localStorage.setItem('bdh_unlocked', JSON.stringify(unlocked));
-  closeUPI();
-  alert('🎉 Payment Verified! Course Unlocked Successfully.');
+  closeModal();
   renderBatches();
+  openSemSubjects(selectedSem);
+}
+
+function openSemSubjects(semId) {
+  window.location.href = `batch-view.html?sem=${encodeURIComponent(semId)}`;
 }
 
 renderBatches();
 </script>
-<script src="js/ai-helper.js?v=19"></script>
 </body>
 </html>
