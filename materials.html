@@ -1,41 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Materials</title>
-<link rel="icon" type="image/png" href="icon.png">
-<style>
-  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
-  .hdr{background:linear-gradient(135deg,#0A3D91,#1e3a8a);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30}
-  .bk{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
-  .card{background:#fff;margin:10px 12px;border-radius:14px;padding:13px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:#dbeafe;color:#1e40af;margin-bottom:4px}
-  .tag.free{background:#dcfce7;color:#166534}
-  .btn{border:none;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer;color:#fff;background:#0A3D91}
-  .sv{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-  .viewer{display:none;position:fixed;inset:0;background:#0f172a;z-index:999;flex-direction:column}
-  .vbar{background:#1e293b;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-</style>
-</head>
-<body>
-<div class="hdr">
-  <button type="button" class="bk" onclick="location.href='home.html'">← Back</button>
-  <div style="min-width:0">
-    <div id="mTitle" style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Study Materials</div>
-    <div id="mSub" style="font-size:11px;opacity:.88">Loading...</div>
-  </div>
-</div>
-<div id="mList"></div>
-<div class="viewer" id="pdfViewer">
-  <div class="vbar">
-    <div id="vName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Document</div>
-    <button type="button" class="bk" onclick="closeViewer()">✕ Close</button>
-  </div>
-  <iframe id="vFrame" style="flex:1;width:100%;border:0;background:#fff"></iframe>
-</div>
- <script>
+<script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
@@ -47,7 +10,7 @@ const q = (params.get('q') || '').trim().toLowerCase();
 const onlySaved = params.get('saved') === '1';
 const branch = (sess && sess.branch) || 'Mechanical';
 document.getElementById('mTitle').textContent = onlySaved ? 'Saved Notes' : (q ? 'Search: ' + q : sem + (cat ? ' • ' + cat : ''));
-document.getElementById('mSub').textContent = branch;
+document.getElementById('mSub').textContent = branch + ' • 1st File FREE DEMO • Rest PAID';
 
 function getArr(k) {
   try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; }
@@ -55,6 +18,11 @@ function getArr(k) {
 }
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let loadedRows = [];
+
+function isUnlocked(item, idx) {
+  const bought = getArr('bdh_purchased_sems');
+  return idx === 0 || bought.includes(branch + '_' + (item.semester || sem));
+}
 
 function toggleSave(idx) {
   const item = loadedRows[idx];
@@ -70,9 +38,11 @@ function toggleSave(idx) {
 function openItem(idx) {
   const item = loadedRows[idx];
   if (!item) return;
-  const bought = getArr('bdh_purchased_sems');
-  const unlocked = bought.includes(branch + '_' + (item.semester || sem)) || idx < 2;
-  if (!unlocked) { alert('Is file ko kholne ke liye Courses tab mein BDH50 code se ₹49 batch unlock karein.'); location.href = 'courses.html'; return; }
+  if (!isUnlocked(item, idx)) {
+    alert('Yeh Paid content hai. Courses tab mein BDH50 code se ₹49 mein poora batch unlock karein.');
+    location.href = 'courses.html';
+    return;
+  }
   localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: item.semester || sem }));
   const raw = String(item.file_url || item.url || '').trim();
   if (!raw) { alert('File link abhi upload nahi hua hai.'); return; }
@@ -92,7 +62,12 @@ function renderList(rows) {
   }
   box.innerHTML = rows.map((r, i) => {
     const isSv = saved.some(x => x.title === r.title && x.file_url === r.file_url);
-    return '<div class="card"><div style="min-width:0"><span class="tag ' + (i < 2 ? 'free' : '') + '">' + (i < 2 ? 'FREE DEMO' : esc(r.category || cat || 'NOTES')) + '</span><div style="font-size:14px;font-weight:700;word-wrap:break-word">' + esc(r.title) + '</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn sv" onclick="toggleSave(' + i + ')">' + (isSv ? '🔖' : '☆') + '</button><button type="button" class="btn" onclick="openItem(' + i + ')">Open</button></div></div>';
+    const unlocked = isUnlocked(r, i);
+    const badgeCls = i === 0 ? 'demo' : (unlocked ? 'open' : 'paid');
+    const badgeTxt = i === 0 ? '● FREE DEMO' : (unlocked ? 'UNLOCKED' : '🔒 PAID');
+    const btnTxt = unlocked ? 'Open' : '🔒 Unlock';
+    const btnCls = unlocked ? 'btn' : 'btn unlock';
+    return '<div class="card ' + (unlocked ? '' : 'locked') + '"><div style="min-width:0"><span class="tag ' + badgeCls + '">' + badgeTxt + '</span><div style="font-size:14px;font-weight:700;word-wrap:break-word">' + esc(r.title) + '</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn sv" onclick="toggleSave(' + i + ')">' + (isSv ? '🔖' : '☆') + '</button><button type="button" class="' + btnCls + '" onclick="openItem(' + i + ')">' + btnTxt + '</button></div></div>';
   }).join('');
 }
 
