@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Live CBT Mock Test</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
+  .timer-pill { background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 10px; }
+  .card { background: #ffffff; margin: 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); max-width: 600px; }
+  .q-num { display: inline-block; background: #eff6ff; color: #0A3D91; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; }
+  .q-text { margin: 0 0 12px; font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .opt-btn { display: block; width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #1e293b; cursor: pointer; }
+  .opt-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .btn-submit { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
+  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav a.active { color: #0A3D91; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <h1 style="margin:0; font-size:16px; font-weight:800;" id="testHead">SBTE CBT Mock Test</h1>
+    <p style="margin:2px 0 0; font-size:11px; opacity:0.9;" id="testSub">Online Practice Exam</p>
+  </div>
+  <div class="timer-pill" id="timerBox">⏱️ 10:00</div>
+</div>
+
+<div id="resultBanner" class="card" style="display:none; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; text-align:center;">
+  <div style="font-size:11px; font-weight:800; color:#fbbf24;">TEST COMPLETED</div>
+  <h2 id="scoreText" style="margin:6px 0; font-size:24px; font-weight:900;">0 / 10</h2>
+  <p id="accuracyText" style="margin:0 0 12px; font-size:12px; color:#cbd5e1;">Review all correct answers below</p>
+  <button type="button" onclick="restartTest()" style="background:#f59e0b; color:#000; border:none; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">↻ Retake Mock Test</button>
+</div>
+
+<div id="quizContainer"></div>
+
+<div style="margin:12px; max-width:600px;" id="submitWrap">
+  <button type="button" class="btn-submit" onclick="submitTest()">✅ Submit Mock Test &amp; See Result</button>
+</div>
+
+<nav>
+  <a href="home.html"><span>🏠</span>Home</a>
+  <a href="courses.html"><span>🎓</span>Courses</a>
+  <a href="test.html" class="active"><span>📝</span>Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+  <script>
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
+
+const userBranch = (session && session.branch ? session.branch : 'Mechanical');
+const userSem = (session && session.sem ? session.sem : '1st Sem');
+document.getElementById('testHead').textContent = `${userBranch} • CBT Mock Test`;
+document.getElementById('testSub').textContent = `${userSem} • SBTE Bihar Pattern`;
+
+const QUESTIONS = [
+  { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is the value of cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0 },
+  { q: 'Which chemical bond is formed by the complete transfer of electrons from one atom to another?', opts: ['Covalent bond', 'Ionic (Electrovalent) bond', 'Metallic bond', 'Hydrogen bond'], ans: 1 },
+  { q: 'What is the SI unit of Dynamic Viscosity?', opts: ['Newton-second / m² (Pa·s)', 'm² / second', 'Joule / second', 'Watt / m²'], ans: 0 },
+  { q: 'In Engineering Drawing, which line is used to represent hidden edges of an object?', opts: ['Continuous thick line', 'Dashed medium line', 'Chain thin line', 'Wavy line'], ans: 1 },
+  { q: 'Which of the following is a supervised machine learning task in Artificial Intelligence?', opts: ['Image Classification', 'K-Means Clustering', 'Apriori Association', 'Random Noise'], ans: 0 },
+  { q: 'What is the derivative of sin(2x) with respect to x?', opts: ['cos(2x)', '2 cos(2x)', '-2 cos(2x)', '2 sin(2x)'], ans: 1 },
+  { q: 'Which gas is the primary cause of the Greenhouse Effect and global warming?', opts: ['Oxygen', 'Nitrogen', 'Carbon Dioxide (CO₂)', 'Argon'], ans: 2 },
+  { q: 'According to Ohm’s Law, at constant temperature, current (I) is directly proportional to:', opts: ['Resistance', 'Voltage (Potential Difference)', 'Resistivity', 'Conductance'], ans: 1 },
+  { q: 'Which crystal structure has the highest Atomic Packing Factor (APF = 0.74)?', opts: ['Simple Cubic (SC)', 'Body-Centered Cubic (BCC)', 'Face-Centered Cubic (FCC)', 'Amorphous'], ans: 2 },
+  { q: 'In formal technical communication, what does "CC" stand for in an email?', opts: ['Carbon Copy', 'Central Control', 'Content Check', 'Client Copy'], ans: 0 }
+];
+
+let userAnswers = {};
+let isSubmitted = false;
+let secondsLeft = 600;
+let timerInterval = null;
+
+function startTimer() {
+  clearInterval(timerInterval);
+  secondsLeft = 600;
+  timerInterval = setInterval(() => {
+    if (isSubmitted) { clearInterval(timerInterval); return; }
+    secondsLeft--;
+    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+    const s = String(secondsLeft % 60).padStart(2, '0');
+    document.getElementById('timerBox').textContent = `⏱️ ${m}:${s}`;
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+    }
+  }, 1000);
+}
+
+function selectOption(qIdx, optIdx) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = optIdx;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quizContainer');
+  box.innerHTML = QUESTIONS.map((item, idx) => {
+    const chosen = userAnswers[idx];
+    return `
+      <div class="card">
+        <span class="q-num">Question ${idx + 1} of ${QUESTIONS.length}</span>
+        <p class="q-text">${item.q}</p>
+        ${item.opts.map((opt, oIdx) => {
+          let cls = 'opt-btn';
+          if (!isSubmitted && chosen === oIdx) cls += ' selected';
+          if (isSubmitted) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (chosen === oIdx && chosen !== item.ans) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+        }).join('')}
+      </div>`;
+  }).join('');
+}
+
+function submitTest() {
+  isSubmitted = true;
+  clearInterval(timerInterval);
+  let score = 0;
+  QUESTIONS.forEach((item, idx) => {
+    if (userAnswers[idx] === item.ans) score++;
+  });
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById('scoreText').textContent = `Score: ${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById('resultBanner').style.display = 'block';
+  document.getElementById('submitWrap').style.display = 'none';
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartTest() {
+  userAnswers = {};
+  isSubmitted = false;
+  document.getElementById('resultBanner').style.display = 'none';
+  document.getElementById('submitWrap').style.display = 'block';
+  renderQuiz();
+  startTimer();
+}
+
+renderQuiz();
+startTimer();
+</script>
+</body>
+</html>
