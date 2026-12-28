@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0A3D91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=75">
+<link rel="stylesheet" href="css/app.css?v=76">
 <style>
   .single-sem-card {
     background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px;
@@ -60,7 +60,7 @@
     <div class="clean-card" onclick="goFolder(activeSem,'PYQs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📄</div><div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div></div>
     <div class="clean-card" onclick="goFolder(activeSem,'Imp. Qs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">⭐</div><div style="font-size:11px; font-weight:700; margin-top:4px;">VVI Ques</div></div>
     <div class="clean-card" onclick="goFolder(activeSem,'Videos')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">▶️</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Lectures</div></div>
-    <div class="clean-card" onclick="goFolder(activeSem,'E-Books')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📚</div><div style="font-size:11px; font-weight:700; margin-top:4px;">E-Books</div></div>
+    <div class="clean-card" onclick="openCurriculum()" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📑</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Curriculum</div></div>
     <div class="clean-card" onclick="window.location.href='test.html'" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">⏱️</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Mock Test</div></div>
   </div>
 
@@ -73,8 +73,8 @@
       <div class="mat-btn" onclick="goFolder(activeSem,'PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
       <div class="mat-btn" onclick="goFolder(activeSem,'Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
       <div class="mat-btn" onclick="goFolder(activeSem,'Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
-      <div class="mat-btn" onclick="goFolder(activeSem,'E-Books')"><span class="ico">📚</span><span class="txt">E-Books</span></div>
-      <div class="mat-btn" onclick="openSyllabus()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
+      <div class="mat-btn" onclick="openCurriculum()"><span class="ico">📑</span><span class="txt">Curriculum</span></div>
+      <div class="mat-btn" onclick="openCurriculum()"><span class="ico">📋</span><span class="txt">Syllabus</span></div>
     </div>
   </div>
 </div>
@@ -130,11 +130,11 @@ function searchRedirect(e) {
   e.preventDefault();
   goFolder(activeSem, 'Notes');
 }
-function openSyllabus() {
+function openCurriculum() {
   const sbteUrl = 'https://' + ['sbte', 'bihar', 'gov', 'in'].join('.') + '/';
   window.open(sbteUrl, '_blank', 'noopener');
 }
 </script>
-<script src="js/ai-helper.js?v=75"></script>
+<script src="js/ai-helper.js?v=76"></script>
 </body>
 </html>
