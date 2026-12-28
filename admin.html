@@ -15,18 +15,22 @@
   .pass-wrap input { width: 100%; padding: 12px 42px 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 700; outline: none; }
   .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 16px; cursor: pointer; }
   .btn-primary { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
-  .admin-top { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 18px 16px 22px; border-radius: 0 0 22px 22px; }
+  .admin-top { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 18px 16px 20px; border-radius: 0 0 22px 22px; }
   .top-flex { display: flex; justify-content: space-between; align-items: center; }
   .app-link { background: rgba(255,255,255,0.16); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
   .stat-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
   .stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 12px; }
-  .card-box { background: #ffffff; margin: 14px 12px; border-radius: 18px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); max-width: 640px; }
+  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 12px 0; max-width: 640px; }
+  .a-tab { background: #ffffff; border: 1.5px solid #cbd5e1; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; text-align: center; cursor: pointer; color: #475569; }
+  .a-tab.active { background: #0A3D91; border-color: #0A3D91; color: #ffffff; }
+  .card-box { background: #ffffff; margin: 12px; border-radius: 18px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); max-width: 640px; }
   .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #475569; margin: 10px 0 4px; text-transform: uppercase; }
   .inp, .sel { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 600; background: #fff; color: #0f172a; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-publish { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 14px; }
   .item-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-top: 10px; background: #f8fafc; }
   .tag-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pay-badge { display: inline-block; background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
   .btn-del { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
 </style>
 </head>
@@ -44,7 +48,6 @@
     <p id="lockMsg" style="color:#dc2626; font-size:12px; font-weight:700; margin:10px 0 0;"></p>
   </div>
 </div>
-
 <div id="adminBody" class="hidden">
   <div class="admin-top">
     <div class="top-flex">
@@ -57,89 +60,102 @@
     <div class="stat-strip">
       <div class="stat-pill">
         <div style="font-size:10px; color:#cbd5e1; font-weight:700;">LIVE UPLOADS</div>
-        <div id="totalUploads" style="font-size:18px; font-weight:900; margin-top:2px;">0 Files</div>
+        <div id="totalUploads" style="font-size:18px; font-weight:900; margin-top:2px;">0 Items</div>
       </div>
       <div class="stat-pill">
-        <div style="font-size:10px; color:#cbd5e1; font-weight:700;">SERVER STATUS</div>
-        <div style="font-size:13px; font-weight:800; color:#4ade80; margin-top:4px;">● Cloud Active</div>
+        <div style="font-size:10px; color:#cbd5e1; font-weight:700;">VERIFIED PAYMENTS</div>
+        <div id="totalPayments" style="font-size:18px; font-weight:900; color:#4ade80; margin-top:2px;">0 Sales</div>
       </div>
     </div>
   </div>
 
-  <!-- Live Notice Updater Box -->
-  <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
-    <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
-    <div style="display:flex; gap:8px;">
-      <input type="text" id="noticeInput" class="inp" placeholder="e.g., SBTE Exam Form Fill-up Date Extended! Check Now.">
-      <button type="button" onclick="publishNotice()" style="background:#d97706; color:#fff; border:none; padding:0 16px; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Update</button>
-    </div>
+  <div class="admin-tabs">
+    <div class="a-tab active" id="tabMat" onclick="switchAdminTab('mat')">📚 Materials &amp; Notice</div>
+    <div class="a-tab" id="tabPay" onclick="switchAdminTab('pay')">💰 Live Payments &amp; UTR</div>
   </div>
 
-  <div class="card-box">
-    <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
-    <form onsubmit="addMaterial(event)">
-      <label class="field-lbl">Access Mode (Free Demo ya Paid Batch)</label>
-      <select id="matAccess" class="sel" style="border-color:#0A3D91; background:#eff6ff;">
-        <option value="[FREE] ">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
-        <option value="[PAID] ">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
-      </select>
-
-      <label class="field-lbl">Material Title</label>
-      <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
-
-      <div class="grid-2">
-        <div>
-          <label class="field-lbl">Category</label>
-          <select id="matCat" class="sel">
-            <option value="Notes">Notes (PDF)</option>
-            <option value="PYQs">PYQs (Paper)</option>
-            <option value="PYQs Solution">PYQs Solution</option>
-            <option value="VVI">VVI / Model Set</option>
-            <option value="Videos">Video Lecture</option>
-            <option value="Placements">Placements / JE</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-lbl">Semester / Track</label>
-          <select id="matSem" class="sel">
-            <option value="1st Sem">1st Semester</option>
-            <option value="2nd Sem">2nd Semester</option>
-            <option value="3rd Sem">3rd Semester</option>
-            <option value="4th Sem">4th Semester</option>
-            <option value="5th Sem">5th Semester</option>
-            <option value="6th Sem">6th Semester</option>
-            <option value="Placement &amp; Campus">Placement &amp; Campus</option>
-          </select>
-        </div>
+  <div id="secMaterials">
+    <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
+      <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="noticeInput" class="inp" placeholder="e.g., SBTE Exam Form Fill-up Date Extended!">
+        <button type="button" onclick="publishNotice()" style="background:#d97706; color:#fff; border:none; padding:0 16px; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Update</button>
       </div>
+    </div>
 
-      <label class="field-lbl">Target Branch</label>
-      <select id="matBranch" class="sel">
-        <option value="1st Year">1st Year (Common for All)</option>
-        <option value="All">All Branches</option>
-        <option value="Mechanical">Mechanical Engineering</option>
-        <option value="Civil">Civil Engineering</option>
-        <option value="CSE">Computer Science (CSE)</option>
-        <option value="Electrical">Electrical Engineering</option>
-        <option value="Electronics">Electronics Engineering</option>
-      </select>
+    <div class="card-box">
+      <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
+      <form onsubmit="addMaterial(event)">
+        <label class="field-lbl">Access Mode (Free Demo ya Paid Batch)</label>
+        <select id="matAccess" class="sel" style="border-color:#0A3D91; background:#eff6ff;">
+          <option value="[FREE] ">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
+          <option value="[PAID] ">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
+        </select>
+        <label class="field-lbl">Material Title</label>
+        <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
+        <div class="grid-2">
+          <div>
+            <label class="field-lbl">Category</label>
+            <select id="matCat" class="sel">
+              <option value="Notes">Notes (PDF)</option>
+              <option value="PYQs">PYQs (Paper)</option>
+              <option value="PYQs Solution">PYQs Solution</option>
+              <option value="VVI">VVI / Model Set</option>
+              <option value="Videos">Video Lecture</option>
+              <option value="Placements">Placements / JE</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Semester / Track</label>
+            <select id="matSem" class="sel">
+              <option value="1st Sem">1st Semester</option>
+              <option value="2nd Sem">2nd Semester</option>
+              <option value="3rd Sem">3rd Semester</option>
+              <option value="4th Sem">4th Semester</option>
+              <option value="5th Sem">5th Semester</option>
+              <option value="6th Sem">6th Semester</option>
+              <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-lbl">Target Branch</label>
+        <select id="matBranch" class="sel">
+          <option value="1st Year">1st Year (Common for All)</option>
+          <option value="All">All Branches</option>
+          <option value="Mechanical">Mechanical Engineering</option>
+          <option value="Civil">Civil Engineering</option>
+          <option value="CSE">Computer Science (CSE)</option>
+          <option value="Electrical">Electrical Engineering</option>
+          <option value="Electronics">Electronics Engineering</option>
+        </select>
+        <label class="field-lbl">Google Drive PDF / YouTube URL</label>
+        <input type="url" id="matLink" class="inp" required placeholder="https://...">
+        <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
+      </form>
+    </div>
 
-      <label class="field-lbl">Google Drive PDF / YouTube URL</label>
-      <input type="url" id="matLink" class="inp" required placeholder="https://...">
-      <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
-    </form>
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15px; font-weight:800;">📚 Manage Live Materials</h3>
+        <button type="button" onclick="loadCloudItems()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+      </div>
+      <input type="text" id="adminSearch" class="inp" oninput="renderFiltered()" placeholder="🔍 Search uploaded PDF by title or branch..." style="margin-bottom:6px;">
+      <div id="materialList"></div>
+    </div>
   </div>
 
-  <div class="card-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h3 style="margin:0; font-size:15px; font-weight:800;">📚 Manage Live Materials</h3>
-      <button type="button" onclick="loadCloudItems()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+  <div id="secPayments" class="hidden">
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15px; font-weight:800;">💰 Student Payments &amp; 12-Digit UTR</h3>
+        <button type="button" onclick="loadPayments()" style="background:#dcfce7; color:#15803d; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+      </div>
+      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Apne PhonePe / Paytm bank statement ke UTR se milan karein:</p>
+      <div id="paymentList"></div>
     </div>
-    <input type="text" id="adminSearch" class="inp" oninput="renderFiltered()" placeholder="🔍 Search uploaded PDF by title or branch..." style="margin-bottom:6px;">
-    <div id="materialList"></div>
   </div>
 </div>
-<script src="js/data.js?v=175"></script>
+<script src="js/data.js?v=200"></script>
 <script>
 const SECRET_ADMIN_PIN = 'BDH@8242';
 const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
@@ -150,6 +166,14 @@ let allCloudRows = [];
 function togglePass() {
   const inp = document.getElementById('adminPin');
   inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function switchAdminTab(tab) {
+  document.getElementById('tabMat').classList.toggle('active', tab === 'mat');
+  document.getElementById('tabPay').classList.toggle('active', tab === 'pay');
+  document.getElementById('secMaterials').classList.toggle('hidden', tab !== 'mat');
+  document.getElementById('secPayments').classList.toggle('hidden', tab !== 'pay');
+  if (tab === 'pay') loadPayments();
 }
 
 function unlockAdmin() {
@@ -164,6 +188,7 @@ function unlockAdmin() {
     document.getElementById('adminLock').classList.add('hidden');
     document.getElementById('adminBody').classList.remove('hidden');
     loadCloudItems();
+    loadPayments();
   } else {
     const tries = Number(localStorage.getItem('bdh_admin_tries') || 0) + 1;
     localStorage.setItem('bdh_admin_tries', tries);
@@ -183,7 +208,7 @@ async function publishNotice() {
     const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
       method: 'POST',
       headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: 'https://dpdns.org' })
+      body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: window.location.origin + '/' })
     });
     if (res.ok) {
       document.getElementById('noticeInput').value = '';
@@ -266,6 +291,30 @@ async function loadCloudItems() {
     document.getElementById('totalUploads').textContent = `${allCloudRows.length} Items`;
     renderFiltered();
   } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load items.</p>'; }
+}
+
+async function loadPayments() {
+  const box = document.getElementById('paymentList');
+  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading payment records...</p>';
+  try {
+    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/purchases?select=*&order=created_at.desc`, {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
+    });
+    const rows = await res.json();
+    if (Array.isArray(rows)) {
+      document.getElementById('totalPayments').textContent = `${rows.length} Sales`;
+      box.innerHTML = rows.length ? rows.map(p => `
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pay-badge">${p.amount || '₹49'} • ${p.branch} (${p.sem})</span>
+            <span style="font-size:11px; font-weight:800; color:#0A3D91;">UTR: ${p.utr}</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; margin:6px 0 2px;">${p.student_name || 'Student'}</div>
+          <div style="font-size:11px; color:#64748b;">${p.email}</div>
+        </div>
+      `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No batch purchases recorded yet.</p>';
+    }
+  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load payments.</p>'; }
 }
 </script>
 </body>
