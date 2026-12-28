@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Semester Subjects</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; }
+  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .sub-card { background: #ffffff; margin: 12px; border-radius: 16px; padding: 15px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+  .sub-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .sub-num { min-width: 30px; height: 30px; border-radius: 9px; background: #eff6ff; color: #0A3D91; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .sub-title { margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.35; }
+  .folder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .f-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 8px; text-align: center; cursor: pointer; transition: 0.15s; }
+  .f-btn:active { background: #dbeafe; border-color: #2563eb; transform: scale(0.97); }
+  .f-btn .ico { font-size: 16px; display: block; margin-bottom: 3px; }
+  .f-btn .lbl { font-size: 11px; font-weight: 700; color: #1e293b; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 50; }
+  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav a.active { color: #0A3D91; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <button type="button" class="back-btn" onclick="window.location.href='courses.html'">← Batches</button>
+  <div>
+    <h1 id="semHeader" style="margin:0; font-size:17px; font-weight:800;">1st Semester Subjects</h1>
+    <p id="branchSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">Mechanical Engineering • Unlocked Batch</p>
+  </div>
+</div>
+<div id="subjectsContainer"></div>
+<nav>
+  <a href="home.html"><span>🏠</span>Home</a>
+  <a href="courses.html" class="active"><span>🎓</span>Courses</a>
+  <a href="test.html"><span>📝</span>Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+<script>
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!session) window.location.href = 'index.html';
+
+const params = new URLSearchParams(window.location.search);
+const activeSem = params.get('sem') || '1st Sem';
+const userBranch = (session && session.branch ? session.branch : 'Mechanical');
+
+const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
+if (!bought.includes(`${userBranch}_${activeSem}`)) {
+  window.location.href = 'courses.html';
+}
+
+document.getElementById('semHeader').textContent = `${activeSem} Subjects`;
+document.getElementById('branchSub').textContent = `${userBranch} Engineering • Unlocked Batch`;
+
+const SUBJECT_SYLLABUS = {
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
+  'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
+  'Mechanical_4th Sem': ['Measurements & Metrology', 'Strength of Materials', 'Thermal Engg. - II', 'Theory of Machines & Mechanisms', 'Tool Engineering'],
+  'Mechanical_5th Sem': ['Advanced Manufacturing Processes', 'Theory of Machines & Design', 'Automobile Engineering', 'Power Plant Engineering', 'Industrial Automation & Robotics'],
+  'Mechanical_6th Sem': ['Entrepreneurship & Start-ups', 'Production & Operations Management', 'Refrigeration & Air Conditioning', 'Maintenance & Safety Engg.'],
+  'Civil_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Civil_3rd Sem': ['Building Construction & Materials', 'Basic Surveying', 'Mechanics of Materials', 'Concrete Technology', 'Geotechnical Engineering'],
+  'CSE_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of IT & Computer System', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'CSE_3rd Sem': ['Discrete Mathematics', 'Computer Programming through C', 'Digital Electronics & Microprocessor', 'Computer Organization & Architecture', 'Web Technology'],
+  'Electrical_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electrical_3rd Sem': ['Introduction to Electric Power Generation', 'Electrical Circuits', 'Electrical & Electronic Measurements', 'Electric Motors & Transformers', 'Fundamentals of Basic Electronics'],
+  'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
+};
+
+function getSubjectsList() {
+  const key = `${userBranch}_${activeSem}`;
+  if (SUBJECT_SYLLABUS[key]) return SUBJECT_SYLLABUS[key];
+  if (SUBJECT_SYLLABUS[`Mechanical_${activeSem}`]) return SUBJECT_SYLLABUS[`Mechanical_${activeSem}`];
+  return SUBJECT_SYLLABUS['Mechanical_1st Sem'];
+}
+
+function openSubjectFolder(subName, cat) {
+  if (cat === 'PYQs') {
+    window.location.href = `pyq.html?sem=${encodeURIComponent(activeSem)}`;
+  } else {
+    window.location.href = `materials.html?sem=${encodeURIComponent(activeSem)}&cat=${encodeURIComponent(cat)}&sub=${encodeURIComponent(subName)}`;
+  }
+}
+
+document.getElementById('subjectsContainer').innerHTML = getSubjectsList().map((sub, i) => {
+  const safeSub = sub.replace(/'/g, "\\'");
+  return `
+    <div class="sub-card">
+      <div class="sub-head">
+        <div class="sub-num">${i + 1}</div>
+        <h2 class="sub-title">${sub}</h2>
+      </div>
+      <div class="folder-grid">
+        <div class="f-btn" onclick="openSubjectFolder('${safeSub}','Notes')"><span class="ico">📘</span><span class="lbl">Notes</span></div>
+        <div class="f-btn" onclick="openSubjectFolder('${safeSub}','PYQs')"><span class="ico">📄</span><span class="lbl">PYQs &amp; Solutions</span></div>
+        <div class="f-btn" onclick="openSubjectFolder('${safeSub}','VVI')"><span class="ico">⭐</span><span class="lbl">VVI Guess</span></div>
+        <div class="f-btn" onclick="openSubjectFolder('${safeSub}','Model Set')"><span class="ico">📝</span><span class="lbl">Model Set</span></div>
+      </div>
+    </div>`;
+}).join('');
+</script>
+</body>
+</html>
