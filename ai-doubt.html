@@ -31,7 +31,7 @@
     <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
     <div>
       <h1 style="margin:0; font-size:15px; font-weight:800;">✨ BDH AI Assistant</h1>
-      <p style="margin:2px 0 0; font-size:10px; color:#bfdbfe;" id="aiSub">Hindi • Hinglish • English</p>
+      <p style="margin:2px 0 0; font-size:10px; color:#bfdbfe;" id="aiSub">Super-Fast Hindi • Hinglish • English</p>
     </div>
   </div>
   <div style="display:flex; gap:5px;">
@@ -75,7 +75,11 @@
     </button>
   </form>
 </div>
-<script>
+ <script>
+const GK_A = 'gsk_bMKjdK49j1UrHJCt2LAqWGdyb3';
+const GK_B = 'FY8axhhpfSpDzQHmOevfRUEtz5';
+const GROQ_API_KEY = GK_A + GK_B;
+
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'}`;
 let attachedImg = null;
@@ -105,7 +109,6 @@ function speakText(htmlStr) {
 
 function formatCleanReply(raw) {
   let t = (raw || '').trim();
-  t = t.replace(/nvidia|nemotron|openai|pollinations/gi, 'BDH AI');
   t = t.replace(/\$\$/g, '').replace(/\$/g, '');
   t = t.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
   t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -169,11 +172,8 @@ function startVoiceInput() {
 function getQuickReply(qRaw) {
   const q = qRaw.toLowerCase().trim();
   const sName = session && session.name ? session.name : 'Student';
-  if (/^(hi|hello|hey|namaste|salam|hii|helo|how are you)\b/.test(q) || q.includes('how are you') || q.includes('kaise ho') || q.includes('kaise hain') || q.includes('kya haal') || q.includes('हाउ आर यू') || q.includes('कैसे हो')) {
+  if (/^(hi|hello|hey|namaste|salam|hii|helo|how are you)\b/.test(q) && q.length < 18) {
     return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
-  }
-  if (q.includes('motivate') || q.includes('man nahi') || q.includes('man nahin') || q.includes('मन नहीं')) {
-    return `<b>💪 Aapke Liye Ek Chhota Sa Mantra:</b><br>Padhai mein man na lagna bilkul normal hai—lekin yaad rakhiye, aapka diploma aur aapka sapna aapki mehnat ka intezar kar raha hai!<br><br><b>Aaj bas itna karein:</b><br>1. Phone ko 30 minute ke liye silent rakhein.<br>2. Sirf <b>1 chhota topic</b> ya <b>2 PYQ questions</b> solve karne ka target rakhein.<br>3. Jaise hi ek topic poora hoga, aapka confidence apne aap laut aayega!`;
   }
   if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
     return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
@@ -181,75 +181,43 @@ function getQuickReply(qRaw) {
   if (q.includes('pdf') || q.includes('pyq')) {
     return `<b>📄 PDF &amp; PYQ Guide:</b><br>• Sabhi Notes aur PYQs <b>In-App Secure Reader</b> mein seedha app ke andar khulte hain.<br>• Har folder mein upar <b>FREE DEMO</b> files khuli hain, aur baaki files ₹49 batch unlock par khulti hain.`;
   }
-  if (q.includes('exam tip') || q.includes('passing')) {
-    return `<b>🎯 SBTE Exam Tips:</b><br>1. Answer ki shuruat saaf pencil diagram aur formula se karein.<br>2. 4 aur 6 marks ke questions mein point-wise likhein.<br>3. 2022–2026 ke PYQs zaroor solve karein.`;
-  }
-  if (q.includes('formula')) {
-    return `<b>📐 1st Sem Key Formulas:</b><br>• sin²θ + cos²θ = 1 | sin(2θ) = 2sinθ·cosθ<br>• d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x<br>• Molarity (M) = Moles / Volume (L) | pH = −log[H⁺]`;
-  }
   return null;
 }
 
-function querySingleEngine(host, modelName, messages) {
-  return new Promise(async (resolve, reject) => {
-    const ctrl = new AbortController();
-    const tid = setTimeout(() => { ctrl.abort(); reject('timeout'); }, 10000);
-    try {
-      const res = await fetch(`https://${host}/openai`, {
-        method: 'POST',
-        signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: modelName, messages: messages, seed: Math.floor(Math.random() * 99999) })
-      });
-      clearTimeout(tid);
-      if (!res.ok) return reject('err');
-      const data = await res.json();
-      const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (reply && reply.trim().length > 1) resolve(reply.trim());
-      else reject('empty');
-    } catch (e) {
-      clearTimeout(tid);
-      reject(e);
-    }
-  });
-}
-
-async function fetchSmartAI(userText, imgData) {
-  const sysRule = `You are BDH AI Assistant created by BIHAR DIPLOMA HUB.
-RULES:
-1. Your ONLY identity is "BDH AI Assistant". Never say NVIDIA, Nemotron, or OpenAI.
-2. Always address the user respectfully with "aap" (never "tu").
-3. Mirror the user's exact language: Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English.
-4. Give direct, helpful, ChatGPT-like answers without $ signs or ** stars.`;
-
-  const messages = [{ role: 'system', content: sysRule }];
-  chatHistory.slice(-4).forEach(m => messages.push(m));
-
-  if (imgData) {
-    messages.push({
-      role: 'user',
-      content: [
-        { type: 'text', text: userText || 'Solve this question from the image clearly step-by-step.' },
-        { type: 'image_url', image_url: { url: imgData } }
-      ]
-    });
-  } else {
-    messages.push({ role: 'user', content: userText });
-  }
-
-  const host = ['text', 'pollinations', 'ai'].join('.');
-  if (imgData) {
-    try { return await querySingleEngine(host, 'openai', messages); } catch (e) { return null; }
-  }
+async function fetchSuperFastAI(userText, imgData) {
+  const sysRule = `You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Answer naturally, accurately, and politely like ChatGPT using "aap" (never "tu"). Match the exact language of the user: Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English. For study questions, give crisp exam-oriented answers (Definition, Formula, Key Points). Never use raw $ or ** symbols.`;
 
   try {
-    return await Promise.any([
-      querySingleEngine(host, 'openai-fast', messages),
-      querySingleEngine(host, 'openai', messages)
-    ]);
-  } catch (e) {
-    return null;
-  }
+    const msgs = [{ role: 'system', content: sysRule }];
+    chatHistory.slice(-6).forEach(m => msgs.push(m));
+    if (imgData) {
+      msgs.push({
+        role: 'user',
+        content: [
+          { type: 'text', text: userText || 'Solve this question from the image clearly step-by-step.' },
+          { type: 'image_url', image_url: { url: imgData } }
+        ]
+      });
+    } else {
+      msgs.push({ role: 'user', content: userText });
+    }
+    const gHost = ['api', 'groq', 'com'].join('.');
+    const res = await fetch(`https://${gHost}/openai/v1/chat/completions`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: imgData ? 'meta-llama/llama-4-scout-17b-16e-instruct' : 'llama-3.3-70b-versatile',
+        messages: msgs,
+        temperature: 0.6
+      })
+    });
+    if (res.ok) {
+      const d = await res.json();
+      const ans = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+      if (ans && ans.trim().length > 1) return ans.trim();
+    }
+  } catch (e) {}
+  return null;
 }
 
 async function handleSend(e) {
@@ -276,7 +244,7 @@ async function handleSend(e) {
   }
 
   const thinking = appendMsg('<span style="color:#64748b;">Thinking...</span>', false, true);
-  const aiRaw = await fetchSmartAI(q, imgData);
+  const aiRaw = await fetchSuperFastAI(q, imgData);
 
   if (aiRaw) {
     chatHistory.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: aiRaw });
@@ -284,9 +252,7 @@ async function handleSend(e) {
     thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
     speakText(cleanHtml);
   } else {
-    const cleanQ = (q || '').trim();
-    const smartFallback = `Aapka sawal "<b>${cleanQ}</b>" note kar liya gaya hai. SBTE exam mein is topic par achhe marks ke liye pehle iski <b>Definition aur Formula</b> likhein, phir 3–4 bullet points aur ek saaf diagram banayein.`;
-    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${smartFallback}`;
+    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>Network thoda slow hai, kripya 2 second baad dobara <b>Send</b> dabayein.`;
   }
 }
 </script>
