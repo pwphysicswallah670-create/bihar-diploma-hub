@@ -93,10 +93,6 @@
         </select>
       </div>
     </div>
-    <label>Polytechnic College Name</label>
-    <input type="text" id="eCollege" placeholder="e.g. GP Gaya / NGP Patna">
-    <label>WhatsApp / Mobile Number</label>
-    <input type="tel" id="ePhone" maxlength="10" placeholder="10-digit mobile number">
     <div class="row2" style="margin-top:14px">
       <button type="button" class="btn" style="background:#e2e8f0;color:#0f172a" onclick="closeEdit()">Cancel</button>
       <button type="submit" class="btn" style="background:#0A3D91">Save Changes</button>
@@ -122,15 +118,13 @@ function renderProfile() {
   document.getElementById('pAv').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('pName').textContent = nm;
   document.getElementById('pMeta').textContent = (sess.branch || 'Mechanical') + ' • ' + (sess.sem || '1st Sem');
-  document.getElementById('pExtra').textContent = [sess.college, sess.email].filter(Boolean).join(' • ');
+  document.getElementById('pExtra').textContent = sess.email || '';
 }
 renderProfile();
 function openEdit() {
   document.getElementById('eName').value = sess.name || '';
   document.getElementById('eBranch').value = sess.branch || 'Mechanical';
   document.getElementById('eSem').value = sess.sem || '1st Sem';
-  document.getElementById('eCollege').value = sess.college || '';
-  document.getElementById('ePhone').value = sess.phone || '';
   document.getElementById('editModal').style.display = 'flex';
 }
 function closeEdit() { document.getElementById('editModal').style.display = 'none'; }
@@ -139,8 +133,8 @@ async function saveEdit(e) {
   sess.name = document.getElementById('eName').value.trim() || sess.name;
   sess.branch = document.getElementById('eBranch').value;
   sess.sem = document.getElementById('eSem').value;
-  sess.college = document.getElementById('eCollege').value.trim();
-  sess.phone = document.getElementById('ePhone').value.trim();
+  delete sess.college;
+  delete sess.phone;
   localStorage.setItem('bdh_session', JSON.stringify(sess));
   try {
     await fetch(SB_URL + '/rest/v1/rpc/bdh_update_student', {
@@ -151,8 +145,8 @@ async function saveEdit(e) {
         p_name: sess.name,
         p_branch: sess.branch,
         p_sem: sess.sem,
-        p_college: sess.college,
-        p_phone: sess.phone
+        p_college: '',
+        p_phone: ''
       })
     });
   } catch (err) {}
@@ -181,7 +175,7 @@ function logoutApp() {
   if (confirm('Logout from your account?')) { localStorage.removeItem('bdh_session'); location.href = 'index.html'; }
 }
 </script>
-<script src="js/cloud-sync.js?v=1"></script>
+<script src="js/cloud-sync.js?v=2"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
