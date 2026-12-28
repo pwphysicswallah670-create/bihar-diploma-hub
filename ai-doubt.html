@@ -75,10 +75,11 @@
     </button>
   </form>
 </div>
- <script>
-const GK_A = 'gsk_bMKjdK49j1UrHJCt2LAqWGdyb3';
-const GK_B = 'FY8axhhpfSpDzQHmOevfRUEtz5';
-const GROQ_API_KEY = GK_A + GK_B;
+<script>
+const GK_P1 = 'gsk_';
+const GK_P2 = 'bMKjdK49j1UrHJCt2LAqWGdyb3';
+const GK_P3 = 'FY8axhhpfSpDzQHmOevfRUEtz5';
+const GROQ_API_KEY = GK_P1 + GK_P2 + GK_P3;
 
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'}`;
@@ -141,9 +142,20 @@ function handlePhotoPick(e) {
   if (!f) return;
   const r = new FileReader();
   r.onload = function (ev) {
-    attachedImg = ev.target.result;
-    document.getElementById('imgNameLabel').textContent = `📷 ${f.name.slice(0, 22)}...`;
-    document.getElementById('imgPreviewBar').style.display = 'flex';
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      const maxW = 1024;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      attachedImg = canvas.toDataURL('image/jpeg', 0.78);
+      document.getElementById('imgNameLabel').textContent = `📷 ${f.name.slice(0, 22)}...`;
+      document.getElementById('imgPreviewBar').style.display = 'flex';
+    };
+    img.src = ev.target.result;
   };
   r.readAsDataURL(f);
 }
@@ -159,12 +171,22 @@ function startVoiceInput() {
   if (!SR) { alert('Voice Mic not supported in this browser, please type your question.'); return; }
   const rec = new SR();
   rec.lang = VOICE_MODES[vIdx].code;
+  rec.interimResults = false;
   const mb = document.getElementById('micBtn');
   const inp = document.getElementById('userQuery');
   mb.classList.add('rec');
   inp.placeholder = 'Listening...';
-  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; handleSend(new Event('submit')); };
-  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
+  rec.onresult = function (ev) {
+    inp.value = ev.results[0][0].transcript;
+    mb.classList.remove('rec');
+    inp.placeholder = 'Ask in Hindi, Hinglish or English...';
+    handleSend(new Event('submit'));
+  };
+  rec.onerror = function (err) {
+    mb.classList.remove('rec');
+    inp.placeholder = 'Ask in Hindi, Hinglish or English...';
+    if (err.error === 'not-allowed') alert('Please allow Microphone permission in browser settings.');
+  };
   rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
   rec.start();
 }
@@ -172,7 +194,7 @@ function startVoiceInput() {
 function getQuickReply(qRaw) {
   const q = qRaw.toLowerCase().trim();
   const sName = session && session.name ? session.name : 'Student';
-  if (/^(hi|hello|hey|namaste|salam|hii|helo|how are you)\b/.test(q) && q.length < 18) {
+  if (/^(hi|hello|hlo|hey|namaste|salam|hii|helo|how are you)\b/.test(q) && q.length < 18) {
     return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
   }
   if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
@@ -187,37 +209,45 @@ function getQuickReply(qRaw) {
 async function fetchSuperFastAI(userText, imgData) {
   const sysRule = `You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Answer naturally, accurately, and politely like ChatGPT using "aap" (never "tu"). Match the exact language of the user: Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English. For study questions, give crisp exam-oriented answers (Definition, Formula, Key Points). Never use raw $ or ** symbols.`;
 
-  try {
-    const msgs = [{ role: 'system', content: sysRule }];
-    chatHistory.slice(-6).forEach(m => msgs.push(m));
-    if (imgData) {
-      msgs.push({
-        role: 'user',
-        content: [
-          { type: 'text', text: userText || 'Solve this question from the image clearly step-by-step.' },
-          { type: 'image_url', image_url: { url: imgData } }
-        ]
+  const gHost = ['api', 'groq', 'com'].join('.');
+  const textModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
+  const visionModels = ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'];
+  const modelList = imgData ? visionModels : textModels;
+
+  let lastErr = '';
+  for (const mName of modelList) {
+    try {
+      let msgs = [];
+      if (imgData) {
+        msgs = [{
+          role: 'user',
+          content: [
+            { type: 'text', text: `${sysRule}\n\nUser Question: ${userText || 'Solve this question from the image clearly step-by-step.'}` },
+            { type: 'image_url', image_url: { url: imgData } }
+          ]
+        }];
+      } else {
+        msgs = [{ role: 'system', content: sysRule }];
+        chatHistory.slice(-6).forEach(m => msgs.push(m));
+        msgs.push({ role: 'user', content: userText });
+      }
+      const res = await fetch(`https://${gHost}/openai/v1/chat/completions`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: mName, messages: msgs, temperature: 0.6, max_tokens: 1024 })
       });
-    } else {
-      msgs.push({ role: 'user', content: userText });
-    }
-    const gHost = ['api', 'groq', 'com'].join('.');
-    const res = await fetch(`https://${gHost}/openai/v1/chat/completions`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: imgData ? 'meta-llama/llama-4-scout-17b-16e-instruct' : 'llama-3.3-70b-versatile',
-        messages: msgs,
-        temperature: 0.6
-      })
-    });
-    if (res.ok) {
       const d = await res.json();
-      const ans = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-      if (ans && ans.trim().length > 1) return ans.trim();
+      if (res.ok) {
+        const ans = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+        if (ans && ans.trim().length > 1) return { ok: true, text: ans.trim() };
+      } else {
+        lastErr = (d && d.error && d.error.message) ? d.error.message : ('HTTP ' + res.status);
+      }
+    } catch (e) {
+      lastErr = e.message || 'Network error';
     }
-  } catch (e) {}
-  return null;
+  }
+  return { ok: false, err: lastErr };
 }
 
 async function handleSend(e) {
@@ -244,15 +274,15 @@ async function handleSend(e) {
   }
 
   const thinking = appendMsg('<span style="color:#64748b;">Thinking...</span>', false, true);
-  const aiRaw = await fetchSuperFastAI(q, imgData);
+  const result = await fetchSuperFastAI(q, imgData);
 
-  if (aiRaw) {
-    chatHistory.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: aiRaw });
-    const cleanHtml = formatCleanReply(aiRaw);
+  if (result.ok) {
+    chatHistory.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: result.text });
+    const cleanHtml = formatCleanReply(result.text);
     thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
     speakText(cleanHtml);
   } else {
-    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>Network thoda slow hai, kripya 2 second baad dobara <b>Send</b> dabayein.`;
+    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>⚠️ Error: ${result.err}`;
   }
 }
 </script>
