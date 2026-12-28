@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | BDH AI Doubt Solver</title>
+<title>BIHAR DIPLOMA HUB | BDH AI Assistant</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -13,8 +13,8 @@
   .chip-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
   .chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #0A3D91; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .chat-feed { padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; }
-  .msg-ai { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px 16px 16px 4px; padding: 13px 15px; max-width: 88%; align-self: flex-start; font-size: 13.5px; line-height: 1.55; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
-  .msg-user { background: #0A3D91; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 11px 14px; max-width: 82%; align-self: flex-end; font-size: 13.5px; font-weight: 600; }
+  .msg-ai { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px 16px 16px 4px; padding: 13px 15px; max-width: 88%; align-self: flex-start; font-size: 14px; line-height: 1.6; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+  .msg-user { background: #0A3D91; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 11px 14px; max-width: 82%; align-self: flex-end; font-size: 14px; font-weight: 600; }
   .ai-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-bottom: 6px; }
   .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: #ffffff; border-top: 1.5px solid #cbd5e1; padding: 10px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); }
   .preview-bar { display: none; background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0A3D91; }
@@ -30,8 +30,8 @@
   <div style="display:flex; align-items:center; gap:10px;">
     <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
     <div>
-      <h1 style="margin:0; font-size:16px; font-weight:800;">✨ BDH Exam AI Tutor</h1>
-      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Text • Voice Chat • Question Photo</p>
+      <h1 style="margin:0; font-size:16px; font-weight:800;">✨ BDH AI Assistant</h1>
+      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Smart Study &amp; Doubt Solver</p>
     </div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -49,11 +49,9 @@
 
 <div class="chat-feed" id="chatFeed">
   <div class="msg-ai">
-    <span class="ai-badge">BDH EXAM AI</span><br>
-    Namaste! Main aapka <b>SBTE Bihar Exam AI Assistant</b> hoon.<br><br>
-    • <b>Text Chat:</b> Neeche box mein question likhein.<br>
-    • <b>Voice Mic:</b> Mic dabakar seedha bolkar poochein.<br>
-    • <b>Camera / Gallery:</b> Question ki photo select karke solution paayein!
+    <span class="ai-badge">BDH AI</span><br>
+    Namaste! Main aapka <b>BDH AI Assistant</b> hoon.<br><br>
+    Aap mujhse koi bhi study doubt, exam question, formula, motivation, ya app/payment help pooch sakte hain!
   </div>
 </div>
 
@@ -70,7 +68,7 @@
     <button type="button" class="ico-btn" id="micBtn" onclick="startVoiceInput()" title="Voice Chat">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
     </button>
-    <input type="text" id="userQuery" class="txt-inp" placeholder="Ask doubt or speak..." autocomplete="off">
+    <input type="text" id="userQuery" class="txt-inp" placeholder="Ask anything..." autocomplete="off">
     <button type="submit" class="snd-btn" title="Send">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
     </button>
@@ -78,7 +76,7 @@
 </div>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Tutor`;
+if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Assistant`;
 let attachedImg = null;
 let voiceOut = false;
 
@@ -90,25 +88,36 @@ function toggleVoiceRead() {
 
 function speakText(htmlStr) {
   if (!voiceOut || !window.speechSynthesis) return;
-  const plain = htmlStr.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const plain = htmlStr.replace(/<[^>]*>/g, ' ').replace(/[*$#\\]/g, '').replace(/\s+/g, ' ').trim();
   const u = new SpeechSynthesisUtterance(plain);
   u.lang = 'hi-IN';
   window.speechSynthesis.speak(u);
 }
 
-function appendMsg(html, isUser) {
+function formatCleanReply(raw) {
+  let t = (raw || '').trim();
+  t = t.replace(/\$\$/g, '').replace(/\$/g, '');
+  t = t.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  t = t.replace(/^\* /gm, '• ');
+  t = t.replace(/\*/g, '');
+  return t.replace(/\n/g, '<br>');
+}
+
+function appendMsg(html, isUser, skipVoice) {
   const feed = document.getElementById('chatFeed');
   const div = document.createElement('div');
   div.className = isUser ? 'msg-user' : 'msg-ai';
-  div.innerHTML = isUser ? html : `<span class="ai-badge">BDH EXAM AI</span><br>${html}`;
+  div.innerHTML = isUser ? html : `<span class="ai-badge">BDH AI</span><br>${html}`;
   feed.appendChild(div);
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  if (!isUser) speakText(html);
+  if (!isUser && !skipVoice) speakText(html);
   return div;
 }
 
 function clearChat() {
-  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH EXAM AI</span><br>Chat cleared! Apna naya SBTE doubt likhein, mic dabakar bolein, ya camera se photo bhejein.</div>`;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH AI</span><br>Chat cleared! Apna naya question poochein.</div>`;
 }
 
 function askPreset(q) { document.getElementById('userQuery').value = q; handleSend(new Event('submit')); }
@@ -139,21 +148,31 @@ function startVoiceInput() {
   const mb = document.getElementById('micBtn');
   const inp = document.getElementById('userQuery');
   mb.classList.add('rec');
-  inp.placeholder = 'Listening... Speak now';
-  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Ask doubt or speak...'; handleSend(new Event('submit')); };
-  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask doubt or speak...'; };
-  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask doubt or speak...'; };
+  inp.placeholder = 'Listening...';
+  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; handleSend(new Event('submit')); };
+  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; };
+  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; };
   rec.start();
 }
 
 function getQuickReply(qRaw) {
   const q = qRaw.toLowerCase().trim();
-  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q)) return `Namaste <b>${session && session.name ? session.name : 'Student'}</b>! Main bilkul theek hoon. Bataiye aaj SBTE ke kis subject ya topic mein aapki help karun?`;
-  if (q.includes('kaise ho') || q.includes('haal')) return `Main bilkul badhiya hoon! Main <b>BIHAR DIPLOMA HUB</b> ka official Exam AI Assistant hoon.`;
-  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. <b>Courses (🎓)</b> mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
-  if (q.includes('pdf') || q.includes('pyq')) return `<b>📄 PDF &amp; PYQ Guide:</b><br>• Sabhi Notes aur PYQs <b>In-App Secure Reader</b> mein seedha app ke andar khulte hain.<br>• Har folder mein upar <b>FREE DEMO</b> files khuli hain, aur baaki files ₹49 batch unlock par khulti hain.`;
-  if (q.includes('exam tip') || q.includes('passing')) return `<b>🎯 SBTE Exam Tips:</b><br>1. Answer ki shuruat saaf pencil diagram aur formula se karein.<br>2. 4 aur 6 marks ke questions mein point-wise likhein.<br>3. 2022–2026 ke PYQs zaroor solve karein.`;
-  if (q.includes('formula')) return `<b>📐 1st Sem Key Formulas:</b><br>• sin²θ + cos²θ = 1 | sin(2θ) = 2sinθ·cosθ<br>• d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x<br>• Molarity (M) = Moles / Volume (L) | pH = −log[H⁺]`;
+  const sName = session && session.name ? session.name : 'Student';
+  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q) || q.includes('kaise ho') || q.includes('kaise hain') || q.includes('kya haal') || q.includes('sab theek')) {
+    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
+  }
+  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
+    return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
+  }
+  if (q.includes('pdf') || q.includes('pyq')) {
+    return `<b>📄 PDF &amp; PYQ Guide:</b><br>• Sabhi Notes aur PYQs <b>In-App Secure Reader</b> mein seedha app ke andar khulte hain.<br>• Har folder mein upar <b>FREE DEMO</b> files khuli hain, aur baaki files ₹49 batch unlock par khulti hain.`;
+  }
+  if (q.includes('exam tip') || q.includes('passing')) {
+    return `<b>🎯 SBTE Exam Tips:</b><br>1. Answer ki shuruat saaf pencil diagram aur formula se karein.<br>2. 4 aur 6 marks ke questions mein point-wise likhein.<br>3. 2022–2026 ke PYQs zaroor solve karein.`;
+  }
+  if (q.includes('formula')) {
+    return `<b>📐 1st Sem Key Formulas:</b><br>• sin²θ + cos²θ = 1 | sin(2θ) = 2sinθ·cosθ<br>• d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x<br>• Molarity (M) = Moles / Volume (L) | pH = −log[H⁺]`;
+  }
   return null;
 }
 
@@ -169,34 +188,33 @@ async function handleSend(e) {
   let uHtml = '';
   if (imgData) uHtml += `<img src="${imgData}" style="max-width:170px; border-radius:10px; display:block; margin-bottom:6px;">`;
   uHtml += q || '<i>Solve this question from photo</i>';
-  appendMsg(uHtml, true);
+  appendMsg(uHtml, true, true);
 
   if (!imgData && q) {
     const quick = getQuickReply(q);
-    if (quick) { appendMsg(quick, false); return; }
+    if (quick) { appendMsg(quick, false, false); return; }
   }
 
-  const thinking = appendMsg('<i>Exam-oriented answer taiyar ho raha hai...</i>', false);
+  const thinking = appendMsg('<span style="color:#64748b;">Thinking...</span>', false, true);
   const topic = q || 'uploaded engineering question image';
-  const prompt = `You are an expert SBTE Bihar Polytechnic Professor. Give a crisp, exam-oriented answer in simple English/Hinglish with: 1. Definition, 2. Formula/Steps, 3. 3-4 Exam Key Points. Question: ${topic}`;
+  const prompt = `Answer the user's message directly, naturally, and concisely in clean simple English or Hinglish without any LaTeX dollar signs or markdown stars. If it is an engineering/diploma study question, give a clear exam-oriented answer (Definition, Formula, and Key Points). If it is a general or motivational question, answer naturally without adding unrelated math or subjects. Message: ${topic}`;
 
   try {
     const host = ['text', 'pollinations', 'ai'].join('.');
     const res = await fetch(`https://${host}/${encodeURIComponent(prompt)}`);
     if (res.ok) {
       const ans = await res.text();
-      if (ans && ans.trim().length > 5) {
-        const cleanAns = ans.replace(/\n/g, '<br>');
-        thinking.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br>${cleanAns}`;
-        speakText(cleanAns);
+      if (ans && ans.trim().length > 4) {
+        const cleanHtml = formatCleanReply(ans);
+        thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
+        speakText(cleanHtml);
         return;
       }
     }
   } catch (err) {}
 
-  const fallbackAns = `<b>Exam Answer Framework for "${topic}":</b><br>1. <b>Definition &amp; Formula:</b> Write standard definition, governing formula &amp; SI units.<br>2. <b>Step-by-Step Solution:</b> Explain in clear bullet points.<br>3. <b>Diagram:</b> Draw a neat labeled diagram for full marks in SBTE exam.`;
-  thinking.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br>${fallbackAns}`;
-  speakText(fallbackAns);
+  const fallback = `Maaf kijiye, abhi network slow hai. Kripya apna sawal dobara poochein ya upar diye gaye <b>Formula Sheet / Exam Tips</b> buttons ka upyog karein.`;
+  thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${fallback}`;
 }
 </script>
 </body>
