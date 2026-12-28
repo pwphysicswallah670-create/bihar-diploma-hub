@@ -7,8 +7,9 @@
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; }
-  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; -webkit-user-select: none; user-select: none; }
+  @media print { body { display: none !important; } }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; }
   .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .dual-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 12px 10px; }
   .tab-box { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.15s; }
@@ -20,28 +21,36 @@
   .folder-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 14px 16px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 2px 5px rgba(15,23,42,0.03); }
   .folder-card:active { background: #eff6ff; border-color: #2563eb; transform: scale(0.99); }
   .f-left { display: flex; align-items: center; gap: 12px; }
-  .f-icon { width: 40px; height: 40px; border-radius: 11px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  .f-icon { width: 40px; height: 40px; border-radius: 11px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
   .f-icon.yr { background: #dcfce7; color: #15803d; }
-  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; }
+  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.35; }
   .f-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; font-weight: 600; }
   .paper-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 15px; border: 1px solid #e2e8f0; }
-  .btn-open { width: 100%; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 50; }
+  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .paid-pill { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .btn-open { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .btn-lock { width: 100%; background: #d97706; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .reader-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 200; flex-direction: column; }
+  .reader-head { background: #0f172a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1e293b; overflow: hidden; }
+  .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+  .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
   nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   nav a.active { color: #0A3D91; }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 <div class="top-bar">
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
   <div>
     <h1 id="pageHead" style="margin:0; font-size:16px; font-weight:800;">PYQs &amp; Solutions</h1>
-    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">Mechanical • 1st Sem</p>
+    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">In-App Protected Vault</p>
   </div>
 </div>
 <div class="dual-tabs">
   <div class="tab-box active" id="modePaper" onclick="switchMode('PYQs')">
-    <span class="tab-ico">📄</span>
+    <span class="tab-ico">📑</span>
     <span class="tab-lbl">PYQs</span>
     <span class="tab-sub">Question Papers</span>
   </div>
@@ -56,13 +65,23 @@
   <span id="resetLink" style="color:#0A3D91; cursor:pointer; display:none;" onclick="resetAll()">All Subjects</span>
 </div>
 <div id="contentArea"></div>
+<div class="reader-overlay" id="readerModal">
+  <div class="reader-head">
+    <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading PYQ</div>
+    <button type="button" onclick="closeReader()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+  </div>
+  <div class="reader-frame-wrap">
+    <div class="popout-blocker" title="Protected View"></div>
+    <iframe id="readerFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+  </div>
+</div>
 <nav>
   <a href="home.html" class="active"><span>🏠</span>Home</a>
   <a href="courses.html"><span>🎓</span>Courses</a>
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=90"></script>
+<script src="js/data.js?v=170"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
@@ -72,7 +91,7 @@ const reqSem = params.get('sem') || (session && session.sem ? session.sem : '1st
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 
 document.getElementById('pageHead').textContent = `${reqSem} • PYQ Vault`;
-document.getElementById('pageSub').textContent = `${userBranch} Engineering • SBTE Bihar`;
+document.getElementById('pageSub').textContent = `${userBranch} Engineering • In-App Reader`;
 
 let activeMode = 'PYQs';
 let selectedSubject = null;
@@ -80,30 +99,20 @@ let selectedYear = null;
 let cloudRows = [];
 
 const SUBJECTS_DB = {
-  'Mechanical_1st Sem': [
-    'Basic Engg. Mathematics',
-    'Applied Chemistry - A',
-    'Introduction to Artificial Intelligence',
-    'Communication Skills (English)',
-    'Engineering Drawing',
-    'Environmental Education and Sustainable Development'
-  ],
-  'Civil_1st Sem': [
-    'Basic Engg. Mathematics',
-    'Applied Chemistry - A',
-    'Introduction to Artificial Intelligence',
-    'Communication Skills (English)',
-    'Engineering Drawing',
-    'Environmental Education and Sustainable Development'
-  ],
-  'CSE_1st Sem': [
-    'Basic Engg. Mathematics',
-    'Applied Physics - A',
-    'Fundamentals of IT & Computer System',
-    'Communication Skills (English)',
-    'Engineering Graphics',
-    'Environmental Education and Sustainable Development'
-  ]
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
+  'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
+  'Mechanical_4th Sem': ['Measurements & Metrology', 'Strength of Materials', 'Thermal Engg. - II', 'Theory of Machines & Mechanisms', 'Tool Engineering'],
+  'Mechanical_5th Sem': ['Advanced Manufacturing Processes', 'Theory of Machines & Design', 'Automobile Engineering', 'Power Plant Engineering', 'Industrial Automation & Robotics'],
+  'Mechanical_6th Sem': ['Entrepreneurship & Start-ups', 'Production & Operations Management', 'Refrigeration & Air Conditioning', 'Maintenance & Safety Engg.'],
+  'Civil_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Civil_3rd Sem': ['Building Construction & Materials', 'Basic Surveying', 'Mechanics of Materials', 'Concrete Technology', 'Geotechnical Engineering'],
+  'CSE_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of IT & Computer System', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'CSE_3rd Sem': ['Discrete Mathematics', 'Computer Programming through C', 'Digital Electronics & Microprocessor', 'Computer Organization & Architecture', 'Web Technology'],
+  'Electrical_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electrical_3rd Sem': ['Introduction to Electric Power Generation', 'Electrical Circuits', 'Electrical & Electronic Measurements', 'Electric Motors & Transformers', 'Fundamentals of Basic Electronics'],
+  'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
 };
 
 const YEARS = ['2026', '2025', '2024', '2023', '2022'];
@@ -112,8 +121,32 @@ function getSubjectsList() {
   const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
   const key = `${userBranch}_${cleanSem}`;
   if (SUBJECTS_DB[key]) return SUBJECTS_DB[key];
-  if (cleanSem === '1st Sem') return SUBJECTS_DB['Mechanical_1st Sem'];
-  return [`${userBranch} Subject - I`, `${userBranch} Subject - II`, `${userBranch} Subject - III`, `${userBranch} Subject - IV`, `${userBranch} Subject - V`];
+  if (SUBJECTS_DB[`Mechanical_${cleanSem}`]) return SUBJECTS_DB[`Mechanical_${cleanSem}`];
+  return SUBJECTS_DB['Mechanical_1st Sem'];
+}
+
+function toEmbedUrl(raw) {
+  let u = (raw || '').trim();
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  const gHost = ['drive', 'google', 'com'].join('.');
+  const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (u.includes(gHost) && gMatch) {
+    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
+  }
+  return u;
+}
+
+function openInAppPyq(title, rawUrl) {
+  if (!rawUrl || rawUrl === '#') { alert('Admin is uploading this PDF soon!'); return; }
+  localStorage.setItem('bdh_last_read', JSON.stringify({ title, url: rawUrl }));
+  document.getElementById('readerTitle').textContent = title;
+  document.getElementById('readerFrame').src = toEmbedUrl(rawUrl);
+  document.getElementById('readerModal').style.display = 'flex';
+}
+
+function closeReader() {
+  document.getElementById('readerFrame').src = '';
+  document.getElementById('readerModal').style.display = 'none';
 }
 
 function switchMode(mode) {
@@ -134,17 +167,12 @@ function goBackStep() {
 function openSubject(sub) { selectedSubject = sub; selectedYear = null; renderView(); }
 function openYear(yr) { selectedYear = yr; renderView(); }
 
-function openSafeFile(raw) {
-  let u = (raw || '').trim();
-  if (!u || u === '#') { alert('Admin is uploading this year PDF soon!'); return; }
-  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  window.open(u, '_blank', 'noopener');
-}
-
 function renderView() {
   const box = document.getElementById('contentArea');
   const crumb = document.getElementById('crumbText');
   const resetBtn = document.getElementById('resetLink');
+  const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
+  const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
 
   if (!selectedSubject) {
     crumb.textContent = `${activeMode} → Select Subject`;
@@ -179,8 +207,20 @@ function renderView() {
 
   if (matched.length > 0) {
     box.innerHTML = matched.map(m => {
+      const rawTitle = m.title || '';
+      const isPaid = rawTitle.startsWith('[PAID]');
+      const cleanTitle = rawTitle.replace(/^\[(PAID|FREE)\]\s*/i, '');
+      const isUnlocked = !isPaid || bought.includes(`${userBranch}_${cleanSem}`);
       const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
-      return `<div class="paper-card"><div style="font-size:15px; font-weight:800; color:#0f172a;">${m.title}</div><div style="font-size:12px; color:#64748b; margin-top:4px;">${activeMode} • ${selectedSubject} • ${selectedYear}</div><button type="button" class="btn-open" onclick="openSafeFile('${safeLink}')">Open / Download PDF ↗</button></div>`;
+      const safeTitle = cleanTitle.replace(/'/g, "\\'");
+      return `
+        <div class="paper-card">
+          <div style="font-size:15px; font-weight:800; color:#0f172a;">${cleanTitle}${isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</div>
+          <div style="font-size:12px; color:#64748b; margin-top:4px;">${activeMode} • ${selectedSubject} • ${selectedYear}</div>
+          ${isUnlocked
+            ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read ${activeMode} Inside App</button>`
+            : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch (₹49) to Read →</button>`}
+        </div>`;
     }).join('');
   } else {
     box.innerHTML = `<div class="paper-card" style="text-align:center; padding:22px 14px;"><div style="font-size:26px; margin-bottom:6px;">📂</div><div style="font-size:14px; font-weight:800;">No ${selectedYear} ${activeMode} Uploaded Yet</div><p style="font-size:12px; color:#64748b; margin:4px 0 0;">Admin se upload karte hi yahan show hone lagega.</p></div>`;
@@ -194,8 +234,10 @@ async function fetchPyqCloud() {
     const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
     const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, { headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` } });
     const data = await res.json();
-    if (Array.isArray(data)) cloudRows = data;
-  } catch (e) {}
+    if (Array.isArray(data)) { cloudRows = data; localStorage.setItem('bdh_materials_cache', JSON.stringify(data)); }
+  } catch (e) {
+    try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
+  }
   renderView();
 }
 
