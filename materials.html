@@ -2,192 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Study Materials</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Materials</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 80px; -webkit-user-select: none; user-select: none; }
-  @media print { body { display: none !important; } }
-  .top-bar { background: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
-  .back-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .container { padding: 14px 12px; max-width: 600px; margin: 0 auto; }
-  .mat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
-  .num-row { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .num-box { min-width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; color: #0A3D91; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
-  .paid-pill { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
-  .bm-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-  .bm-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-  .btn-open { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-  .btn-lock { width: 100%; background: #d97706; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-  .reader-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 200; flex-direction: column; }
-  .reader-head { background: #0f172a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1e293b; overflow: hidden; }
-  .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
-  .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
-  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  nav a.active { color: #0A3D91; }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
+  .hdr{background:linear-gradient(135deg,#0A3D91,#1e3a8a);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30}
+  .bk{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+  .card{background:#fff;margin:10px 12px;border-radius:14px;padding:13px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:#dbeafe;color:#1e40af;margin-bottom:4px}
+  .tag.free{background:#dcfce7;color:#166534}
+  .btn{border:none;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer;color:#fff;background:#0A3D91}
+  .sv{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+  .viewer{display:none;position:fixed;inset:0;background:#0f172a;z-index:999;flex-direction:column}
+  .vbar{background:#1e293b;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 </style>
 </head>
-<body oncontextmenu="return false;">
-<div class="top-bar">
-  <button type="button" class="back-btn" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Back</button>
-  <div>
-    <h1 style="margin:0; font-size:16px; font-weight:800;" id="headTitle">Study Materials</h1>
-    <p style="margin:2px 0 0; font-size:11px; color:#64748b; font-weight:600;" id="headSub">In-App Reader</p>
+<body>
+<div class="hdr">
+  <button type="button" class="bk" onclick="location.href='home.html'">← Back</button>
+  <div style="min-width:0">
+    <div id="mTitle" style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Study Materials</div>
+    <div id="mSub" style="font-size:11px;opacity:.88">Loading...</div>
   </div>
 </div>
-<div class="container" id="listArea">
-  <div class="mat-card" style="text-align:center; color:#64748b; font-size:13px;">Loading study vault...</div>
-</div>
-<div class="reader-overlay" id="readerModal">
-  <div class="reader-head">
-    <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading PDF</div>
-    <button type="button" onclick="closeReader()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+<div id="mList"></div>
+<div class="viewer" id="pdfViewer">
+  <div class="vbar">
+    <div id="vName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Document</div>
+    <button type="button" class="bk" onclick="closeViewer()">✕ Close</button>
   </div>
-  <div class="reader-frame-wrap">
-    <div class="popout-blocker" title="Protected View"></div>
-    <iframe id="readerFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
-  </div>
+  <iframe id="vFrame" style="flex:1;width:100%;border:0;background:#fff"></iframe>
 </div>
-<nav>
-  <a href="home.html" class="active"><span>🏠</span>Home</a>
-  <a href="courses.html"><span>🎓</span>Courses</a>
-  <a href="test.html"><span>📝</span>Tests</a>
-  <a href="profile.html"><span>👤</span>Profile</a>
-</nav>
-<script src="js/data.js?v=165"></script>
-<script>
-const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (!session) window.location.href = 'index.html';
-
-const params = new URLSearchParams(window.location.search);
-const reqSem = params.get('sem') || 'All';
-const reqCat = params.get('cat') || 'Notes';
-const reqSub = params.get('sub') || '';
-const reqQuery = (params.get('q') || '').trim().toLowerCase();
+ <script>
+const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!sess) { location.href = 'index.html'; }
+const params = new URLSearchParams(location.search);
+const sem = params.get('sem') || (sess && sess.sem) || '1st Sem';
+const cat = params.get('cat') || '';
+const q = (params.get('q') || '').trim().toLowerCase();
 const onlySaved = params.get('saved') === '1';
-const userBranch = (session && session.branch ? session.branch : 'Mechanical');
+const branch = (sess && sess.branch) || 'Mechanical';
+document.getElementById('mTitle').textContent = onlySaved ? 'Saved Notes' : (q ? 'Search: ' + q : sem + (cat ? ' • ' + cat : ''));
+document.getElementById('mSub').textContent = branch;
 
-document.getElementById('headTitle').textContent = onlySaved ? '🔖 Saved Bookmarks' : (reqQuery ? `Search: "${reqQuery}"` : (reqSub ? `${reqSub} (${reqCat})` : `${reqSem} • ${reqCat}`));
-document.getElementById('headSub').textContent = `${userBranch} • In-App Reader (No Download/Print)`;
+function getArr(k) {
+  try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let loadedRows = [];
 
-function toEmbedUrl(raw) {
-  let u = (raw || '').trim();
-  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  const gHost = ['drive', 'google', 'com'].join('.');
-  const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if (u.includes(gHost) && gMatch) {
-    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
-  }
-  const ytHost = ['www', 'youtube', 'com'].join('.');
-  const ytMatch = u.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
-  if ((u.includes('youtube.com') || u.includes('youtu.be')) && ytMatch) {
-    return `https://${ytHost}/embed/${ytMatch[1]}?rel=0&modestbranding=1`;
-  }
-  return u;
+function toggleSave(idx) {
+  const item = loadedRows[idx];
+  if (!item) return;
+  let saved = getArr('bdh_saved');
+  const exists = saved.some(x => x.title === item.title && x.file_url === item.file_url);
+  if (exists) saved = saved.filter(x => !(x.title === item.title && x.file_url === item.file_url));
+  else saved.push({ title: item.title, category: item.category || cat || 'Notes', semester: item.semester || sem, file_url: item.file_url });
+  localStorage.setItem('bdh_saved', JSON.stringify(saved));
+  renderList(onlySaved ? saved : loadedRows);
 }
 
-function openInAppReader(title, rawUrl) {
-  if (!rawUrl || rawUrl === '#') { alert('File link coming soon!'); return; }
-  localStorage.setItem('bdh_last_read', JSON.stringify({ title, url: rawUrl }));
-  document.getElementById('readerTitle').textContent = title;
-  document.getElementById('readerFrame').src = toEmbedUrl(rawUrl);
-  document.getElementById('readerModal').style.display = 'flex';
+function openItem(idx) {
+  const item = loadedRows[idx];
+  if (!item) return;
+  const bought = getArr('bdh_purchased_sems');
+  const unlocked = bought.includes(branch + '_' + (item.semester || sem)) || idx < 2;
+  if (!unlocked) { alert('Is file ko kholne ke liye Courses tab mein BDH50 code se ₹49 batch unlock karein.'); location.href = 'courses.html'; return; }
+  localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: item.semester || sem }));
+  const raw = String(item.file_url || item.url || '').trim();
+  if (!raw) { alert('File link abhi upload nahi hua hai.'); return; }
+  document.getElementById('vName').textContent = item.title || 'Document';
+  document.getElementById('vFrame').src = raw;
+  document.getElementById('pdfViewer').style.display = 'flex';
 }
+function closeViewer() { document.getElementById('vFrame').src = ''; document.getElementById('pdfViewer').style.display = 'none'; }
 
-function closeReader() {
-  document.getElementById('readerFrame').src = '';
-  document.getElementById('readerModal').style.display = 'none';
-}
-
-function getBookmarks() {
-  try { return JSON.parse(localStorage.getItem('bdh_bookmarks') || '[]'); } catch (e) { return []; }
-}
-
-function toggleBookmark(id) {
-  let bms = getBookmarks();
-  const strId = String(id);
-  if (bms.includes(strId)) bms = bms.filter(x => x !== strId);
-  else bms.push(strId);
-  localStorage.setItem('bdh_bookmarks', JSON.stringify(bms));
-  loadSeparateFolder();
-}
-
-async function loadSeparateFolder() {
-  const area = document.getElementById('listArea');
-  let rows = [];
-  try {
-    const sbHost = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
-    const sbUrl = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg')) ? SUPABASE_URL : ('https://' + sbHost);
-    const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
-    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, { headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` } });
-    const data = await res.json();
-    if (Array.isArray(data)) { rows = data; localStorage.setItem('bdh_materials_cache', JSON.stringify(rows)); }
-  } catch (e) {
-    try { rows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
-  }
-
-  const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
-  const bms = getBookmarks();
-  const uBranchLow = userBranch.toLowerCase();
-  const sLow = reqSem.toLowerCase();
-  const cLow = reqCat.toLowerCase();
-  const subKey = reqSub.toLowerCase().split(' ')[0];
-
-  const matched = rows.filter(m => {
-    if ((m.category || '').toUpperCase() === 'NOTICE') return false;
-    if (onlySaved) return bms.includes(String(m.id));
-    if (reqQuery) return (m.title || '').toLowerCase().includes(reqQuery) || (m.branch || '').toLowerCase().includes(reqQuery) || (m.sem || '').toLowerCase().includes(reqQuery);
-
-    const mBranch = (m.branch || 'All').toLowerCase();
-    const okBranch = mBranch === 'all' || mBranch.includes('1st year') || mBranch.includes(uBranchLow) || uBranchLow.includes(mBranch);
-    const mSem = (m.sem || 'All').toLowerCase();
-    const okSem = (sLow === 'all') || mSem.includes(sLow) || sLow.includes(mSem);
-    const mCat = (m.category || 'Notes').toLowerCase();
-    let okCat = mCat.includes(cLow) || cLow.includes(mCat);
-    if (cLow === 'model set' || cLow === 'imp. qs' || cLow === 'vvi') okCat = mCat.includes('vvi') || mCat.includes('model') || mCat.includes('imp');
-    const okSub = !subKey || (m.title || '').toLowerCase().includes(subKey);
-    return okBranch && okSem && okCat && okSub;
-  });
-
-  if (matched.length === 0) {
-    area.innerHTML = `<div class="mat-card" style="text-align:center; padding:24px 16px;"><div style="font-size:28px; margin-bottom:8px;">📂</div><div style="font-size:14px; font-weight:800;">No Materials Found</div><p style="font-size:12px; color:#64748b; margin:6px 0 14px;">Abhi is section mein koi material upload nahi hua hai.</p><button type="button" class="btn-open" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Go Back</button></div>`;
+function renderList(rows) {
+  loadedRows = rows;
+  const box = document.getElementById('mList');
+  const saved = getArr('bdh_saved');
+  if (!rows.length) {
+    box.innerHTML = '<div class="card"><div style="font-size:13px;color:#475569">Abhi koi file nahi mili. Admin panel se upload hone par yahan turant dikhegi.</div></div>';
     return;
   }
-
-  area.innerHTML = matched.map((m, i) => {
-    const rawTitle = m.title || '';
-    const isPaid = rawTitle.startsWith('[PAID]');
-    const cleanTitle = rawTitle.replace(/^\[(PAID|FREE)\]\s*/i, '');
-    const semTag = m.sem || reqSem;
-    const isUnlocked = !isPaid || bought.includes(`${userBranch}_${semTag}`);
-    const isSaved = bms.includes(String(m.id));
-    const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
-    const safeTitle = cleanTitle.replace(/'/g, "\\'");
-
-    return `
-      <div class="mat-card">
-        <div class="num-row">
-          <div style="display:flex; gap:10px; align-items:flex-start;">
-            <div class="num-box">${i + 1}</div>
-            <div>
-              <h3 style="margin:0; font-size:14px; font-weight:800; line-height:1.4;">${cleanTitle}${isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</h3>
-              <div style="font-size:11px; color:#64748b; margin-top:4px;">${m.branch || 'SBTE'} • ${semTag} • In-App Reading</div>
-            </div>
-          </div>
-          <button type="button" class="bm-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${m.id}')">${isSaved ? '🔖 Saved' : '🔖 Save'}</button>
-        </div>
-        ${isUnlocked
-          ? `<button type="button" class="btn-open" onclick="openInAppReader('${safeTitle}', '${safeLink}')">📖 Read Inside App</button>`
-          : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${semTag} Batch (₹49) to Read →</button>`}
-      </div>`;
+  box.innerHTML = rows.map((r, i) => {
+    const isSv = saved.some(x => x.title === r.title && x.file_url === r.file_url);
+    return '<div class="card"><div style="min-width:0"><span class="tag ' + (i < 2 ? 'free' : '') + '">' + (i < 2 ? 'FREE DEMO' : esc(r.category || cat || 'NOTES')) + '</span><div style="font-size:14px;font-weight:700;word-wrap:break-word">' + esc(r.title) + '</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn sv" onclick="toggleSave(' + i + ')">' + (isSv ? '🔖' : '☆') + '</button><button type="button" class="btn" onclick="openItem(' + i + ')">Open</button></div></div>';
   }).join('');
 }
 
-loadSeparateFolder();
+async function loadMaterials() {
+  if (onlySaved) { renderList(getArr('bdh_saved')); return; }
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/materials?order=created_at.desc&limit=200', { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
+    const all = await r.json();
+    const filtered = (Array.isArray(all) ? all : []).filter(x => {
+      if (String(x.category || '').toUpperCase() === 'NOTICE') return false;
+      if (q) return String(x.title || '').toLowerCase().includes(q) || String(x.subject || '').toLowerCase().includes(q);
+      const okSem = !x.semester || x.semester === sem;
+      const okCat = !cat || !x.category || String(x.category).toLowerCase() === cat.toLowerCase();
+      return okSem && okCat;
+    });
+    renderList(filtered);
+  } catch (e) {
+    renderList([]);
+  }
+}
+loadMaterials();
 </script>
+<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
