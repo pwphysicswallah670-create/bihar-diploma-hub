@@ -7,46 +7,58 @@
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 80px; }
-  .top-bar { background: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 80px; -webkit-user-select: none; user-select: none; }
+  @media print { body { display: none !important; } }
+  .top-bar { background: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
   .back-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .page-title { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
-  .page-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; font-weight: 600; }
   .container { padding: 14px 12px; max-width: 600px; margin: 0 auto; }
   .mat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
-  .num-row { display: flex; gap: 10px; align-items: flex-start; }
-  .num-box { min-width: 28px; height: 28px; border-radius: 8px; background: #dcfce7; color: #15803d; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-  .mat-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.4; }
-  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
-  .mat-meta { display: inline-block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin: 8px 0 10px; }
-  .btn-open { width: 100%; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 50; }
+  .num-row { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .num-box { min-width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; color: #0A3D91; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .paid-pill { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .bm-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .bm-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .btn-open { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .btn-lock { width: 100%; background: #d97706; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .reader-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 200; flex-direction: column; }
+  .reader-head { background: #0f172a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1e293b; overflow: hidden; }
+  .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+  .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
   nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   nav a.active { color: #0A3D91; }
 </style>
 </head>
-<body>
-
+<body oncontextmenu="return false;">
 <div class="top-bar">
   <button type="button" class="back-btn" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Back</button>
   <div>
-    <h1 class="page-title" id="headTitle">Study Materials</h1>
-    <p class="page-sub" id="headSub">SBTE Bihar Polytechnic • Official Portal</p>
+    <h1 style="margin:0; font-size:16px; font-weight:800;" id="headTitle">Study Materials</h1>
+    <p style="margin:2px 0 0; font-size:11px; color:#64748b; font-weight:600;" id="headSub">In-App Reader</p>
   </div>
 </div>
-
 <div class="container" id="listArea">
-  <div class="mat-card" style="text-align:center; color:#64748b; font-size:13px;">Loading published materials...</div>
+  <div class="mat-card" style="text-align:center; color:#64748b; font-size:13px;">Loading study vault...</div>
 </div>
-
+<div class="reader-overlay" id="readerModal">
+  <div class="reader-head">
+    <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading PDF</div>
+    <button type="button" onclick="closeReader()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+  </div>
+  <div class="reader-frame-wrap">
+    <div class="popout-blocker" title="Protected View"></div>
+    <iframe id="readerFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+  </div>
+</div>
 <nav>
   <a href="home.html" class="active"><span>🏠</span>Home</a>
   <a href="courses.html"><span>🎓</span>Courses</a>
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-
-<script src="js/data.js?v=125"></script>
+<script src="js/data.js?v=165"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
@@ -55,16 +67,53 @@ const params = new URLSearchParams(window.location.search);
 const reqSem = params.get('sem') || 'All';
 const reqCat = params.get('cat') || 'Notes';
 const reqSub = params.get('sub') || '';
+const reqQuery = (params.get('q') || '').trim().toLowerCase();
+const onlySaved = params.get('saved') === '1';
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 
-document.getElementById('headTitle').textContent = reqSub ? `${reqSub} (${reqCat})` : `${reqSem} • ${reqCat}`;
-document.getElementById('headSub').textContent = `${userBranch} • ${reqSem} • SBTE Bihar`;
+document.getElementById('headTitle').textContent = onlySaved ? '🔖 Saved Bookmarks' : (reqQuery ? `Search: "${reqQuery}"` : (reqSub ? `${reqSub} (${reqCat})` : `${reqSem} • ${reqCat}`));
+document.getElementById('headSub').textContent = `${userBranch} • In-App Reader (No Download/Print)`;
 
-function openSafeFile(raw) {
+function toEmbedUrl(raw) {
   let u = (raw || '').trim();
-  if (!u || u === '#') { alert('Link not added yet.'); return; }
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  window.open(u, '_blank', 'noopener');
+  const gHost = ['drive', 'google', 'com'].join('.');
+  const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (u.includes(gHost) && gMatch) {
+    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
+  }
+  const ytHost = ['www', 'youtube', 'com'].join('.');
+  const ytMatch = u.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  if ((u.includes('youtube.com') || u.includes('youtu.be')) && ytMatch) {
+    return `https://${ytHost}/embed/${ytMatch[1]}?rel=0&modestbranding=1`;
+  }
+  return u;
+}
+
+function openInAppReader(title, rawUrl) {
+  if (!rawUrl || rawUrl === '#') { alert('File link coming soon!'); return; }
+  localStorage.setItem('bdh_last_read', JSON.stringify({ title, url: rawUrl }));
+  document.getElementById('readerTitle').textContent = title;
+  document.getElementById('readerFrame').src = toEmbedUrl(rawUrl);
+  document.getElementById('readerModal').style.display = 'flex';
+}
+
+function closeReader() {
+  document.getElementById('readerFrame').src = '';
+  document.getElementById('readerModal').style.display = 'none';
+}
+
+function getBookmarks() {
+  try { return JSON.parse(localStorage.getItem('bdh_bookmarks') || '[]'); } catch (e) { return []; }
+}
+
+function toggleBookmark(id) {
+  let bms = getBookmarks();
+  const strId = String(id);
+  if (bms.includes(strId)) bms = bms.filter(x => x !== strId);
+  else bms.push(strId);
+  localStorage.setItem('bdh_bookmarks', JSON.stringify(bms));
+  loadSeparateFolder();
 }
 
 async function loadSeparateFolder() {
@@ -74,65 +123,66 @@ async function loadSeparateFolder() {
     const sbHost = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
     const sbUrl = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg')) ? SUPABASE_URL : ('https://' + sbHost);
     const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
-
-    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, {
-      headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` }
-    });
+    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, { headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` } });
     const data = await res.json();
-    if (Array.isArray(data)) {
-      rows = data;
-      localStorage.setItem('bdh_materials_cache', JSON.stringify(rows));
-    }
+    if (Array.isArray(data)) { rows = data; localStorage.setItem('bdh_materials_cache', JSON.stringify(rows)); }
   } catch (e) {
     try { rows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
   }
 
+  const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
+  const bms = getBookmarks();
   const uBranchLow = userBranch.toLowerCase();
   const sLow = reqSem.toLowerCase();
   const cLow = reqCat.toLowerCase();
   const subKey = reqSub.toLowerCase().split(' ')[0];
 
   const matched = rows.filter(m => {
+    if ((m.category || '').toUpperCase() === 'NOTICE') return false;
+    if (onlySaved) return bms.includes(String(m.id));
+    if (reqQuery) return (m.title || '').toLowerCase().includes(reqQuery) || (m.branch || '').toLowerCase().includes(reqQuery) || (m.sem || '').toLowerCase().includes(reqQuery);
+
     const mBranch = (m.branch || 'All').toLowerCase();
     const okBranch = mBranch === 'all' || mBranch.includes('1st year') || mBranch.includes(uBranchLow) || uBranchLow.includes(mBranch);
-
     const mSem = (m.sem || 'All').toLowerCase();
     const okSem = (sLow === 'all') || mSem.includes(sLow) || sLow.includes(mSem);
-
     const mCat = (m.category || 'Notes').toLowerCase();
     let okCat = mCat.includes(cLow) || cLow.includes(mCat);
-    if (cLow === 'model set' || cLow === 'imp. qs' || cLow === 'vvi') {
-      okCat = mCat.includes('vvi') || mCat.includes('model') || mCat.includes('imp');
-    }
-
+    if (cLow === 'model set' || cLow === 'imp. qs' || cLow === 'vvi') okCat = mCat.includes('vvi') || mCat.includes('model') || mCat.includes('imp');
     const okSub = !subKey || (m.title || '').toLowerCase().includes(subKey);
     return okBranch && okSem && okCat && okSub;
   });
 
   if (matched.length === 0) {
-    area.innerHTML = `
-      <div class="mat-card" style="text-align:center; padding:24px 16px;">
-        <div style="font-size:28px; margin-bottom:8px;">📂</div>
-        <div style="font-size:14px; font-weight:800; color:#0f172a;">No ${reqCat} Uploaded Yet</div>
-        <p style="font-size:12px; color:#64748b; margin:6px 0 14px;">${reqSub || userBranch} (${reqSem}) ke liye abhi koi ${reqCat} publish nahi hua hai.</p>
-        <button type="button" class="btn-open" style="background:#0A3D91;" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Go Back</button>
-      </div>`;
+    area.innerHTML = `<div class="mat-card" style="text-align:center; padding:24px 16px;"><div style="font-size:28px; margin-bottom:8px;">📂</div><div style="font-size:14px; font-weight:800;">No Materials Found</div><p style="font-size:12px; color:#64748b; margin:6px 0 14px;">Abhi is section mein koi material upload nahi hua hai.</p><button type="button" class="btn-open" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Go Back</button></div>`;
     return;
   }
 
   area.innerHTML = matched.map((m, i) => {
+    const rawTitle = m.title || '';
+    const isPaid = rawTitle.startsWith('[PAID]');
+    const cleanTitle = rawTitle.replace(/^\[(PAID|FREE)\]\s*/i, '');
+    const semTag = m.sem || reqSem;
+    const isUnlocked = !isPaid || bought.includes(`${userBranch}_${semTag}`);
+    const isSaved = bms.includes(String(m.id));
     const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
+    const safeTitle = cleanTitle.replace(/'/g, "\\'");
+
     return `
       <div class="mat-card">
         <div class="num-row">
-          <div class="num-box">${i + 1}</div>
-          <div>
-            <h3 class="mat-title">${m.title}<span class="free-pill">FREE</span></h3>
-            <div style="font-size:12px; color:#64748b; margin-top:4px;">${m.branch || 'SBTE'} • ${m.sem || reqSem} • Bilingual (English + Hindi)</div>
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <div class="num-box">${i + 1}</div>
+            <div>
+              <h3 style="margin:0; font-size:14px; font-weight:800; line-height:1.4;">${cleanTitle}${isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</h3>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">${m.branch || 'SBTE'} • ${semTag} • In-App Reading</div>
+            </div>
           </div>
+          <button type="button" class="bm-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark('${m.id}')">${isSaved ? '🔖 Saved' : '🔖 Save'}</button>
         </div>
-        <div class="mat-meta">📄 ${m.category || reqCat} PDF • Instant Access • Offline Ready</div>
-        <button type="button" class="btn-open" onclick="openSafeFile('${safeLink}')">Download / Open PDF ↗</button>
+        ${isUnlocked
+          ? `<button type="button" class="btn-open" onclick="openInAppReader('${safeTitle}', '${safeLink}')">📖 Read Inside App</button>`
+          : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${semTag} Batch (₹49) to Read →</button>`}
       </div>`;
   }).join('');
 }
