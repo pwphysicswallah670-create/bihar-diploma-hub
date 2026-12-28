@@ -10,23 +10,12 @@
 <meta name="theme-color" content="#0A3D91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=76">
+<link rel="stylesheet" href="css/app.css?v=90">
 <style>
-  .single-sem-card {
-    background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px;
-    border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
-  }
-  .sem-badge {
-    display: inline-block; background: #eff6ff; color: #0A3D91; font-size: 11px;
-    font-weight: 800; padding: 3px 10px; border-radius: 8px; margin-bottom: 6px;
-  }
+  .single-sem-card { background: #ffffff; margin: 14px 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+  .sem-badge { display: inline-block; background: #eff6ff; color: #0A3D91; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 8px; margin-bottom: 6px; }
   .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .mat-btn {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
-    padding: 13px 8px; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 6px; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: 0.15s;
-  }
+  .mat-btn { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: 0.15s; }
   .mat-btn:active { background: #eff6ff; border-color: #2563eb; transform: scale(0.98); }
   .mat-btn .ico { font-size: 18px; color: #831843; }
   .mat-btn .txt { font-size: 12px; font-weight: 700; color: #1e293b; }
@@ -57,7 +46,7 @@
   <h2 style="font-size:15px; margin:14px 12px 8px; color:#0f172a;">Study Material</h2>
   <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 12px 14px;">
     <div class="clean-card" onclick="goFolder(activeSem,'Notes')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📘</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Notes</div></div>
-    <div class="clean-card" onclick="goFolder(activeSem,'PYQs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📄</div><div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div></div>
+    <div class="clean-card" onclick="goPyq(activeSem)" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📄</div><div style="font-size:11px; font-weight:700; margin-top:4px;">PYQs</div></div>
     <div class="clean-card" onclick="goFolder(activeSem,'Imp. Qs')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">⭐</div><div style="font-size:11px; font-weight:700; margin-top:4px;">VVI Ques</div></div>
     <div class="clean-card" onclick="goFolder(activeSem,'Videos')" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">▶️</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Lectures</div></div>
     <div class="clean-card" onclick="openCurriculum()" style="margin:0; padding:12px 6px; text-align:center; cursor:pointer;"><div style="font-size:22px;">📑</div><div style="font-size:11px; font-weight:700; margin-top:4px;">Curriculum</div></div>
@@ -70,7 +59,7 @@
     <p style="margin:3px 0 0; font-size:11px; color:#64748b;">Your Active Semester Study Folders</p>
     <div class="grid-6">
       <div class="mat-btn" onclick="goFolder(activeSem,'Notes')"><span class="ico">📖</span><span class="txt">Notes</span></div>
-      <div class="mat-btn" onclick="goFolder(activeSem,'PYQs')"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
+      <div class="mat-btn" onclick="goPyq(activeSem)"><span class="ico">🕒</span><span class="txt">PYQ</span></div>
       <div class="mat-btn" onclick="goFolder(activeSem,'Model Set')"><span class="ico">📝</span><span class="txt">Model Set</span></div>
       <div class="mat-btn" onclick="goFolder(activeSem,'Imp. Qs')"><span class="ico">⭐</span><span class="txt">Imp. Qs</span></div>
       <div class="mat-btn" onclick="openCurriculum()"><span class="ico">📑</span><span class="txt">Curriculum</span></div>
@@ -123,18 +112,14 @@ if (!session) {
   document.getElementById('singleSemHeading').textContent = SEM_TITLES[activeSem] || activeSem;
 }
 
-function goFolder(sem, cat) {
-  window.location.href = `materials.html?sem=${encodeURIComponent(sem)}&cat=${encodeURIComponent(cat)}`;
-}
-function searchRedirect(e) {
-  e.preventDefault();
-  goFolder(activeSem, 'Notes');
-}
+function goFolder(sem, cat) { window.location.href = `materials.html?sem=${encodeURIComponent(sem)}&cat=${encodeURIComponent(cat)}`; }
+function goPyq(sem) { window.location.href = `pyq.html?sem=${encodeURIComponent(sem)}`; }
+function searchRedirect(e) { e.preventDefault(); goFolder(activeSem, 'Notes'); }
 function openCurriculum() {
   const sbteUrl = 'https://' + ['sbte', 'bihar', 'gov', 'in'].join('.') + '/';
   window.open(sbteUrl, '_blank', 'noopener');
 }
 </script>
-<script src="js/ai-helper.js?v=76"></script>
+<script src="js/ai-helper.js?v=90"></script>
 </body>
 </html>
