@@ -41,10 +41,10 @@
 </div>
 <div class="card">
   <div style="font-size:14px;font-weight:800">🎧 Help &amp; Student Support</div>
-  <p style="margin:4px 0 0;font-size:12px;color:#475569">Payment, Batch Unlock, Notes ya PYQ se judi kisi bhi help ke liye seedha sampark karein.</p>
+  <p style="margin:4px 0 0;font-size:12px;color:#475569">Pehle Instant AI Help se turant jawab paayein. Zaroorat ho to WhatsApp par message ya screenshot bhejein (no calls).</p>
   <div class="row2">
-    <button type="button" class="btn" style="background:#16a34a" onclick="openHelpWA()">💬 WhatsApp Help</button>
-    <a class="btn" style="background:#0A3D91" href="tel:+916202116296">📞 Call Support</a>
+    <a class="btn" style="background:#0A3D91" href="ai-doubt.html">✨ Instant AI Help</a>
+    <button type="button" class="btn" style="background:#16a34a" onclick="openHelpWA()">💬 WhatsApp Chat</button>
   </div>
 </div>
 <div class="card">
@@ -84,7 +84,9 @@ function shareWA() {
 }
 function openHelpWA() {
   const who = (sess && sess.name) ? sess.name : 'Student';
-  const msg = 'Hello BDH Support, mujhe help chahiye. Name: ' + who;
+  const br = (sess && sess.branch) ? sess.branch : 'Diploma';
+  const sm = (sess && sess.sem) ? sess.sem : '';
+  const msg = 'Hello BDH Support (Only Chat), Name: ' + who + ' | ' + br + ' ' + sm + ' | Issue (1=Payment/UTR, 2=PDF/Demo, 3=Coupon): ';
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function shareTG() {
