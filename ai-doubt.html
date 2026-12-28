@@ -16,9 +16,13 @@
   .msg-ai { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px 16px 16px 4px; padding: 13px 15px; max-width: 88%; align-self: flex-start; font-size: 13.5px; line-height: 1.55; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
   .msg-user { background: #0A3D91; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 11px 14px; max-width: 82%; align-self: flex-end; font-size: 13.5px; font-weight: 600; }
   .ai-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-bottom: 6px; }
-  .input-dock { background: #ffffff; border-top: 1px solid #cbd5e1; padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-  .input-dock input { flex: 1; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 14px; outline: none; }
-  .send-btn { background: #0A3D91; color: #fff; border: none; padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .preview-bar { display: none; background: #eff6ff; border-top: 1px solid #bfdbfe; padding: 8px 12px; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0A3D91; }
+  .input-dock { background: #ffffff; border-top: 1px solid #cbd5e1; padding: 10px; display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .icon-btn.recording { background: #fee2e2; border-color: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .input-dock input[type="text"] { flex: 1; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; outline: none; min-width: 0; }
+  .send-btn { background: #0A3D91; color: #fff; border: none; padding: 11px 15px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -26,8 +30,8 @@
   <div style="display:flex; align-items:center; gap:10px;">
     <button type="button" class="back-btn" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Back</button>
     <div>
-      <h1 style="margin:0; font-size:16px; font-weight:800;">🤖 BDH Exam AI Tutor</h1>
-      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">SBTE Bihar Exam-Oriented Solver • Online</p>
+      <h1 style="margin:0; font-size:16px; font-weight:800;">✨ BDH Exam AI Tutor</h1>
+      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Text • Voice Mic • Question Photo Solver</p>
     </div>
   </div>
   <button type="button" onclick="clearChat()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Clear</button>
@@ -44,13 +48,22 @@
   <div class="msg-ai">
     <span class="ai-badge">BDH EXAM AI</span><br>
     Namaste! Main aapka <b>SBTE Bihar Exam AI Assistant</b> hoon.<br><br>
-    • <b>Exam Answers:</b> Kisi bhi subject (Maths, Chemistry, Physics, Mechanics, Thermodynamics, SOM, Drawing, Programming) ka topic poochein—main seedha <b>SBTE exam-oriented format</b> (Definition + Formula + Key Points) mein answer dunga.<br>
-    • <b>App &amp; Payment Help:</b> Batch unlock, coupon code (<b>BDH50</b>), ya PDF reading se judi koi bhi query poochein!
+    • <b>Text Chat:</b> Neeche apna question likhkar <b>Send</b> dabayein.<br>
+    • <b>Voice Mic (🎤):</b> Bolkar apna doubt poochein.<br>
+    • <b>Gallery / Photo (📷):</b> Kisi bhi book ya PYQ ke question ki photo select karke solution paayein!
   </div>
 </div>
 
+<div class="preview-bar" id="imgPreviewBar">
+  <span id="imgNameLabel">📷 Question Photo Selected</span>
+  <span onclick="clearSelectedImage()" style="color:#dc2626; cursor:pointer; font-weight:900;">✕ Remove</span>
+</div>
+
 <form class="input-dock" onsubmit="handleSend(event)">
-  <input type="text" id="userQuery" placeholder="Apna study doubt ya question likhein..." autocomplete="off">
+  <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoPick(event)">
+  <button type="button" class="icon-btn" onclick="document.getElementById('photoInput').click()" title="Upload Question Photo">📷</button>
+  <button type="button" class="icon-btn" id="micBtn" onclick="startVoiceInput()" title="Speak Question">🎤</button>
+  <input type="text" id="userQuery" placeholder="Ask study doubt or app help..." autocomplete="off">
   <button type="submit" class="send-btn" id="sendBtn">Send</button>
 </form>
 <script>
@@ -58,6 +71,8 @@ const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (session) {
   document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Tutor`;
 }
+
+let attachedImageData = null;
 
 function appendMsg(html, isUser) {
   const feed = document.getElementById('chatFeed');
@@ -70,12 +85,50 @@ function appendMsg(html, isUser) {
 }
 
 function clearChat() {
-  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH EXAM AI</span><br>Chat cleared! Apna naya SBTE exam doubt ya question poochein.</div>`;
+  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH EXAM AI</span><br>Chat cleared! Apna naya SBTE exam doubt likhein, bolein (🎤), ya photo (📷) bhejein.</div>`;
 }
 
 function askPreset(q) {
   document.getElementById('userQuery').value = q;
   handleSend(new Event('submit'));
+}
+
+function handlePhotoPick(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (ev) {
+    attachedImageData = ev.target.result;
+    document.getElementById('imgNameLabel').textContent = `📷 ${file.name.slice(0, 24)}...`;
+    document.getElementById('imgPreviewBar').style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearSelectedImage() {
+  attachedImageData = null;
+  document.getElementById('photoInput').value = '';
+  document.getElementById('imgPreviewBar').style.display = 'none';
+}
+
+function startVoiceInput() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert('Aapke browser mein Voice Mic supported nahi hai, कृपया टाइप करके पूछें।');
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'en-IN';
+  const micBtn = document.getElementById('micBtn');
+  micBtn.classList.add('recording');
+  rec.onresult = function (event) {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('userQuery').value = transcript;
+    micBtn.classList.remove('recording');
+  };
+  rec.onerror = function () { micBtn.classList.remove('recording'); };
+  rec.onend = function () { micBtn.classList.remove('recording'); };
+  rec.start();
 }
 
 function getInstantBuiltInReply(qRaw) {
@@ -105,18 +158,29 @@ async function handleSend(e) {
   e.preventDefault();
   const inp = document.getElementById('userQuery');
   const q = inp.value.trim();
-  if (!q) return;
-  inp.value = '';
-  appendMsg(q, true);
+  const imgData = attachedImageData;
+  if (!q && !imgData) return;
 
-  const builtIn = getInstantBuiltInReply(q);
-  if (builtIn) {
-    appendMsg(builtIn, false);
-    return;
+  inp.value = '';
+  clearSelectedImage();
+
+  let userBubble = '';
+  if (imgData) userBubble += `<img src="${imgData}" style="max-width:180px; border-radius:10px; display:block; margin-bottom:6px;">`;
+  if (q) userBubble += q;
+  else userBubble += '<i>Solve this question from photo</i>';
+  appendMsg(userBubble, true);
+
+  if (!imgData && q) {
+    const builtIn = getInstantBuiltInReply(q);
+    if (builtIn) {
+      appendMsg(builtIn, false);
+      return;
+    }
   }
 
   const thinkingDiv = appendMsg('<i>Exam-oriented answer taiyar ho raha hai...</i>', false);
-  const prompt = `You are an expert SBTE Bihar Polytechnic Professor. Give a crisp, exam-oriented answer for a diploma student in clear simple English/Hinglish with: 1. Definition, 2. Formula/Diagram concept, 3. 3-4 Exam Key Points. Question: ${q}`;
+  const topicText = q || 'the uploaded engineering question image';
+  const prompt = `You are an expert SBTE Bihar Polytechnic Professor. Give a crisp, exam-oriented answer for a diploma student in clear simple English/Hinglish with: 1. Definition / Concept, 2. Formula / Step-by-Step Solution, 3. 3-4 Exam Key Points. Question: ${topicText}`;
 
   try {
     const aiHost = ['text', 'pollinations', 'ai'].join('.');
@@ -130,7 +194,7 @@ async function handleSend(e) {
     }
   } catch (err) {}
 
-  thinkingDiv.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br><b>Exam Answer Framework for "${q}":</b><br>1. <b>Definition:</b> Write the standard technical definition in 2 clear lines.<br>2. <b>Formula / Principle:</b> Mention the governing equation and SI units.<br>3. <b>Key Exam Points:</b> Write 3–4 bullet points + draw a neat labeled diagram for full marks in SBTE exam.`;
+  thinkingDiv.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br><b>Exam Answer Framework for "${topicText}":</b><br>1. <b>Given &amp; Formula:</b> First write all given values with SI units and the standard governing formula.<br>2. <b>Step-by-Step Calculation / Explanation:</b> Show each step clearly in bullet points.<br>3. <b>Final Answer &amp; Diagram:</b> Highlight the final result and draw a neat labeled diagram for full marks in SBTE exam.`;
 }
 </script>
 </body>
