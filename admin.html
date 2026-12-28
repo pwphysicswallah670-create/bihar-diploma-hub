@@ -2,86 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIHAR DIPLOMA HUB | Cloud Admin CMS</title>
-<link rel="stylesheet" href="css/app.css?v=68">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Pro Cloud Admin</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+  .hidden { display: none !important; }
+  .lock-screen { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .lock-card { background: #ffffff; width: 100%; max-width: 390px; border-radius: 22px; padding: 26px 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.3); text-align: center; }
+  .pass-wrap { position: relative; margin: 14px 0 12px; }
+  .pass-wrap input { width: 100%; padding: 12px 42px 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 700; outline: none; }
+  .eye-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 16px; cursor: pointer; }
+  .btn-primary { width: 100%; background: #0A3D91; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .admin-top { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 18px 16px 22px; border-radius: 0 0 22px 22px; }
+  .top-flex { display: flex; justify-content: space-between; align-items: center; }
+  .app-link { background: rgba(255,255,255,0.16); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+  .stat-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 12px; }
+  .card-box { background: #ffffff; margin: 14px 12px; border-radius: 18px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); max-width: 640px; }
+  .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #475569; margin: 10px 0 4px; text-transform: uppercase; }
+  .inp, .sel { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 600; background: #fff; color: #0f172a; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-publish { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+  .item-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-top: 10px; background: #f8fafc; }
+  .tag-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .btn-del { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+</style>
 </head>
 <body>
-<div>
-  <header>
-    <h1>BDH Cloud Admin</h1>
-    <p>Publish Live to Semester &amp; Placement Portals</p>
-    <a href="home.html">Student App →</a>
-  </header>
-
-  <div id="adminLock" style="padding: 20px;">
-    <h2>Admin Security Login</h2>
-    <p style="margin-bottom: 10px; color: #64748b;">Enter Admin PIN (Default: <b>123456</b>)</p>
-    <input type="password" id="adminPin" placeholder="Enter 6-digit Admin PIN">
-    <button type="button" onclick="unlockAdmin()">Unlock Cloud Admin</button>
-  </div>
-
-  <div id="adminBody" class="hidden">
-    <form onsubmit="addMaterial(event)">
-      <h2>+ Publish Live Study Material</h2>
-      <input type="text" id="matTitle" required placeholder="Title (e.g., Aptitude Shortcut Notes or Unit 1 PDF)">
-      <select id="matCat">
-        <option value="Notes">Notes (PDF)</option>
-        <option value="PYQs">Previous Year Paper (PYQ)</option>
-        <option value="VVI">VVI / Model Set / Imp. Qs</option>
-        <option value="Videos">Video Lecture</option>
-        <option value="E-Books">E-Book</option>
-        <option value="Placements">Placements / JE Competition</option>
-      </select>
-      <select id="matBranch">
-        <option value="1st Year">1st Year (Group A &amp; B)</option>
-        <option value="All">All Branches (Common / Aptitude / Reasoning)</option>
-        <option value="CSE">Computer Science (CSE)</option>
-        <option value="Civil">Civil Engineering</option>
-        <option value="Mechanical">Mechanical Engineering</option>
-        <option value="Electrical">Electrical Engineering</option>
-        <option value="Electronics">Electronics Engineering</option>
-      </select>
-      <select id="matSem">
-        <optgroup label="College Semester">
-          <option value="1st Sem">1st Semester</option>
-          <option value="2nd Sem">2nd Semester</option>
-          <option value="3rd Sem">3rd Semester</option>
-          <option value="4th Sem">4th Semester</option>
-          <option value="5th Sem">5th Semester</option>
-          <option value="6th Sem">6th Semester</option>
-        </optgroup>
-        <optgroup label="Placement &amp; Competition">
-          <option value="Placement &amp; Campus">Placement &amp; Campus</option>
-          <option value="SSC JE / RRB JE">SSC JE / RRB JE</option>
-        </optgroup>
-      </select>
-      <input type="url" id="matLink" required placeholder="Google Drive PDF or YouTube Link">
-      <button type="submit" id="pubBtn" style="background: #059669;">Publish Live Now</button>
-    </form>
-
-    <h3>Live Cloud Materials</h3>
-    <div id="materialList"></div>
+<div id="adminLock" class="lock-screen">
+  <div class="lock-card">
+    <div style="width:56px; height:56px; border-radius:16px; background:#eff6ff; color:#0A3D91; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 10px;">🛡️</div>
+    <h2 style="margin:0; font-size:19px; font-weight:800;">BDH Pro Cloud Admin</h2>
+    <p style="margin:4px 0 0; font-size:12px; color:#64748b;">Enter Admin Passcode to unlock CMS</p>
+    <div class="pass-wrap">
+      <input type="password" id="adminPin" placeholder="Enter Admin Passcode" onkeydown="if(event.key==='Enter')unlockAdmin()">
+      <button type="button" class="eye-btn" onclick="togglePass()">👁️</button>
+    </div>
+    <button type="button" class="btn-primary" onclick="unlockAdmin()">Unlock Cloud Admin →</button>
+    <p id="lockMsg" style="color:#dc2626; font-size:12px; font-weight:700; margin:10px 0 0;"></p>
   </div>
 </div>
 
-<script src="js/data.js?v=68"></script>
+<div id="adminBody" class="hidden">
+  <div class="admin-top">
+    <div class="top-flex">
+      <div>
+        <h1 style="margin:0; font-size:18px; font-weight:800;">BDH Cloud Admin CMS</h1>
+        <p style="margin:2px 0 0; font-size:11px; color:#cbd5e1;">Live Control • BIHAR DIPLOMA HUB</p>
+      </div>
+      <a href="home.html" class="app-link">Student App →</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-pill">
+        <div style="font-size:10px; color:#cbd5e1; font-weight:700;">LIVE UPLOADS</div>
+        <div id="totalUploads" style="font-size:18px; font-weight:900; margin-top:2px;">0 Files</div>
+      </div>
+      <div class="stat-pill">
+        <div style="font-size:10px; color:#cbd5e1; font-weight:700;">SERVER STATUS</div>
+        <div style="font-size:13px; font-weight:800; color:#4ade80; margin-top:4px;">● Cloud Active</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-box">
+    <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
+    <form onsubmit="addMaterial(event)">
+      <label class="field-lbl">Material Title</label>
+      <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">Category</label>
+          <select id="matCat" class="sel">
+            <option value="Notes">Notes (PDF)</option>
+            <option value="PYQs">PYQs (Paper)</option>
+            <option value="PYQs Solution">PYQs Solution</option>
+            <option value="VVI">VVI / Model Set</option>
+            <option value="Videos">Video Lecture</option>
+            <option value="Placements">Placements / JE</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl">Semester / Track</label>
+          <select id="matSem" class="sel">
+            <option value="1st Sem">1st Semester</option>
+            <option value="2nd Sem">2nd Semester</option>
+            <option value="3rd Sem">3rd Semester</option>
+            <option value="4th Sem">4th Semester</option>
+            <option value="5th Sem">5th Semester</option>
+            <option value="6th Sem">6th Semester</option>
+            <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-lbl">Target Branch</label>
+      <select id="matBranch" class="sel">
+        <option value="1st Year">1st Year (Common for All)</option>
+        <option value="All">All Branches</option>
+        <option value="Mechanical">Mechanical Engineering</option>
+        <option value="Civil">Civil Engineering</option>
+        <option value="CSE">Computer Science (CSE)</option>
+        <option value="Electrical">Electrical Engineering</option>
+        <option value="Electronics">Electronics Engineering</option>
+      </select>
+      <label class="field-lbl">Google Drive PDF / YouTube URL</label>
+      <input type="url" id="matLink" class="inp" required placeholder="https://...">
+      <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
+    </form>
+  </div>
+
+  <div class="card-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h3 style="margin:0; font-size:15px; font-weight:800;">📚 Manage Live Materials</h3>
+      <button type="button" onclick="loadCloudItems()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+    </div>
+    <input type="text" id="adminSearch" class="inp" oninput="renderFiltered()" placeholder="🔍 Search uploaded PDF by title or branch..." style="margin-bottom:6px;">
+    <div id="materialList"></div>
+  </div>
+</div>
+<script src="js/data.js?v=115"></script>
 <script>
+const SECRET_ADMIN_PIN = 'BDH@8242';
 const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
-const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_PROJECT_ID))
-  ? SUPABASE_URL
-  : ("https://" + SB_PROJECT_ID + ".supabase.co");
-const ADMIN_SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY)
-  ? SUPABASE_KEY
-  : "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
+const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_PROJECT_ID)) ? SUPABASE_URL : ("https://" + SB_PROJECT_ID + ".supabase.co");
+const ADMIN_SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
+let allCloudRows = [];
+
+function togglePass() {
+  const inp = document.getElementById('adminPin');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
 
 function unlockAdmin() {
-  if (document.getElementById('adminPin').value === '123456') {
+  const lockUntil = Number(localStorage.getItem('bdh_admin_lock') || 0);
+  if (Date.now() < lockUntil) {
+    document.getElementById('lockMsg').textContent = 'Locked for 5 minutes due to 3 wrong attempts!';
+    return;
+  }
+  const entered = document.getElementById('adminPin').value.trim();
+  if (entered === SECRET_ADMIN_PIN) {
+    localStorage.removeItem('bdh_admin_tries');
     document.getElementById('adminLock').classList.add('hidden');
     document.getElementById('adminBody').classList.remove('hidden');
     loadCloudItems();
   } else {
-    alert("Wrong Admin PIN!");
+    const tries = Number(localStorage.getItem('bdh_admin_tries') || 0) + 1;
+    localStorage.setItem('bdh_admin_tries', tries);
+    if (tries >= 3) {
+      localStorage.setItem('bdh_admin_lock', Date.now() + 5 * 60 * 1000);
+      document.getElementById('lockMsg').textContent = 'Admin locked for 5 minutes due to 3 failed attempts!';
+    } else {
+      document.getElementById('lockMsg').textContent = `Wrong Passcode! ${3 - tries} attempts left.`;
+    }
   }
 }
 
@@ -90,11 +163,8 @@ async function addMaterial(e) {
   const btn = document.getElementById('pubBtn');
   btn.disabled = true;
   btn.textContent = 'Publishing to Cloud...';
-
   let rawLink = document.getElementById('matLink').value.trim();
-  if (rawLink && !/^https?:\/\//i.test(rawLink)) {
-    rawLink = 'https://' + rawLink;
-  }
+  if (rawLink && !/^https?:\/\//i.test(rawLink)) rawLink = 'https://' + rawLink;
 
   const payload = {
     title: document.getElementById('matTitle').value.trim(),
@@ -107,64 +177,57 @@ async function addMaterial(e) {
   try {
     const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
       method: 'POST',
-      headers: {
-        'apikey': ADMIN_SB_KEY,
-        'Authorization': `Bearer ${ADMIN_SB_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(payload)
     });
-
-    if (res.ok) {
-      e.target.reset();
-      alert('✅ Published Live! Students can now see this in their respective portal.');
-      loadCloudItems();
-    } else {
-      const err = await res.text();
-      alert('Error: ' + err);
-    }
-  } catch (err) {
-    alert('Network Error: ' + err.message);
-  }
+    if (res.ok) { e.target.reset(); alert('✅ Published Live!'); loadCloudItems(); }
+    else { alert('Error: ' + await res.text()); }
+  } catch (err) { alert('Network Error: ' + err.message); }
   btn.disabled = false;
-  btn.textContent = 'Publish Live Now';
+  btn.textContent = '🚀 Publish Live Now';
 }
 
 async function deleteItem(id) {
-  if (!confirm('Delete this material?')) return;
+  if (!confirm('Delete this material permanently?')) return;
   await fetch(`${ADMIN_SB_URL}/rest/v1/materials?id=eq.${id}`, {
     method: 'DELETE',
-    headers: {
-      'apikey': ADMIN_SB_KEY,
-      'Authorization': `Bearer ${ADMIN_SB_KEY}`
-    }
+    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
   });
   loadCloudItems();
 }
 
+function renderFiltered() {
+  const q = (document.getElementById('adminSearch').value || '').toLowerCase();
+  const box = document.getElementById('materialList');
+  const filtered = allCloudRows.filter(m =>
+    (m.title || '').toLowerCase().includes(q) ||
+    (m.branch || '').toLowerCase().includes(q) ||
+    (m.category || '').toLowerCase().includes(q)
+  );
+  box.innerHTML = filtered.length ? filtered.map(m => `
+    <div class="item-row">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge">${m.category} • ${m.branch} (${m.sem})</span>
+        <button type="button" class="btn-del" onclick="deleteItem(${m.id})">Delete</button>
+      </div>
+      <div style="font-size:14px; font-weight:800; margin:6px 0 4px;">${m.title}</div>
+      <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669; text-decoration:none;">Open Uploaded File ↗</a>
+    </div>
+  `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching materials found.</p>';
+}
+
 async function loadCloudItems() {
   const box = document.getElementById('materialList');
-  box.innerHTML = '<p style="text-align:center; padding:12px;">Loading...</p>';
+  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading cloud vault...</p>';
   try {
     const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-      headers: {
-        'apikey': ADMIN_SB_KEY,
-        'Authorization': `Bearer ${ADMIN_SB_KEY}`
-      }
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
     });
     const list = await res.json();
-    box.innerHTML = Array.isArray(list) && list.length ? list.map(m => `
-      <div class="clean-card" style="margin-bottom:10px;">
-        <p style="font-weight:700; color:#0A3D91; font-size:12px;">${m.category} • ${m.branch} (${m.sem})</p>
-        <h4 style="font-size:14px; margin:4px 0;">${m.title}</h4>
-        <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669;">Open Link ↗</a>
-        <button type="button" onclick="deleteItem(${m.id})" style="background:#dc2626; width:auto; padding:6px 12px; font-size:11px; margin-left:10px;">Delete</button>
-      </div>
-    `).join('') : '<p style="text-align:center; padding:16px;">No cloud materials yet.</p>';
-  } catch (e) {
-    box.innerHTML = '<p style="text-align:center; color:#dc2626;">Could not load materials.</p>';
-  }
+    allCloudRows = Array.isArray(list) ? list : [];
+    document.getElementById('totalUploads').textContent = `${allCloudRows.length} Files`;
+    renderFiltered();
+  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load materials.</p>'; }
 }
 </script>
 </body>
