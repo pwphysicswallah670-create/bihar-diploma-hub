@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR DIPLOMA HUB | BDH AI</title>
+<title>BIHAR DIPLOMA HUB | BDH AI Assistant</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
+  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:92px}
   .hdr{background:linear-gradient(135deg,#0A3D91,#1e3a8a);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
   .btn-h{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:9px 12px;background:#fff;border-bottom:1px solid #e2e8f0}
@@ -20,10 +20,10 @@
   .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;background:#fff;border-top:1.5px solid #cbd5e1;padding:9px 12px}
   .prev{display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:8px;margin-bottom:7px;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#0A3D91}
   .row{display:flex;gap:8px;align-items:center;max-width:680px;margin:0 auto}
-  .ib{width:42px;height:42px;border-radius:50%;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0A3D91;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:17px}
+  .ib{width:44px;height:44px;border-radius:50%;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0A3D91;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
   .ib.rec{background:#dc2626;border-color:#dc2626;color:#fff}
-  .inp{flex:1;height:42px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:21px;font-size:14px;outline:none;min-width:0;background:#f8fafc}
-  .snd{width:42px;height:42px;border-radius:50%;background:#0A3D91;color:#fff;border:none;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .inp{flex:1;height:44px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:22px;font-size:14px;outline:none;min-width:0;background:#f8fafc;color:#0f172a}
+  .snd{width:44px;height:44px;border-radius:50%;background:#0A3D91;color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
   .snd:disabled{opacity:.5}
 </style>
 </head>
@@ -55,13 +55,19 @@
   <div class="prev" id="prev"><span id="prevLbl">Photo Ready</span><span onclick="clearImg()" style="color:#dc2626;cursor:pointer">✕ Remove</span></div>
   <form class="row" onsubmit="handleSend(event)">
     <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="pickImg(event)">
-    <button type="button" class="ib" onclick="document.getElementById('photoInput').click()" title="Photo">📷</button>
-    <button type="button" class="ib" id="micBtn" onclick="startMic()" title="Voice">🎤</button>
+    <button type="button" class="ib" onclick="document.getElementById('photoInput').click()" title="Camera / Gallery">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+    <button type="button" class="ib" id="micBtn" onclick="startMic()" title="Voice Chat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
     <input type="text" id="qInp" class="inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
-    <button type="submit" class="snd" id="sndBtn" title="Send">➤</button>
+    <button type="submit" class="snd" id="sndBtn" title="Send">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
   </form>
 </div>
-<script>
+ <script>
 const GK_P1 = 'gsk_';
 const GK_P2 = 'bMKjdK49j1UrHJCt2LAqWGdyb3';
 const GK_P3 = 'FY8axhhpfSpDzQHmOevfRUEtz5';
@@ -117,6 +123,7 @@ function pickImg(e) {
       document.getElementById('prevLbl').textContent = '📷 ' + f.name.slice(0, 22);
       document.getElementById('prev').style.display = 'flex';
     };
+    im.onerror = () => alert('Invalid photo file.');
     im.src = ev.target.result;
   };
   r.readAsDataURL(f);
@@ -165,7 +172,7 @@ async function askAI(txt, img) {
   const sys = 'You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
   const host = ['api', 'groq', 'com'].join('.'), hdr = { Authorization: 'Bearer ' + GROQ_KEY, 'Content-Type': 'application/json' };
   const list = await getModels(host, hdr, Boolean(img));
-  let err = 'Unable to reach AI server';
+  const errs = [];
   for (const m of list) {
     try {
       const msgs = img
@@ -177,11 +184,11 @@ async function askAI(txt, img) {
         const a = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
         if (a && a.trim().length > 1) return { ok: true, text: a.trim() };
       } else {
-        err = (d && d.error && d.error.message) || ('HTTP ' + r.status);
+        errs.push(m + ': ' + ((d && d.error && d.error.message) || ('HTTP ' + r.status)));
       }
-    } catch (e) { err = e && e.name === 'AbortError' ? 'Request timed out' : (e.message || 'Network error'); }
+    } catch (e) { errs.push(m + ': ' + (e && e.name === 'AbortError' ? 'timeout' : (e.message || 'network'))); }
   }
-  return { ok: false, err };
+  return { ok: false, err: errs[0] || 'Unable to reach AI server' };
 }
 async function handleSend(e) {
   e.preventDefault();
@@ -199,7 +206,7 @@ async function handleSend(e) {
   try {
     const res = await askAI(q, im);
     if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">BDH AI</span><br>' + h; speak(h); }
-    else { wait.innerHTML = '<span class="bdg">BDH AI</span><br>⚠️ Error: ' + esc(res.err); }
+    else { wait.innerHTML = '<span class="bdg">BDH AI</span><br>⚠️ ' + esc(res.err); }
   } finally { busy = false; btn.disabled = false; }
 }
 </script>
