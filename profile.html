@@ -12,7 +12,7 @@
   .av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .card{background:#fff;margin:12px;border-radius:16px;padding:16px;border:1px solid #e2e8f0}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .btn{border:none;border-radius:11px;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;text-align:center}
+  .btn{border:none;border-radius:11px;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;text-align:center;text-decoration:none;display:block}
   nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 0;z-index:40}
   nav a{text-decoration:none;color:#64748b;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
   nav a.active{color:#0A3D91}
@@ -40,6 +40,14 @@
   <button type="button" class="btn" style="background:#0f172a;width:100%;margin-top:8px" onclick="copyAppLink()">📋 Copy App Link (Instagram / Bio)</button>
 </div>
 <div class="card">
+  <div style="font-size:14px;font-weight:800">🎧 Help &amp; Student Support</div>
+  <p style="margin:4px 0 0;font-size:12px;color:#475569">Payment, Batch Unlock, Notes ya PYQ se judi kisi bhi help ke liye seedha sampark karein.</p>
+  <div class="row2">
+    <button type="button" class="btn" style="background:#16a34a" onclick="openHelpWA()">💬 WhatsApp Help</button>
+    <a class="btn" style="background:#0A3D91" href="tel:+916202116296">📞 Call Support</a>
+  </div>
+</div>
+<div class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
     <strong style="font-size:13px">ℹ️ Disclaimer &amp; Legal</strong>
     <a href="privacy.html" style="font-size:11px;font-weight:700;color:#0A3D91;text-decoration:none">Privacy Policy &amp; Terms →</a>
@@ -57,6 +65,7 @@
 </nav>
 <script>
 const APP_URL = 'https://' + ['bihardiplomahubportal', 'dpdns', 'org'].join('.') + '/';
+const SUPPORT_NUM = '916202116296';
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!sess) { location.href = 'index.html'; } else {
   const nm = sess.name || 'Student';
@@ -72,6 +81,11 @@ function editProfile() {
 function shareWA() {
   const msg = 'SBTE Bihar Polytechnic Notes, 5-Year PYQs, VVI Guess & AI Doubt Solver: ' + APP_URL;
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+function openHelpWA() {
+  const who = (sess && sess.name) ? sess.name : 'Student';
+  const msg = 'Hello BDH Support, mujhe help chahiye. Name: ' + who;
+  window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function shareTG() {
   window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent('BIHAR DIPLOMA HUB - Notes, PYQs & AI Tutor'), '_blank', 'noopener');
