@@ -141,6 +141,9 @@ async function doLogin(e) {
     const res = await rpc('bdh_login_student', { p_email: em, p_pass: pw });
     if (res && res.ok && res.user) {
       localStorage.setItem('bdh_session', JSON.stringify(res.user));
+      if (Array.isArray(res.purchased_sems)) localStorage.setItem('bdh_purchased_sems', JSON.stringify(res.purchased_sems));
+      if (Array.isArray(res.saved_items)) localStorage.setItem('bdh_saved', JSON.stringify(res.saved_items));
+      if (res.last_read) localStorage.setItem('bdh_last_read', JSON.stringify(res.last_read));
       location.href = 'home.html';
       return;
     }
