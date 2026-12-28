@@ -2,151 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Student Profile</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Profile</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=145">
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
+  .hero{background:linear-gradient(135deg,#0A3D91,#2563eb);color:#fff;margin:14px 12px;padding:18px 16px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .card{background:#fff;margin:12px;border-radius:16px;padding:16px;border:1px solid #e2e8f0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .btn{border:none;border-radius:11px;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;text-align:center}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 0;z-index:40}
+  nav a{text-decoration:none;color:#64748b;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav a.active{color:#0A3D91}
+</style>
 </head>
 <body>
-<div style="padding-bottom: 90px;">
-  <div class="top-header" style="display:flex; justify-content:space-between; align-items:center;">
-    <div style="display:flex; align-items:center; gap:12px;">
-      <div id="avatarCircle" style="width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800;">S</div>
-      <div>
-        <h1 id="profName" style="margin:0; font-size:18px;">Student</h1>
-        <p id="profMeta" style="margin:2px 0; font-size:12px; opacity:0.9;">Branch • Goal</p>
-        <p id="profEmail" style="margin:0; font-size:11px; opacity:0.8;">email@example.com</p>
-      </div>
+<div class="hero">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0">
+    <div class="av" id="pAv">S</div>
+    <div style="min-width:0">
+      <div id="pName" style="font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Student</div>
+      <div id="pMeta" style="font-size:12px;opacity:.92">Mechanical • 1st Sem</div>
+      <div id="pEmail" style="font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
     </div>
-    <button type="button" onclick="toggleEdit()" style="width:auto; padding:7px 14px; font-size:12px; background:rgba(255,255,255,0.2); margin:0;">✏️ Edit</button>
   </div>
-
-  <div id="editBox" class="clean-card" style="display:none; border:1.5px solid #0A3D91;">
-    <h3 style="margin:0 0 10px; font-size:15px; color:#0A3D91;">Switch Branch or Study Mode</h3>
-    <label style="font-size:12px; font-weight:700;">Full Name</label>
-    <input type="text" id="editName" style="margin:4px 0 10px;">
-
-    <label style="font-size:12px; font-weight:700;">Branch</label>
-    <select id="editBranch" style="margin:4px 0 10px;">
-      <option value="CSE">Computer Science (CSE)</option>
-      <option value="Civil">Civil Engineering</option>
-      <option value="Electrical">Electrical Engineering</option>
-      <option value="Mechanical">Mechanical Engineering</option>
-      <option value="Electronics">Electronics (ECE)</option>
-    </select>
-
-    <label style="font-size:12px; font-weight:700;">Select Portal Mode (Semester OR Placement/JE)</label>
-    <select id="editSem" style="margin:4px 0 14px;">
-      <optgroup label="College Semester Mode">
-        <option value="1st Sem">1st Semester</option>
-        <option value="2nd Sem">2nd Semester</option>
-        <option value="3rd Sem">3rd Semester</option>
-        <option value="4th Sem">4th Semester</option>
-        <option value="5th Sem">5th Semester</option>
-        <option value="6th Sem">6th Semester</option>
-      </optgroup>
-      <optgroup label="Competition &amp; Placement Mode">
-        <option value="Placement &amp; Campus">Placement &amp; Campus</option>
-        <option value="SSC JE / RRB JE">SSC JE / RRB JE</option>
-      </optgroup>
-    </select>
-
-    <button type="button" onclick="saveProfileChanges()" style="margin:0; background:#059669;">Save &amp; Open Portal →</button>
-  </div>
-
-  <div class="clean-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:1.5px solid #93c5fd;">
-    <div style="font-size:14px; font-weight:800; color:#0A3D91;">🚀 Share App with College Friends</div>
-    <p style="font-size:11px; color:#1e3a8a; margin:4px 0 10px;">Apne college ke WhatsApp aur Telegram group mein share karein aur sabki help karein!</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-      <button type="button" onclick="shareOnWhatsApp()" style="margin:0; background:#16a34a; font-size:12px; padding:10px;">💬 WhatsApp Share</button>
-      <button type="button" onclick="shareOnTelegram()" style="margin:0; background:#0284c7; font-size:12px; padding:10px;">✈️ Telegram Share</button>
-    </div>
-    <button type="button" onclick="copyAppLink()" style="margin:0; background:#0f172a; font-size:12px; padding:9px;">📋 Copy App Link (Instagram / Bio)</button>
-  </div>
-
-  <div class="clean-card">
-    <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Quick Portal Switcher</div>
-    <button type="button" onclick="window.location.href='home.html'" style="margin:0 0 8px; background:#0A3D91;">🎓 Open College Semester Portal</button>
-    <button type="button" onclick="window.location.href='placement.html'" style="margin:0; background:#4f46e5;">💼 Open Placement &amp; JE Competition Hub</button>
-  </div>
-
-  <div class="clean-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <span style="font-size:12px; font-weight:800; color:#334155;">ℹ️ Disclaimer &amp; Legal</span>
-      <a href="privacy.html" style="font-size:11px; font-weight:800; color:#0A3D91; text-decoration:none;">Privacy Policy &amp; Terms →</a>
-    </div>
-    <p style="font-size:11px; color:#64748b; margin:4px 0 12px;">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
-    <button type="button" onclick="logoutUser()" style="margin:0; background:#dc2626;">🚪 Logout from Account</button>
-  </div>
+  <button type="button" onclick="editProfile()" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">✎ Edit</button>
 </div>
-
+<div class="card">
+  <div style="font-size:14px;font-weight:800">🚀 Share App with College Friends</div>
+  <p style="margin:4px 0 0;font-size:12px;color:#475569">Apne college ke WhatsApp aur Telegram group mein share karein aur sabki help karein!</p>
+  <div class="row2">
+    <button type="button" class="btn" style="background:#16a34a" onclick="shareWA()">💬 WhatsApp Share</button>
+    <button type="button" class="btn" style="background:#0284c7" onclick="shareTG()">✈️ Telegram Share</button>
+  </div>
+  <button type="button" class="btn" style="background:#0f172a;width:100%;margin-top:8px" onclick="copyAppLink()">📋 Copy App Link (Instagram / Bio)</button>
+</div>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+    <strong style="font-size:13px">ℹ️ Disclaimer &amp; Legal</strong>
+    <a href="privacy.html" style="font-size:11px;font-weight:700;color:#0A3D91;text-decoration:none">Privacy Policy &amp; Terms →</a>
+  </div>
+  <p style="margin:0;font-size:11px;color:#64748b;line-height:1.5">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
+</div>
+<div style="margin:12px">
+  <button type="button" class="btn" style="background:#dc2626;width:100%;padding:13px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
+</div>
 <nav>
-  <a href="home.html" id="navHome"><span>🏠</span>Home</a>
+  <a href="home.html"><span>🏠</span>Home</a>
   <a href="courses.html"><span>🎓</span>Courses</a>
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html" class="active"><span>👤</span>Profile</a>
 </nav>
-
 <script>
-const APP_URL = window.location.origin + '/';
-const SHARE_TEXT = `🎓 BIHAR DIPLOMA HUB (SBTE Bihar Portal) ab LIVE hai! 🚀\n\n✅ 1st se 6th Sem ke Handwritten Notes, 5-Year PYQs & Solutions\n✅ VVI Guess Papers + Placement & SSC JE Prep\n🎁 Coupon Code BDH50 lagane par Complete Batch sirf ₹49 mein!\n\n👉 Abhi kholein: ${APP_URL}`;
-
-const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (!session) {
-  window.location.href = 'index.html';
-} else {
-  document.getElementById('profName').textContent = session.name || 'Student';
-  document.getElementById('avatarCircle').textContent = (session.name || 'S')[0].toUpperCase();
-  document.getElementById('profMeta').textContent = `${session.branch || 'CSE'} • ${session.sem || '1st Sem'}`;
-  document.getElementById('profEmail').textContent = session.email || '';
-  document.getElementById('editName').value = session.name || '';
-  document.getElementById('editBranch').value = session.branch || 'CSE';
-  document.getElementById('editSem').value = session.sem || '1st Sem';
-
-  const isComp = (session.sem || '').toLowerCase().includes('placement') || (session.sem || '').toLowerCase().includes('je');
-  if (isComp) document.getElementById('navHome').href = 'placement.html';
+const APP_URL = 'https://' + ['bihardiplomahubportal', 'dpdns', 'org'].join('.') + '/';
+const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (!sess) { location.href = 'index.html'; } else {
+  const nm = sess.name || 'Student';
+  document.getElementById('pAv').textContent = nm.charAt(0).toUpperCase();
+  document.getElementById('pName').textContent = nm;
+  document.getElementById('pMeta').textContent = (sess.branch || 'Mechanical') + ' • ' + (sess.sem || '1st Sem');
+  document.getElementById('pEmail').textContent = sess.email || '';
 }
-
-function shareOnWhatsApp() {
-  const waHost = ['api', 'whatsapp', 'com'].join('.');
-  window.open(`https://${waHost}/send?text=${encodeURIComponent(SHARE_TEXT)}`, '_blank', 'noopener');
+function editProfile() {
+  const n = prompt('Enter your full name:', (sess && sess.name) || '');
+  if (n && n.trim()) { sess.name = n.trim(); localStorage.setItem('bdh_session', JSON.stringify(sess)); location.reload(); }
 }
-
-function shareOnTelegram() {
-  const tgHost = ['t', 'me'].join('.');
-  window.open(`https://${tgHost}/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(SHARE_TEXT)}`, '_blank', 'noopener');
+function shareWA() {
+  const msg = 'SBTE Bihar Polytechnic Notes, 5-Year PYQs, VVI Guess & AI Doubt Solver: ' + APP_URL;
+  window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
-
+function shareTG() {
+  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent('BIHAR DIPLOMA HUB - Notes, PYQs & AI Tutor'), '_blank', 'noopener');
+}
 function copyAppLink() {
-  navigator.clipboard.writeText(APP_URL).then(() => {
-    alert('✅ App Link Copied: ' + APP_URL);
-  }).catch(() => {
-    alert('App Link: ' + APP_URL);
-  });
+  if (navigator.clipboard) navigator.clipboard.writeText(APP_URL).then(() => alert('App link copied!'));
+  else prompt('Copy this link:', APP_URL);
 }
-
-function toggleEdit() {
-  const box = document.getElementById('editBox');
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-}
-
-function saveProfileChanges() {
-  const updated = {
-    ...session,
-    name: document.getElementById('editName').value.trim() || session.name,
-    branch: document.getElementById('editBranch').value,
-    sem: document.getElementById('editSem').value
-  };
-  localStorage.setItem('bdh_session', JSON.stringify(updated));
-  const isComp = updated.sem.toLowerCase().includes('placement') || updated.sem.toLowerCase().includes('je');
-  window.location.href = isComp ? 'placement.html' : 'home.html';
-}
-
-function logoutUser() {
-  localStorage.removeItem('bdh_session');
-  window.location.href = 'index.html';
+function logoutApp() {
+  if (confirm('Logout from your account?')) { localStorage.removeItem('bdh_session'); location.href = 'index.html'; }
 }
 </script>
-<script src="js/ai-helper.js?v=145"></script>
+<script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
