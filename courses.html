@@ -3,105 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Mastery Batches</title>
+<title>BIHAR DIPLOMA HUB | Batches</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{margin:0;background:#eef3fa;color:#0f172a;padding-bottom:96px}
-  .hdr{background:linear-gradient(135deg,#071b44,#0A3D91);color:#fff;padding:15px 14px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
-  .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#071b44 0%,#0A3D91 54%,#1d4ed8 100%);color:#fff;margin:-8px 12px 12px;border-radius:22px;padding:18px 16px;border:1px solid rgba(147,197,253,.35);box-shadow:0 16px 32px rgba(7,27,68,.26)}
-  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .live-tag{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#0A3D91;font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
-  .timer{background:rgba(15,23,42,.38);border:1px solid rgba(191,219,254,.35);color:#e0f2fe;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px}
-  .price-hero{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:11px}
-  .p-mrp{font-size:14px;color:#93c5fd;text-decoration:line-through;font-weight:600}
-  .p-mid{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.5px}
-  .p-save{background:#38bdf8;color:#082f49;font-size:10px;font-weight:900;padding:3px 8px;border-radius:6px}
-  .cpn-strip{margin-top:10px;background:rgba(255,255,255,.12);border:1px dashed rgba(191,219,254,.7);border-radius:12px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .copy-cpn{background:#fff;color:#0A3D91;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
-  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
-  .feat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 9px;font-size:11px;font-weight:700;color:#f8fafc}
-  .sec-lbl{margin:14px 14px 6px;font-size:12px;font-weight:900;color:#1e3a8a;letter-spacing:.3px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-  .card{background:#fff;margin:10px 12px;border-radius:18px;padding:15px;border:1px solid #dbeafe;border-left:4px solid #0A3D91;box-shadow:0 4px 14px rgba(10,61,145,.06)}
-  .card.unlocked{border-left-color:#16a34a;border-color:#bbf7d0}
-  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .badge{display:inline-block;font-size:10px;font-weight:900;padding:3px 8px;border-radius:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-  .badge.ok{background:#dcfce7;color:#166534;border-color:#86efac}
-  .mini-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-  .mini-item{font-size:10px;font-weight:700;color:#334155;background:#f1f5f9;padding:3px 7px;border-radius:6px}
-  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid #eef2f7}
-  .p-now{font-size:18px;font-weight:900;color:#0A3D91}
-  .p-sub{font-size:10px;font-weight:800;color:#1d4ed8}
-  .btn{border:none;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;background:#0A3D91;text-decoration:none;display:inline-block;text-align:center}
-  .btn.buy{background:linear-gradient(135deg,#071b44,#1d4ed8);box-shadow:0 6px 14px rgba(29,78,216,.28)}
-  .btn.ok{background:#16a34a}
-  .modal{display:none;position:fixed;inset:0;background:rgba(7,27,68,.75);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
-  .mbox{background:#fff;color:#0f172a;width:100%;max-width:410px;border-radius:22px;padding:18px;border:1px solid #dbeafe;max-height:92vh;overflow-y:auto}
-  .qr-wrap{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;text-align:center;margin:10px 0}
-  .upi-box{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#eff6ff;border:1px dashed #2563eb;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;font-weight:800;color:#1e3a8a}
-  .mbox input{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:700;outline:none}
+  body{margin:0;background:#F6F8FC;color:#0F172A;padding-bottom:96px}
+  .topbar{background:#0F172A;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:45}
+  .br-pill{background:#1E293B;border:1px solid #334155;color:#E2E8F0;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap}
+  .banner{background:#fff;margin:12px;border-radius:16px;border:1px solid #E2E8F0;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .banner-top{background:#1D4ED8;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800}
+  .banner-body{padding:15px 14px}
+  .p-strip{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .p-old{font-size:13px;color:#94A3B8;text-decoration:line-through;font-weight:600}
+  .p-mid{font-size:24px;font-weight:900;color:#0F172A}
+  .p-off{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px}
+  .ticket{margin-top:12px;background:#F8FAFC;border:1.5px dashed #1D4ED8;border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .ticket button{background:#0F172A;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .sec-box{background:#fff;margin:12px;border-radius:16px;border:1px solid #E2E8F0;padding:14px}
+  .sec-title{margin:0 0 10px;font-size:13px;font-weight:800;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
+  table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+  table.cmp th,table.cmp td{padding:8px 6px;border-bottom:1px solid #F1F5F9;text-align:left}
+  table.cmp th{font-size:10px;text-transform:uppercase;color:#64748B;font-weight:800;background:#F8FAFC}
+  table.cmp th.c,table.cmp td.c{text-align:center;width:64px}
+  table.cmp tr:last-child td{border-bottom:none}
+  .yes{color:#059669;font-weight:900}
+  .no{color:#94A3B8;font-weight:700}
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none}
+  .tab{background:#fff;border:1px solid #CBD5E1;color:#334155;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .tab.on{background:#0F172A;border-color:#0F172A;color:#fff}
+  .batch{background:#fff;margin:10px 12px;border-radius:16px;border:1px solid #E2E8F0;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+  .batch.open{border-color:#86EFAC}
+  .b-head{padding:14px 14px 10px;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .b-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:#EFF6FF;color:#1D4ED8}
+  .b-tag.ok{background:#DCFCE7;color:#166534}
+  .b-meta{width:100%;border-collapse:collapse;font-size:11px;color:#475569}
+  .b-meta td{padding:7px 14px;border-bottom:1px solid #F8FAFC}
+  .b-meta td:last-child{text-align:right;font-weight:700;color:#0F172A}
+  .b-foot{padding:12px 14px;background:#F8FAFC;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .btn{border:none;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;background:#1D4ED8;text-decoration:none;display:inline-block;text-align:center}
+  .btn.dark{background:#0F172A}
+  .btn.ok{background:#059669}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.74);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:14px}
+  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:18px;padding:18px;border:1px solid #E2E8F0;max-height:92vh;overflow-y:auto}
+  .qr-wrap{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+  .upi-box{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#EFF6FF;border:1px dashed #1D4ED8;border-radius:9px;padding:8px 10px;margin-top:8px;font-size:12px;font-weight:800;color:#1E3A8A}
+  .mbox input{width:100%;padding:10px 12px;border:1.5px solid #CBD5E1;border-radius:9px;background:#F8FAFC;color:#0F172A;font-size:13px;font-weight:700;outline:none}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dbeafe;display:flex;justify-content:space-around;padding:8px 0;z-index:40}
-  nav a{text-decoration:none;color:#64748b;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-  nav a.active{color:#0A3D91}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:8px 0;z-index:40}
+  nav a{text-decoration:none;color:#64748B;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav a.active{color:#1D4ED8}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <h1 style="margin:0;font-size:18px;font-weight:900">🎓 Mastery Batches</h1>
-  <p id="cSub" style="margin:3px 0 0;font-size:12px;color:#bfdbfe">SBTE Bihar Exam-Focused Complete Pack</p>
+<header class="topbar">
+  <div>
+    <h1 style="margin:0;font-size:16px;font-weight:900">Batches &amp; Study Pass</h1>
+    <div style="font-size:11px;color:#94A3B8">SBTE Bihar Diploma Exam Store</div>
+  </div>
+  <span class="br-pill" id="brBadge">Mechanical</span>
+</header>
+
+<section class="banner">
+  <div class="banner-top">
+    <span>SEMESTER EXAM SALE</span>
+    <span id="saleTimer">Ends 11:59 PM</span>
+  </div>
+  <div class="banner-body">
+    <div style="font-size:15px;font-weight:900;color:#0F172A">Complete Semester Study Pack</div>
+    <div style="font-size:12px;color:#475569;margin-top:2px">Ek baar unlock karein, poore semester har device par padhein.</div>
+    <div class="p-strip">
+      <span class="p-old">₹499</span>
+      <span class="p-mid">₹99</span>
+      <span class="p-off">80% OFF • BDH50 SE ₹49</span>
+    </div>
+    <div class="ticket">
+      <div style="font-size:11px;line-height:1.35">Coupon Code: <b style="font-size:13px;color:#1D4ED8;letter-spacing:.5px">BDH50</b><br><span style="color:#475569">₹99 par seedha ₹50 ki chhoot</span></div>
+      <button type="button" onclick="copyCoupon()">Copy Code</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec-box">
+  <h2 class="sec-title"><span>Free Demo vs Full Batch</span><span style="font-size:10px;color:#64748B;font-weight:700">Clear Comparison</span></h2>
+  <table class="cmp">
+    <thead>
+      <tr><th>Folder / Resource</th><th class="c">Demo</th><th class="c">Batch</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Handwritten Subject Notes</td><td class="c">1st File</td><td class="c yes">All</td></tr>
+      <tr><td>5-Year SBTE Solved PYQs</td><td class="c">1st File</td><td class="c yes">All</td></tr>
+      <tr><td>VVI Guess &amp; Model Sets</td><td class="c">1st File</td><td class="c yes">All</td></tr>
+      <tr><td>Curriculum &amp; Syllabus PDF</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td>Topic Mock Tests &amp; AI Doubt</td><td class="c no">Limited</td><td class="c yes">Full</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="tabs" id="filterTabs">
+  <button type="button" class="tab on" onclick="setFilter('all',this)">All Batches</button>
+  <button type="button" class="tab" onclick="setFilter('odd',this)">Odd Sem (1,3,5)</button>
+  <button type="button" class="tab" onclick="setFilter('even',this)">Even Sem (2,4,6)</button>
+  <button type="button" class="tab" onclick="setFilter('job',this)">Job &amp; Competition</button>
 </div>
-<div class="hero">
-  <div class="hero-top">
-    <span class="live-tag">⚡ SEMESTER PASS • 80% OFF</span>
-    <span class="timer" id="saleTimer">Offer Live Today</span>
-  </div>
-  <div style="font-size:16px;font-weight:900;margin-top:10px;line-height:1.3">Poora Semester Ek Jagah — Exam Ready Pack</div>
-  <div class="price-hero">
-    <span class="p-mrp">₹499</span>
-    <span class="p-mid">₹99</span>
-    <span class="p-save">BDH50 SE ₹49</span>
-  </div>
-  <div class="cpn-strip">
-    <div style="font-size:11px;line-height:1.35">Extra ₹50 Off Code: <b style="font-size:13px;letter-spacing:.6px">BDH50</b><br><span style="color:#bfdbfe">₹99 ki jagah sirf ₹49 mein unlock</span></div>
-    <button type="button" class="copy-cpn" onclick="copyCoupon()">Copy BDH50</button>
-  </div>
-  <div class="feat-grid">
-    <div class="feat">✓ Handwritten Notes</div>
-    <div class="feat">✓ 5-Year Solved PYQs</div>
-    <div class="feat">✓ VVI Imp. Questions</div>
-    <div class="feat">✓ Exam Model Sets</div>
-    <div class="feat">✓ Curriculum &amp; Syllabus</div>
-    <div class="feat">✓ Mock Test Series</div>
-    <div class="feat" style="grid-column:span 2;text-align:center">✓ 24×7 AI Doubt Solver (Hindi • Hinglish • Photo)</div>
-  </div>
-</div>
-<div class="sec-lbl"><span>Choose Your Semester / Track</span><span style="color:#64748b;font-size:10px">Instant Access</span></div>
 <div id="courseList"></div>
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
   <form class="mbox" onsubmit="submitUtr(event)">
-    <div class="row" style="margin-bottom:8px;align-items:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <h3 id="payTitle" style="margin:0;font-size:16px;font-weight:900">Buy Batch</h3>
-      <button type="button" onclick="closePay()" style="width:30px;height:30px;border-radius:50%;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:800;cursor:pointer">✕</button>
+      <button type="button" onclick="closePay()" style="width:30px;height:30px;border-radius:50%;border:1px solid #CBD5E1;background:#F1F5F9;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
     </div>
-    <p id="priceInfo" style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0A3D91"><span style="color:#94a3b8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
+    <p id="priceInfo" style="margin:0 0 8px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
     <div style="display:flex;gap:8px;margin-bottom:8px">
       <input type="text" id="couponInp" placeholder="Coupon code (BDH50)">
-      <button type="button" class="btn" onclick="applyCoupon()" style="flex-shrink:0">Apply</button>
+      <button type="button" class="btn dark" onclick="applyCoupon()" style="flex-shrink:0">Apply</button>
     </div>
     <div class="qr-wrap">
       <div style="font-size:11px;font-weight:800;color:#334155;margin-bottom:6px">Step 1: Scan QR or Pay via Any UPI App</div>
-      <img id="upiQrImg" alt="UPI Payment QR" style="width:175px;height:175px;border-radius:10px;background:#fff;padding:6px;border:1px solid #e2e8f0">
+      <img id="upiQrImg" alt="UPI Payment QR" style="width:175px;height:175px;border-radius:10px;background:#fff;padding:6px;border:1px solid #E2E8F0">
       <div class="upi-box">
         <span id="upiIdText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
         <button type="button" class="btn" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="copyUpi()">Copy UPI</button>
       </div>
-      <a id="upiAppLink" class="btn" style="width:100%;margin-top:8px;background:#071b44">📲 Pay via PhonePe / GPay / Paytm / Navi</a>
+      <a id="upiAppLink" class="btn dark" style="width:100%;margin-top:8px">Pay via PhonePe / GPay / Paytm / Navi</a>
     </div>
     <label style="display:block;font-size:11px;font-weight:800;color:#334155;margin-bottom:4px">Step 2: Enter 12-Digit UPI UTR Number</label>
     <input type="tel" id="utrInp" required maxlength="12" pattern="[0-9]{12}" placeholder="e.g. 412345678901">
     <div class="g2">
-      <button type="button" class="btn" style="background:#e2e8f0;color:#0f172a" onclick="closePay()">Cancel</button>
+      <button type="button" class="btn" style="background:#E2E8F0;color:#0F172A" onclick="closePay()">Cancel</button>
       <button type="submit" class="btn ok">Verify &amp; Unlock</button>
     </div>
   </form>
@@ -115,12 +143,21 @@
 <script>
 const UPI_ID = '6202116296@nyes';
 const PAYEE_NAME = 'Md Sharib Ali';
-const SEMS = ['1st Sem', '2nd Sem', '3rd Sem', '4th Sem', '5th Sem', '6th Sem', 'Job & Competition'];
+const CATALOG = [
+  { id: '1st Sem', grp: 'odd', title: '1st Semester Foundation', target: 'SBTE Odd Semester' },
+  { id: '2nd Sem', grp: 'even', title: '2nd Semester Foundation', target: 'SBTE Even Semester' },
+  { id: '3rd Sem', grp: 'odd', title: '3rd Semester Core Batch', target: 'SBTE Odd Semester' },
+  { id: '4th Sem', grp: 'even', title: '4th Semester Core Batch', target: 'SBTE Even Semester' },
+  { id: '5th Sem', grp: 'odd', title: '5th Semester Exam Batch', target: 'SBTE Odd Semester' },
+  { id: '6th Sem', grp: 'even', title: '6th Semester Final Batch', target: 'SBTE Even Semester' },
+  { id: 'Job & Competition', grp: 'job', title: 'Job & Competition Track', target: 'SSC JE • RRB JE • Campus' }
+];
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!sess) { location.href = 'index.html'; }
 const branch = (sess && sess.branch) || 'Mechanical';
-document.getElementById('cSub').textContent = branch + ' • Notes, PYQs, VVI, Mock Tests & AI Tutor';
-let activeSem = '', activeAmt = 99;
+document.getElementById('brBadge').textContent = branch;
+let activeSem = '', activeAmt = 99, activeFilter = 'all';
+
 function tickTimer() {
   const now = new Date(), end = new Date();
   end.setHours(23, 59, 59, 999);
@@ -132,6 +169,7 @@ function tickTimer() {
 }
 tickTimer();
 setInterval(tickTimer, 1000);
+
 function copyCoupon() {
   if (navigator.clipboard) navigator.clipboard.writeText('BDH50').then(() => alert('Coupon BDH50 copied! Buy Now par Apply karein.'));
   else prompt('Copy coupon code:', 'BDH50');
@@ -140,16 +178,32 @@ function getBought() {
   try { const a = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]'); return Array.isArray(a) ? a : []; }
   catch (e) { return []; }
 }
+function setFilter(grp, el) {
+  activeFilter = grp;
+  document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('on'));
+  if (el) el.classList.add('on');
+  renderCourses();
+}
 function renderCourses() {
   const bought = getBought();
-  const box = document.getElementById('courseList');
-  box.innerHTML = SEMS.map(sem => {
-    const key = branch + '_' + sem;
+  const list = activeFilter === 'all' ? CATALOG : CATALOG.filter(x => x.grp === activeFilter);
+  document.getElementById('courseList').innerHTML = list.map(item => {
+    const key = branch + '_' + item.id;
     const isOpen = bought.includes(key);
-    return '<div class="card ' + (isOpen ? 'unlocked' : '') + '"><div class="row"><div><span class="badge ' + (isOpen ? 'ok' : '') + '">' + (isOpen ? 'ACTIVE PASS' : '80% OFF • FULL ACCESS') + '</span><h3 style="margin:6px 0 2px;font-size:16px;font-weight:900;color:#0f172a">' + sem + ' Mastery Batch</h3><div style="font-size:11px;color:#475569;font-weight:600">' + branch + ' Branch • Full Semester Validity</div></div></div><div class="mini-list"><span class="mini-item">Notes</span><span class="mini-item">PYQs</span><span class="mini-item">VVI Qs</span><span class="mini-item">Model Set</span><span class="mini-item">Curriculum</span><span class="mini-item">Mock Test</span></div><div class="foot-row">' + (isOpen ? '<div style="font-size:12px;font-weight:800;color:#15803d">Active on your account</div><button type="button" class="btn ok" onclick="openSem(\'' + sem + '\')">Open Batch →</button>' : '<div><div><span class="p-mrp" style="color:#94a3b8;font-size:12px">₹499</span> <span class="p-now">₹99</span></div><div class="p-sub">Apply BDH50 → ₹49 Only</div></div><button type="button" class="btn buy" onclick="openPay(\'' + sem + '\')">Buy Now →</button>') + '</div></div>';
+    return '<article class="batch ' + (isOpen ? 'open' : '') + '">' +
+      '<div class="b-head"><div><span class="b-tag ' + (isOpen ? 'ok' : '') + '">' + (isOpen ? 'UNLOCKED' : item.target) + '</span>' +
+      '<h3 style="margin:6px 0 2px;font-size:15px;font-weight:900;color:#0F172A">' + item.title + '</h3></div>' +
+      '<span style="font-size:11px;font-weight:800;color:#64748B">' + branch + '</span></div>' +
+      '<table class="b-meta"><tr><td>Folders Included</td><td>Notes, PYQ, VVI, Model Set</td></tr>' +
+      '<tr><td>Access &amp; Sync</td><td>All Devices (Cloud Saved)</td></tr></table>' +
+      '<div class="b-foot">' + (isOpen
+        ? '<span style="font-size:12px;font-weight:800;color:#047857">Active on Account</span><button type="button" class="btn ok" onclick="openSem(\'' + item.id + '\')">Open Folders →</button>'
+        : '<div><div><span class="p-old">₹499</span> <strong style="font-size:18px;color:#0F172A">₹99</strong></div><div style="font-size:10px;font-weight:800;color:#1D4ED8">Code BDH50 → ₹49 Only</div></div><button type="button" class="btn" onclick="openPay(\'' + item.id + '\')">Buy Now →</button>') +
+      '</div></article>';
   }).join('');
 }
 renderCourses();
+
 function refreshUpi() {
   const note = 'BDH ' + branch + ' ' + activeSem;
   const upiUri = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(PAYEE_NAME) + '&am=' + encodeURIComponent(String(activeAmt)) + '&cu=INR&tn=' + encodeURIComponent(note);
@@ -168,15 +222,15 @@ function openPay(sem) {
   document.getElementById('payTitle').textContent = 'Buy ' + sem + ' Batch';
   document.getElementById('couponInp').value = '';
   document.getElementById('utrInp').value = '';
-  document.getElementById('priceInfo').innerHTML = '<span style="color:#94a3b8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)';
+  document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)';
   refreshUpi();
   document.getElementById('payModal').style.display = 'flex';
 }
 function closePay() { document.getElementById('payModal').style.display = 'none'; }
 function applyCoupon() {
   const code = document.getElementById('couponInp').value.trim().toUpperCase();
-  if (code === 'BDH50') { activeAmt = 49; document.getElementById('priceInfo').innerHTML = '<span style="color:#94a3b8;text-decoration:line-through">₹499</span> <span style="color:#94a3b8;text-decoration:line-through">₹99</span> <span style="color:#15803d">BDH50 Applied: ₹49</span>'; }
-  else { activeAmt = 99; document.getElementById('priceInfo').innerHTML = '<span style="color:#94a3b8;text-decoration:line-through">₹499</span> Invalid code • Payable: ₹99'; }
+  if (code === 'BDH50') { activeAmt = 49; document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> <span style="color:#94A3B8;text-decoration:line-through">₹99</span> <span style="color:#047857">BDH50 Applied: ₹49</span>'; }
+  else { activeAmt = 99; document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> Invalid code • Payable: ₹99'; }
   refreshUpi();
 }
 async function submitUtr(e) {
