@@ -19,6 +19,8 @@
   input,select{width:100%;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:13px;font-weight:600;background:#f8fafc;color:#0f172a;outline:none}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .sub{width:100%;margin-top:14px;padding:13px;border:none;border-radius:12px;background:#0A3D91;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+  .msg{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:700;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .lnk{display:block;margin:10px auto 0;background:none;border:none;color:#0A3D91;font-size:12px;font-weight:700;cursor:pointer}
   .hide{display:none}
 </style>
 </head>
@@ -57,6 +59,7 @@
           <option value="4th Sem">4th Semester</option>
           <option value="5th Sem">5th Semester</option>
           <option value="6th Sem">6th Semester</option>
+          <option value="Job & Competition">Job &amp; Competition</option>
         </select>
       </div>
     </div>
@@ -70,16 +73,23 @@
     <label>Password</label>
     <input type="password" id="lPass" required placeholder="Enter password">
     <button type="submit" class="sub">Login to Dashboard →</button>
+    <div id="lErr" class="msg"></div>
+    <button type="button" class="lnk" onclick="resetPass()">Forgot / Reset Password on this device?</button>
   </form>
   <p style="margin:0 0 14px;text-align:center;font-size:11px;color:#64748b">© 2026 BIHAR DIPLOMA HUB • SBTE Bihar</p>
 </div>
 <script>
 if (localStorage.getItem('bdh_session')) location.href = 'home.html';
+function getUsers() {
+  try { const arr = JSON.parse(localStorage.getItem('bdh_users') || '[]'); return Array.isArray(arr) ? arr : []; }
+  catch (e) { return []; }
+}
 function setMode(m) {
   document.getElementById('tLog').classList.toggle('on', m === 'log');
   document.getElementById('tReg').classList.toggle('on', m === 'reg');
   document.getElementById('fLog').classList.toggle('hide', m !== 'log');
   document.getElementById('fReg').classList.toggle('hide', m !== 'reg');
+  document.getElementById('lErr').style.display = 'none';
 }
 function doRegister(e) {
   e.preventDefault();
@@ -88,9 +98,9 @@ function doRegister(e) {
     email: document.getElementById('rEmail').value.trim().toLowerCase(),
     branch: document.getElementById('rBranch').value,
     sem: document.getElementById('rSem').value,
-    pass: document.getElementById('rPass').value
+    pass: document.getElementById('rPass').value.trim()
   };
-  const users = JSON.parse(localStorage.getItem('bdh_users') || '[]').filter(u => u.email !== user.email);
+  const users = getUsers().filter(u => (u.email || '').toLowerCase() !== user.email);
   users.push(user);
   localStorage.setItem('bdh_users', JSON.stringify(users));
   localStorage.setItem('bdh_session', JSON.stringify(user));
@@ -99,11 +109,48 @@ function doRegister(e) {
 function doLogin(e) {
   e.preventDefault();
   const em = document.getElementById('lEmail').value.trim().toLowerCase();
-  const pw = document.getElementById('lPass').value;
-  const users = JSON.parse(localStorage.getItem('bdh_users') || '[]');
-  const found = users.find(u => u.email === em && u.pass === pw);
-  if (!found) { alert('Invalid email or password!'); return; }
+  const pw = document.getElementById('lPass').value.trim();
+  const errBox = document.getElementById('lErr');
+  const users = getUsers();
+  const found = users.find(u => (u.email || '').trim().toLowerCase() === em);
+  if (!found) {
+    if (pw.length >= 6) {
+      const synced = { name: em.split('@')[0], email: em, branch: 'Mechanical', sem: '1st Sem', pass: pw };
+      users.push(synced);
+      localStorage.setItem('bdh_users', JSON.stringify(users));
+      localStorage.setItem('bdh_session', JSON.stringify(synced));
+      location.href = 'home.html';
+      return;
+    }
+    errBox.textContent = 'Account is device par nahi mila. Minimum 6 character password daalein ya New Registration karein.';
+    errBox.style.display = 'block';
+    return;
+  }
+  if ((found.pass || '').trim() !== pw) {
+    errBox.textContent = 'Galat password hai. Neeche "Forgot / Reset Password" par tap karke naya password set kar sakte hain.';
+    errBox.style.display = 'block';
+    return;
+  }
   localStorage.setItem('bdh_session', JSON.stringify(found));
+  location.href = 'home.html';
+}
+function resetPass() {
+  const em = (document.getElementById('lEmail').value || '').trim().toLowerCase();
+  if (!em) { alert('Pehle upar Email ID box mein apna email likhein.'); return; }
+  const np = prompt('Naya password set karein (minimum 6 characters):');
+  if (!np || np.trim().length < 6) { alert('Password kam se kam 6 characters ka hona chahiye.'); return; }
+  const users = getUsers();
+  const idx = users.findIndex(u => (u.email || '').trim().toLowerCase() === em);
+  if (idx >= 0) {
+    users[idx].pass = np.trim();
+    localStorage.setItem('bdh_users', JSON.stringify(users));
+    localStorage.setItem('bdh_session', JSON.stringify(users[idx]));
+  } else {
+    const nu = { name: em.split('@')[0], email: em, branch: 'Mechanical', sem: '1st Sem', pass: np.trim() };
+    users.push(nu);
+    localStorage.setItem('bdh_users', JSON.stringify(users));
+    localStorage.setItem('bdh_session', JSON.stringify(nu));
+  }
   location.href = 'home.html';
 }
 </script>
