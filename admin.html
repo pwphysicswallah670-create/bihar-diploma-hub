@@ -66,11 +66,27 @@
     </div>
   </div>
 
+  <!-- Live Notice Updater Box -->
+  <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
+    <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="noticeInput" class="inp" placeholder="e.g., SBTE Exam Form Fill-up Date Extended! Check Now.">
+      <button type="button" onclick="publishNotice()" style="background:#d97706; color:#fff; border:none; padding:0 16px; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Update</button>
+    </div>
+  </div>
+
   <div class="card-box">
     <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
     <form onsubmit="addMaterial(event)">
+      <label class="field-lbl">Access Mode (Free Demo ya Paid Batch)</label>
+      <select id="matAccess" class="sel" style="border-color:#0A3D91; background:#eff6ff;">
+        <option value="[FREE] ">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
+        <option value="[PAID] ">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
+      </select>
+
       <label class="field-lbl">Material Title</label>
       <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
+
       <div class="grid-2">
         <div>
           <label class="field-lbl">Category</label>
@@ -96,6 +112,7 @@
           </select>
         </div>
       </div>
+
       <label class="field-lbl">Target Branch</label>
       <select id="matBranch" class="sel">
         <option value="1st Year">1st Year (Common for All)</option>
@@ -106,6 +123,7 @@
         <option value="Electrical">Electrical Engineering</option>
         <option value="Electronics">Electronics Engineering</option>
       </select>
+
       <label class="field-lbl">Google Drive PDF / YouTube URL</label>
       <input type="url" id="matLink" class="inp" required placeholder="https://...">
       <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
@@ -121,7 +139,7 @@
     <div id="materialList"></div>
   </div>
 </div>
-<script src="js/data.js?v=115"></script>
+<script src="js/data.js?v=175"></script>
 <script>
 const SECRET_ADMIN_PIN = 'BDH@8242';
 const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
@@ -158,6 +176,23 @@ function unlockAdmin() {
   }
 }
 
+async function publishNotice() {
+  const txt = (document.getElementById('noticeInput').value || '').trim();
+  if (!txt) { alert('Please type a notice message first!'); return; }
+  try {
+    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
+      method: 'POST',
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: 'https://dpdns.org' })
+    });
+    if (res.ok) {
+      document.getElementById('noticeInput').value = '';
+      alert('📢 Live Notice Updated on Student Home Page!');
+      loadCloudItems();
+    }
+  } catch (e) { alert('Error updating notice.'); }
+}
+
 async function addMaterial(e) {
   e.preventDefault();
   const btn = document.getElementById('pubBtn');
@@ -166,8 +201,11 @@ async function addMaterial(e) {
   let rawLink = document.getElementById('matLink').value.trim();
   if (rawLink && !/^https?:\/\//i.test(rawLink)) rawLink = 'https://' + rawLink;
 
+  const prefix = document.getElementById('matAccess').value;
+  const cleanTitle = document.getElementById('matTitle').value.trim();
+
   const payload = {
-    title: document.getElementById('matTitle').value.trim(),
+    title: prefix + cleanTitle,
     category: document.getElementById('matCat').value,
     branch: document.getElementById('matBranch').value,
     sem: document.getElementById('matSem').value,
@@ -188,7 +226,7 @@ async function addMaterial(e) {
 }
 
 async function deleteItem(id) {
-  if (!confirm('Delete this material permanently?')) return;
+  if (!confirm('Delete this item permanently?')) return;
   await fetch(`${ADMIN_SB_URL}/rest/v1/materials?id=eq.${id}`, {
     method: 'DELETE',
     headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
@@ -211,9 +249,9 @@ function renderFiltered() {
         <button type="button" class="btn-del" onclick="deleteItem(${m.id})">Delete</button>
       </div>
       <div style="font-size:14px; font-weight:800; margin:6px 0 4px;">${m.title}</div>
-      <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669; text-decoration:none;">Open Uploaded File ↗</a>
+      <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669; text-decoration:none;">Open Link ↗</a>
     </div>
-  `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching materials found.</p>';
+  `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
 }
 
 async function loadCloudItems() {
@@ -225,9 +263,9 @@ async function loadCloudItems() {
     });
     const list = await res.json();
     allCloudRows = Array.isArray(list) ? list : [];
-    document.getElementById('totalUploads').textContent = `${allCloudRows.length} Files`;
+    document.getElementById('totalUploads').textContent = `${allCloudRows.length} Items`;
     renderFiltered();
-  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load materials.</p>'; }
+  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load items.</p>'; }
 }
 </script>
 </body>
