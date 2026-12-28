@@ -67,15 +67,12 @@
     </button>
   </form>
 </div>
- <script>
-const GK_P1 = 'gsk_';
-const GK_P2 = 'bMKjdK49j1UrHJCt2LAqWGdyb3';
-const GK_P3 = 'FY8axhhpfSpDzQHmOevfRUEtz5';
-const GROQ_KEY = GK_P1 + GK_P2 + GK_P3;
+<script>
+const BDH_AI_PROXY = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.') + '/functions/v1/bdh-ai';
 let sess = null;
 try { sess = JSON.parse(localStorage.getItem('bdh_session') || 'null'); } catch (e) {}
 if (sess) document.getElementById('aiSub').textContent = (sess.branch || 'SBTE') + ' • ' + (sess.sem || 'Diploma');
-let imgData = null, ttsOn = false, busy = false, hist = [], liveIds = [], cachedAt = 0, vIdx = 0;
+let imgData = null, ttsOn = false, busy = false, hist = [], vIdx = 0;
 const MODES = [{ c: 'en-IN', l: '🌐 Auto' }, { c: 'hi-IN', l: '🌐 हिंदी' }, { c: 'en-US', l: '🌐 Eng' }];
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function cycleLang() { vIdx = (vIdx + 1) % MODES.length; document.getElementById('langBtn').textContent = MODES[vIdx].l; }
@@ -150,35 +147,18 @@ async function timedFetch(url, opt, ms) {
   const ac = new AbortController(), id = setTimeout(() => ac.abort(), ms);
   try { return await fetch(url, { ...opt, signal: ac.signal }); } finally { clearTimeout(id); }
 }
-async function getModels(host, hdr, vis) {
-  if (!liveIds.length || Date.now() - cachedAt > 600000) {
-    try {
-      const r = await timedFetch('https://' + host + '/openai/v1/models', { headers: hdr }, 8000);
-      if (r.ok) {
-        const j = await r.json();
-        liveIds = (j.data || []).map(x => x.id).filter(i => i && !/whisper|tts|guard|embed|playai|orpheus|safeguard/i.test(i));
-        cachedAt = Date.now();
-      }
-    } catch (e) {}
-  }
-  const def = vis ? ['meta-llama/llama-4-scout-17b-16e-instruct'] : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
-  if (!liveIds.length) return def;
-  const flt = vis ? liveIds.filter(i => /vision|scout|maverick|llama-4/i.test(i)) : liveIds.filter(i => !/vision/i.test(i));
-  if (!flt.length) return def;
-  const pref = def.filter(i => flt.includes(i));
-  return pref.concat(flt.filter(i => !pref.includes(i))).slice(0, 6);
-}
 async function askAI(txt, img) {
   const sys = 'You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
-  const host = ['api', 'groq', 'com'].join('.'), hdr = { Authorization: 'Bearer ' + GROQ_KEY, 'Content-Type': 'application/json' };
-  const list = await getModels(host, hdr, Boolean(img));
+  const list = img
+    ? ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
+    : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
   const errs = [];
   for (const m of list) {
     try {
       const msgs = img
         ? [{ role: 'user', content: [{ type: 'text', text: sys + '\n\nQuestion: ' + (txt || 'Solve this image step-by-step.') }, { type: 'image_url', image_url: { url: img } }] }]
         : [{ role: 'system', content: sys }].concat(hist.slice(-6), [{ role: 'user', content: txt }]);
-      const r = await timedFetch('https://' + host + '/openai/v1/chat/completions', { method: 'POST', headers: hdr, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.6, max_tokens: 1024 }) }, 15000);
+      const r = await timedFetch(BDH_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.6, max_tokens: 1024 }) }, 15000);
       const d = await r.json();
       if (r.ok) {
         const a = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
