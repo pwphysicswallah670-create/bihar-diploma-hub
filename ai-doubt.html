@@ -8,8 +8,8 @@
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 92px; }
-  .ai-header { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
-  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .ai-header { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .chip-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
   .chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #0A3D91; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .chat-feed { padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; }
@@ -27,16 +27,17 @@
 </head>
 <body>
 <div class="ai-header">
-  <div style="display:flex; align-items:center; gap:10px;">
+  <div style="display:flex; align-items:center; gap:8px;">
     <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
     <div>
-      <h1 style="margin:0; font-size:16px; font-weight:800;">✨ BDH AI Assistant</h1>
-      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Fast Hindi • English • Photo Solver</p>
+      <h1 style="margin:0; font-size:15px; font-weight:800;">✨ BDH AI Assistant</h1>
+      <p style="margin:2px 0 0; font-size:10px; color:#bfdbfe;" id="aiSub">Hindi • Hinglish • English</p>
     </div>
   </div>
-  <div style="display:flex; gap:6px;">
-    <button type="button" id="ttsBtn" onclick="toggleVoiceRead()" style="background:rgba(255,255,255,0.18); border:none; color:#fff; padding:6px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">🔊 Off</button>
-    <button type="button" onclick="clearChat()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Clear</button>
+  <div style="display:flex; gap:5px;">
+    <button type="button" id="langBtn" onclick="cycleVoiceLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">🌐 Auto</button>
+    <button type="button" id="ttsBtn" onclick="toggleVoiceRead()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">🔊 Off</button>
+    <button type="button" onclick="clearChat()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">Clear</button>
   </div>
 </div>
 
@@ -51,7 +52,7 @@
   <div class="msg-ai">
     <span class="ai-badge">BDH AI</span><br>
     Namaste! Main aapka <b>BDH AI Assistant</b> hoon.<br><br>
-    Aap mujhse <b>हिंदी, Hinglish या English</b> mein koi bhi sawal, study doubt, formula, motivation, ya photo bhejkar turant jawab pa sakte hain!
+    Aap mujhse <b>हिंदी, Hinglish या English</b> mein likhkar, bolkar (Mic), ya photo bhejkar koi bhi sawal, study doubt, ya exam answer pooch sakte hain!
   </div>
 </div>
 
@@ -68,18 +69,25 @@
     <button type="button" class="ico-btn" id="micBtn" onclick="startVoiceInput()" title="Voice Chat">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
     </button>
-    <input type="text" id="userQuery" class="txt-inp" placeholder="हिंदी या English में पूछें..." autocomplete="off">
+    <input type="text" id="userQuery" class="txt-inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
     <button type="submit" class="snd-btn" title="Send">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
     </button>
   </form>
 </div>
- <script>
+<script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Assistant`;
+if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'}`;
 let attachedImg = null;
 let voiceOut = false;
 let chatHistory = [];
+const VOICE_MODES = [{ code: 'en-IN', label: '🌐 Auto' }, { code: 'hi-IN', label: '🌐 हिंदी' }, { code: 'en-US', label: '🌐 Eng' }];
+let vIdx = 0;
+
+function cycleVoiceLang() {
+  vIdx = (vIdx + 1) % VOICE_MODES.length;
+  document.getElementById('langBtn').textContent = VOICE_MODES[vIdx].label;
+}
 
 function toggleVoiceRead() {
   voiceOut = !voiceOut;
@@ -91,12 +99,13 @@ function speakText(htmlStr) {
   if (!voiceOut || !window.speechSynthesis) return;
   const plain = htmlStr.replace(/<[^>]*>/g, ' ').replace(/[*$#\\]/g, '').replace(/\s+/g, ' ').trim();
   const u = new SpeechSynthesisUtterance(plain);
-  u.lang = 'hi-IN';
+  u.lang = /[\u0900-\u097F]/.test(plain) ? 'hi-IN' : 'en-IN';
   window.speechSynthesis.speak(u);
 }
 
 function formatCleanReply(raw) {
   let t = (raw || '').trim();
+  t = t.replace(/nvidia|nemotron|openai|pollinations/gi, 'BDH AI');
   t = t.replace(/\$\$/g, '').replace(/\$/g, '');
   t = t.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
   t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -146,22 +155,25 @@ function startVoiceInput() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { alert('Voice Mic not supported in this browser, please type your question.'); return; }
   const rec = new SR();
-  rec.lang = 'hi-IN';
+  rec.lang = VOICE_MODES[vIdx].code;
   const mb = document.getElementById('micBtn');
   const inp = document.getElementById('userQuery');
   mb.classList.add('rec');
-  inp.placeholder = 'सुन रहा हूँ... बोलिए';
-  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'हिंदी या English में पूछें...'; handleSend(new Event('submit')); };
-  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'हिंदी या English में पूछें...'; };
-  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'हिंदी या English में पूछें...'; };
+  inp.placeholder = 'Listening...';
+  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; handleSend(new Event('submit')); };
+  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
+  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
   rec.start();
 }
 
 function getQuickReply(qRaw) {
   const q = qRaw.toLowerCase().trim();
   const sName = session && session.name ? session.name : 'Student';
-  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q) && q.length < 18) {
-    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon. Bataiye aaj main aapki kya help kar sakta hoon?`;
+  if (/^(hi|hello|hey|namaste|salam|hii|helo|how are you)\b/.test(q) || q.includes('how are you') || q.includes('kaise ho') || q.includes('kaise hain') || q.includes('kya haal') || q.includes('हाउ आर यू') || q.includes('कैसे हो')) {
+    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
+  }
+  if (q.includes('motivate') || q.includes('man nahi') || q.includes('man nahin') || q.includes('मन नहीं')) {
+    return `<b>💪 Aapke Liye Ek Chhota Sa Mantra:</b><br>Padhai mein man na lagna bilkul normal hai—lekin yaad rakhiye, aapka diploma aur aapka sapna aapki mehnat ka intezar kar raha hai!<br><br><b>Aaj bas itna karein:</b><br>1. Phone ko 30 minute ke liye silent rakhein.<br>2. Sirf <b>1 chhota topic</b> ya <b>2 PYQ questions</b> solve karne ka target rakhein.<br>3. Jaise hi ek topic poora hoga, aapka confidence apne aap laut aayega!`;
   }
   if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
     return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
@@ -178,33 +190,37 @@ function getQuickReply(qRaw) {
   return null;
 }
 
-async function callModel(host, modelName, messages) {
-  const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), 14000);
-  try {
-    const res = await fetch(`https://${host}/openai`, {
-      method: 'POST',
-      signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: modelName, messages: messages, seed: Math.floor(Math.random() * 99999) })
-    });
-    clearTimeout(tid);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    return (reply && reply.trim().length > 1) ? reply.trim() : null;
-  } catch (e) {
-    clearTimeout(tid);
-    return null;
-  }
+function querySingleEngine(host, modelName, messages) {
+  return new Promise(async (resolve, reject) => {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => { ctrl.abort(); reject('timeout'); }, 10000);
+    try {
+      const res = await fetch(`https://${host}/openai`, {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: modelName, messages: messages, seed: Math.floor(Math.random() * 99999) })
+      });
+      clearTimeout(tid);
+      if (!res.ok) return reject('err');
+      const data = await res.json();
+      const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (reply && reply.trim().length > 1) resolve(reply.trim());
+      else reject('empty');
+    } catch (e) {
+      clearTimeout(tid);
+      reject(e);
+    }
+  });
 }
 
 async function fetchSmartAI(userText, imgData) {
-  const sysRule = `You are BDH AI, a fast and smart assistant like ChatGPT for Indian diploma students.
+  const sysRule = `You are BDH AI Assistant created by BIHAR DIPLOMA HUB.
 RULES:
-1. Reply in the EXACT same language/script as the user (Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English).
-2. Answer directly and naturally. If it is casual chat or travel/motivation, reply like a friendly mentor without adding unrelated math or study topics. If it is a study/exam question, give a clear exam-oriented answer (Definition, Formula/Steps, Key Points).
-3. Never use $ signs or raw ** stars.`;
+1. Your ONLY identity is "BDH AI Assistant". Never say NVIDIA, Nemotron, or OpenAI.
+2. Always address the user respectfully with "aap" (never "tu").
+3. Mirror the user's exact language: Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English.
+4. Give direct, helpful, ChatGPT-like answers without $ signs or ** stars.`;
 
   const messages = [{ role: 'system', content: sysRule }];
   chatHistory.slice(-4).forEach(m => messages.push(m));
@@ -222,15 +238,18 @@ RULES:
   }
 
   const host = ['text', 'pollinations', 'ai'].join('.');
-  let ans = await callModel(host, imgData ? 'openai' : 'openai-fast', messages);
-  if (ans) return ans;
+  if (imgData) {
+    try { return await querySingleEngine(host, 'openai', messages); } catch (e) { return null; }
+  }
 
-  ans = await callModel(host, 'mistral', [{ role: 'system', content: sysRule }, { role: 'user', content: userText || 'Explain this study question' }]);
-  if (ans) return ans;
-
-  await new Promise(r => setTimeout(r, 900));
-  ans = await callModel(host, 'openai-fast', [{ role: 'user', content: `Reply naturally in the same language without markdown stars: ${userText}` }]);
-  return ans;
+  try {
+    return await Promise.any([
+      querySingleEngine(host, 'openai-fast', messages),
+      querySingleEngine(host, 'openai', messages)
+    ]);
+  } catch (e) {
+    return null;
+  }
 }
 
 async function handleSend(e) {
@@ -244,7 +263,7 @@ async function handleSend(e) {
 
   let uHtml = '';
   if (imgData) uHtml += `<img src="${imgData}" style="max-width:170px; border-radius:10px; display:block; margin-bottom:6px;">`;
-  uHtml += q || '<i>Photo bheja hai — iska solution bataiye</i>';
+  uHtml += q || '<i>Photo uploaded — please solve this question</i>';
   appendMsg(uHtml, true, true);
 
   if (!imgData && q) {
@@ -266,7 +285,7 @@ async function handleSend(e) {
     speakText(cleanHtml);
   } else {
     const cleanQ = (q || '').trim();
-    const smartFallback = `Aapka sawal "<b>${cleanQ}</b>" bilkul samajh gaya! Agar yeh SBTE exam ka topic hai toh iski <b>Definition, Formula aur 3–4 Key Points</b> likhkar diagram zaroor banayein—ya upar diye gaye <b>Formula Sheet / Exam Tips</b> ka upyog karein.`;
+    const smartFallback = `Aapka sawal "<b>${cleanQ}</b>" note kar liya gaya hai. SBTE exam mein is topic par achhe marks ke liye pehle iski <b>Definition aur Formula</b> likhein, phir 3–4 bullet points aur ek saaf diagram banayein.`;
     thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${smartFallback}`;
   }
 }
