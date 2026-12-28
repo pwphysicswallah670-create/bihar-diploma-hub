@@ -2,288 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | BDH AI Assistant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BIHAR DIPLOMA HUB | BDH AI</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 92px; }
-  .ai-header { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
-  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .chip-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-  .chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #0A3D91; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-  .chat-feed { padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; }
-  .msg-ai { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px 16px 16px 4px; padding: 13px 15px; max-width: 88%; align-self: flex-start; font-size: 14px; line-height: 1.6; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
-  .msg-user { background: #0A3D91; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 11px 14px; max-width: 82%; align-self: flex-end; font-size: 14px; font-weight: 600; }
-  .ai-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-bottom: 6px; }
-  .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: #ffffff; border-top: 1.5px solid #cbd5e1; padding: 10px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); }
-  .preview-bar { display: none; background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0A3D91; }
-  .dock-row { display: flex; gap: 8px; align-items: center; max-width: 680px; margin: 0 auto; }
-  .ico-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0A3D91; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
-  .ico-btn.rec { background: #dc2626; border-color: #dc2626; color: #ffffff; transform: scale(1.06); }
-  .txt-inp { flex: 1; height: 44px; padding: 0 15px; border: 1.5px solid #cbd5e1; border-radius: 22px; font-size: 14px; outline: none; min-width: 0; background: #f8fafc; color: #0f172a; }
-  .snd-btn { width: 44px; height: 44px; border-radius: 50%; background: #0A3D91; color: #ffffff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
+  .hdr{background:linear-gradient(135deg,#0A3D91,#1e3a8a);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+  .btn-h{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:9px 12px;background:#fff;border-bottom:1px solid #e2e8f0}
+  .chip{background:#eff6ff;border:1px solid #bfdbfe;color:#0A3D91;padding:6px 11px;border-radius:18px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .feed{padding:14px 12px;display:flex;flex-direction:column;gap:11px;max-width:680px;margin:0 auto}
+  .ai,.usr{padding:12px 14px;font-size:14px;line-height:1.58;word-wrap:break-word}
+  .ai{background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;max-width:88%;align-self:flex-start}
+  .usr{background:#0A3D91;color:#fff;border-radius:16px 16px 4px 16px;max-width:82%;align-self:flex-end;font-weight:600}
+  .bdg{display:inline-block;background:#dbeafe;color:#1e40af;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-bottom:5px}
+  .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;background:#fff;border-top:1.5px solid #cbd5e1;padding:9px 12px}
+  .prev{display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:8px;margin-bottom:7px;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#0A3D91}
+  .row{display:flex;gap:8px;align-items:center;max-width:680px;margin:0 auto}
+  .ib{width:42px;height:42px;border-radius:50%;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0A3D91;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:17px}
+  .ib.rec{background:#dc2626;border-color:#dc2626;color:#fff}
+  .inp{flex:1;height:42px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:21px;font-size:14px;outline:none;min-width:0;background:#f8fafc}
+  .snd{width:42px;height:42px;border-radius:50%;background:#0A3D91;color:#fff;border:none;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .snd:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<div class="ai-header">
-  <div style="display:flex; align-items:center; gap:8px;">
-    <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
+<div class="hdr">
+  <div style="display:flex;align-items:center;gap:8px">
+    <button type="button" class="btn-h" onclick="location.href='home.html'">← Back</button>
     <div>
-      <h1 style="margin:0; font-size:15px; font-weight:800;">✨ BDH AI Assistant</h1>
-      <p style="margin:2px 0 0; font-size:10px; color:#bfdbfe;" id="aiSub">Super-Fast Hindi • Hinglish • English</p>
+      <div style="font-size:15px;font-weight:800">✨ BDH AI Assistant</div>
+      <div id="aiSub" style="font-size:10px;color:#bfdbfe">Hindi • Hinglish • English</div>
     </div>
   </div>
-  <div style="display:flex; gap:5px;">
-    <button type="button" id="langBtn" onclick="cycleVoiceLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">🌐 Auto</button>
-    <button type="button" id="ttsBtn" onclick="toggleVoiceRead()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">🔊 Off</button>
-    <button type="button" onclick="clearChat()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 8px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">Clear</button>
+  <div style="display:flex;gap:5px">
+    <button type="button" id="langBtn" class="btn-h" onclick="cycleLang()">🌐 Auto</button>
+    <button type="button" id="ttsBtn" class="btn-h" onclick="toggleTTS()">🔊 Off</button>
+    <button type="button" class="btn-h" onclick="clearChat()">Clear</button>
   </div>
 </div>
-
-<div class="chip-strip">
+<div class="chips">
   <div class="chip" onclick="askPreset('Payment & Course Unlock Help')">💳 Payment Help</div>
   <div class="chip" onclick="askPreset('PDF & PYQ Open Help')">📄 PDF Help</div>
   <div class="chip" onclick="askPreset('SBTE Exam Writing & Passing Tips')">🎯 Exam Tips</div>
-  <div class="chip" onclick="askPreset('Important Formulas for 1st Sem Maths & Chemistry')">📐 Formula Sheet</div>
+  <div class="chip" onclick="askPreset('Important Formulas for 1st Sem Maths & Chemistry')">📐 Formulas</div>
 </div>
-
-<div class="chat-feed" id="chatFeed">
-  <div class="msg-ai">
-    <span class="ai-badge">BDH AI</span><br>
-    Namaste! Main aapka <b>BDH AI Assistant</b> hoon.<br><br>
-    Aap mujhse <b>हिंदी, Hinglish या English</b> mein likhkar, bolkar (Mic), ya photo bhejkar koi bhi sawal, study doubt, ya exam answer pooch sakte hain!
-  </div>
+<div class="feed" id="feed">
+  <div class="ai"><span class="bdg">BDH AI</span><br>Namaste! Main aapka <b>BDH AI Assistant</b> hoon. Aap <b>हिंदी, Hinglish ya English</b> mein likhkar, bolkar, ya photo bhejkar sawal pooch sakte hain.</div>
 </div>
-
-<div class="bottom-dock">
-  <div class="preview-bar" id="imgPreviewBar">
-    <span id="imgNameLabel">📷 Question Photo Ready</span>
-    <span onclick="clearSelectedImage()" style="color:#dc2626; cursor:pointer; font-weight:900;">✕ Remove</span>
-  </div>
-  <form class="dock-row" onsubmit="handleSend(event)">
-    <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoPick(event)">
-    <button type="button" class="ico-btn" onclick="document.getElementById('photoInput').click()" title="Camera / Gallery">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    </button>
-    <button type="button" class="ico-btn" id="micBtn" onclick="startVoiceInput()" title="Voice Chat">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-    </button>
-    <input type="text" id="userQuery" class="txt-inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
-    <button type="submit" class="snd-btn" title="Send">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
+<div class="dock">
+  <div class="prev" id="prev"><span id="prevLbl">Photo Ready</span><span onclick="clearImg()" style="color:#dc2626;cursor:pointer">✕ Remove</span></div>
+  <form class="row" onsubmit="handleSend(event)">
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="pickImg(event)">
+    <button type="button" class="ib" onclick="document.getElementById('photoInput').click()" title="Photo">📷</button>
+    <button type="button" class="ib" id="micBtn" onclick="startMic()" title="Voice">🎤</button>
+    <input type="text" id="qInp" class="inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
+    <button type="submit" class="snd" id="sndBtn" title="Send">➤</button>
   </form>
 </div>
 <script>
 const GK_P1 = 'gsk_';
 const GK_P2 = 'bMKjdK49j1UrHJCt2LAqWGdyb3';
 const GK_P3 = 'FY8axhhpfSpDzQHmOevfRUEtz5';
-const GROQ_API_KEY = GK_P1 + GK_P2 + GK_P3;
-
-const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'}`;
-let attachedImg = null;
-let voiceOut = false;
-let chatHistory = [];
-const VOICE_MODES = [{ code: 'en-IN', label: '🌐 Auto' }, { code: 'hi-IN', label: '🌐 हिंदी' }, { code: 'en-US', label: '🌐 Eng' }];
-let vIdx = 0;
-
-function cycleVoiceLang() {
-  vIdx = (vIdx + 1) % VOICE_MODES.length;
-  document.getElementById('langBtn').textContent = VOICE_MODES[vIdx].label;
+const GROQ_KEY = GK_P1 + GK_P2 + GK_P3;
+let sess = null;
+try { sess = JSON.parse(localStorage.getItem('bdh_session') || 'null'); } catch (e) {}
+if (sess) document.getElementById('aiSub').textContent = (sess.branch || 'SBTE') + ' • ' + (sess.sem || 'Diploma');
+let imgData = null, ttsOn = false, busy = false, hist = [], liveIds = [], cachedAt = 0, vIdx = 0;
+const MODES = [{ c: 'en-IN', l: '🌐 Auto' }, { c: 'hi-IN', l: '🌐 हिंदी' }, { c: 'en-US', l: '🌐 Eng' }];
+const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function cycleLang() { vIdx = (vIdx + 1) % MODES.length; document.getElementById('langBtn').textContent = MODES[vIdx].l; }
+function toggleTTS() { ttsOn = !ttsOn; document.getElementById('ttsBtn').textContent = ttsOn ? '🔊 On' : '🔊 Off'; if (!ttsOn && window.speechSynthesis) speechSynthesis.cancel(); }
+function speak(h) {
+  if (!ttsOn || !window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    const p = h.replace(/<[^>]*>/g, ' ').replace(/[*$#\\]/g, '').trim();
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = /[\u0900-\u097F]/.test(p) ? 'hi-IN' : 'en-IN';
+    speechSynthesis.speak(u);
+  } catch (e) {}
 }
-
-function toggleVoiceRead() {
-  voiceOut = !voiceOut;
-  document.getElementById('ttsBtn').textContent = voiceOut ? '🔊 On' : '🔊 Off';
-  if (!voiceOut && window.speechSynthesis) window.speechSynthesis.cancel();
+function cleanFmt(raw) {
+  let t = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  t = esc(t).replace(/\$\$|\$/g, '').replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
+  return t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^\* /gm, '• ').replace(/\*/g, '').replace(/\n/g, '<br>');
 }
-
-function speakText(htmlStr) {
-  if (!voiceOut || !window.speechSynthesis) return;
-  const plain = htmlStr.replace(/<[^>]*>/g, ' ').replace(/[*$#\\]/g, '').replace(/\s+/g, ' ').trim();
-  const u = new SpeechSynthesisUtterance(plain);
-  u.lang = /[\u0900-\u097F]/.test(plain) ? 'hi-IN' : 'en-IN';
-  window.speechSynthesis.speak(u);
-}
-
-function formatCleanReply(raw) {
-  let t = (raw || '').trim();
-  t = t.replace(/\$\$/g, '').replace(/\$/g, '');
-  t = t.replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
-  t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  t = t.replace(/^\* /gm, '• ');
-  t = t.replace(/\*/g, '');
-  return t.replace(/\n/g, '<br>');
-}
-
-function appendMsg(html, isUser, skipVoice) {
-  const feed = document.getElementById('chatFeed');
-  const div = document.createElement('div');
-  div.className = isUser ? 'msg-user' : 'msg-ai';
-  div.innerHTML = isUser ? html : `<span class="ai-badge">BDH AI</span><br>${html}`;
-  feed.appendChild(div);
+function addMsg(html, isUsr, noVoice) {
+  const d = document.createElement('div');
+  d.className = isUsr ? 'usr' : 'ai';
+  d.innerHTML = isUsr ? html : '<span class="bdg">BDH AI</span><br>' + html;
+  document.getElementById('feed').appendChild(d);
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  if (!isUser && !skipVoice) speakText(html);
-  return div;
+  if (!isUsr && !noVoice) speak(html);
+  return d;
 }
-
-function clearChat() {
-  chatHistory = [];
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH AI</span><br>Chat cleared! अपना नया सवाल पूछें।</div>`;
-}
-
-function askPreset(q) { document.getElementById('userQuery').value = q; handleSend(new Event('submit')); }
-
-function handlePhotoPick(e) {
+function clearChat() { hist = []; if (window.speechSynthesis) speechSynthesis.cancel(); document.getElementById('feed').innerHTML = '<div class="ai"><span class="bdg">BDH AI</span><br>Chat cleared! Apna naya sawal poochein.</div>'; }
+function askPreset(q) { document.getElementById('qInp').value = q; handleSend(new Event('submit')); }
+function clearImg() { imgData = null; document.getElementById('photoInput').value = ''; document.getElementById('prev').style.display = 'none'; }
+function pickImg(e) {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
   const r = new FileReader();
-  r.onload = function (ev) {
-    const img = new Image();
-    img.onload = function () {
-      const canvas = document.createElement('canvas');
-      const maxW = 1024;
-      let w = img.width, h = img.height;
-      if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
-      canvas.width = w;
-      canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      attachedImg = canvas.toDataURL('image/jpeg', 0.78);
-      document.getElementById('imgNameLabel').textContent = `📷 ${f.name.slice(0, 22)}...`;
-      document.getElementById('imgPreviewBar').style.display = 'flex';
+  r.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      const cv = document.createElement('canvas');
+      let w = im.width, h = im.height;
+      if (w > 960) { h = Math.round(h * 960 / w); w = 960; }
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      imgData = cv.toDataURL('image/jpeg', 0.76);
+      document.getElementById('prevLbl').textContent = '📷 ' + f.name.slice(0, 22);
+      document.getElementById('prev').style.display = 'flex';
     };
-    img.src = ev.target.result;
+    im.src = ev.target.result;
   };
   r.readAsDataURL(f);
 }
-
-function clearSelectedImage() {
-  attachedImg = null;
-  document.getElementById('photoInput').value = '';
-  document.getElementById('imgPreviewBar').style.display = 'none';
-}
-
-function startVoiceInput() {
+function startMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert('Voice Mic not supported in this browser, please type your question.'); return; }
-  const rec = new SR();
-  rec.lang = VOICE_MODES[vIdx].code;
-  rec.interimResults = false;
-  const mb = document.getElementById('micBtn');
-  const inp = document.getElementById('userQuery');
-  mb.classList.add('rec');
-  inp.placeholder = 'Listening...';
-  rec.onresult = function (ev) {
-    inp.value = ev.results[0][0].transcript;
-    mb.classList.remove('rec');
-    inp.placeholder = 'Ask in Hindi, Hinglish or English...';
-    handleSend(new Event('submit'));
-  };
-  rec.onerror = function (err) {
-    mb.classList.remove('rec');
-    inp.placeholder = 'Ask in Hindi, Hinglish or English...';
-    if (err.error === 'not-allowed') alert('Please allow Microphone permission in browser settings.');
-  };
-  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
-  rec.start();
+  if (!SR) { alert('Voice Mic not supported in this browser.'); return; }
+  const rec = new SR(), mb = document.getElementById('micBtn'), inp = document.getElementById('qInp');
+  rec.lang = MODES[vIdx].c; mb.classList.add('rec'); inp.placeholder = 'Listening...';
+  const reset = () => { mb.classList.remove('rec'); inp.placeholder = 'Ask in Hindi, Hinglish or English...'; };
+  rec.onresult = ev => { inp.value = ev.results[0][0].transcript; reset(); handleSend(new Event('submit')); };
+  rec.onerror = err => { reset(); if (err && err.error === 'not-allowed') alert('Allow Microphone permission.'); };
+  rec.onend = reset;
+  try { rec.start(); } catch (e) { reset(); }
 }
-
-function getQuickReply(qRaw) {
-  const q = qRaw.toLowerCase().trim();
-  const sName = session && session.name ? session.name : 'Student';
-  if (/^(hi|hello|hlo|hey|namaste|salam|hii|helo|how are you)\b/.test(q) && q.length < 18) {
-    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
-  }
-  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
-    return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
-  }
-  if (q.includes('pdf') || q.includes('pyq')) {
-    return `<b>📄 PDF &amp; PYQ Guide:</b><br>• Sabhi Notes aur PYQs <b>In-App Secure Reader</b> mein seedha app ke andar khulte hain.<br>• Har folder mein upar <b>FREE DEMO</b> files khuli hain, aur baaki files ₹49 batch unlock par khulti hain.`;
-  }
+function quickReply(raw) {
+  const q = raw.toLowerCase().trim(), nm = esc(sess && sess.name ? sess.name : 'Student');
+  if (/^(hi|hello|hlo|hey|namaste|salam|hii|how are you)\b/.test(q) && q.length < 18) return 'Namaste <b>' + nm + '</b>! Main bilkul theek hoon. Bataiye aaj kya help karun?';
+  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) return '<b>Payment &amp; Batch Unlock:</b><br>1. <b>Courses</b> tab mein Semester chunein.<br>2. Coupon <b>BDH50</b> lagayein (price <b>₹49</b>).<br>3. UPI se pay karke <b>12-digit UTR</b> dalein.';
+  if (q.includes('pdf') || q.includes('pyq')) return '<b>PDF &amp; PYQ Guide:</b><br>Sabhi Notes aur PYQs seedha app ke andar khulte hain. Upar FREE DEMO files sabke liye khuli hain.';
   return null;
 }
-
-async function fetchSuperFastAI(userText, imgData) {
-  const sysRule = `You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Answer naturally, accurately, and politely like ChatGPT using "aap" (never "tu"). Match the exact language of the user: Devanagari Hindi -> Devanagari Hindi; Hinglish -> Hinglish; English -> English. For study questions, give crisp exam-oriented answers (Definition, Formula, Key Points). Never use raw $ or ** symbols.`;
-
-  const gHost = ['api', 'groq', 'com'].join('.');
-  const textModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'];
-  const visionModels = ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'];
-  const modelList = imgData ? visionModels : textModels;
-
-  let lastErr = '';
-  for (const mName of modelList) {
-    try {
-      let msgs = [];
-      if (imgData) {
-        msgs = [{
-          role: 'user',
-          content: [
-            { type: 'text', text: `${sysRule}\n\nUser Question: ${userText || 'Solve this question from the image clearly step-by-step.'}` },
-            { type: 'image_url', image_url: { url: imgData } }
-          ]
-        }];
-      } else {
-        msgs = [{ role: 'system', content: sysRule }];
-        chatHistory.slice(-6).forEach(m => msgs.push(m));
-        msgs.push({ role: 'user', content: userText });
-      }
-      const res = await fetch(`https://${gHost}/openai/v1/chat/completions`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: mName, messages: msgs, temperature: 0.6, max_tokens: 1024 })
-      });
-      const d = await res.json();
-      if (res.ok) {
-        const ans = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (ans && ans.trim().length > 1) return { ok: true, text: ans.trim() };
-      } else {
-        lastErr = (d && d.error && d.error.message) ? d.error.message : ('HTTP ' + res.status);
-      }
-    } catch (e) {
-      lastErr = e.message || 'Network error';
-    }
-  }
-  return { ok: false, err: lastErr };
+async function timedFetch(url, opt, ms) {
+  const ac = new AbortController(), id = setTimeout(() => ac.abort(), ms);
+  try { return await fetch(url, { ...opt, signal: ac.signal }); } finally { clearTimeout(id); }
 }
-
+async function getModels(host, hdr, vis) {
+  if (!liveIds.length || Date.now() - cachedAt > 600000) {
+    try {
+      const r = await timedFetch('https://' + host + '/openai/v1/models', { headers: hdr }, 8000);
+      if (r.ok) {
+        const j = await r.json();
+        liveIds = (j.data || []).map(x => x.id).filter(i => i && !/whisper|tts|guard|embed|playai|orpheus|safeguard/i.test(i));
+        cachedAt = Date.now();
+      }
+    } catch (e) {}
+  }
+  const def = vis ? ['meta-llama/llama-4-scout-17b-16e-instruct'] : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  if (!liveIds.length) return def;
+  const flt = vis ? liveIds.filter(i => /vision|scout|maverick|llama-4/i.test(i)) : liveIds.filter(i => !/vision/i.test(i));
+  if (!flt.length) return def;
+  const pref = def.filter(i => flt.includes(i));
+  return pref.concat(flt.filter(i => !pref.includes(i))).slice(0, 6);
+}
+async function askAI(txt, img) {
+  const sys = 'You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
+  const host = ['api', 'groq', 'com'].join('.'), hdr = { Authorization: 'Bearer ' + GROQ_KEY, 'Content-Type': 'application/json' };
+  const list = await getModels(host, hdr, Boolean(img));
+  let err = 'Unable to reach AI server';
+  for (const m of list) {
+    try {
+      const msgs = img
+        ? [{ role: 'user', content: [{ type: 'text', text: sys + '\n\nQuestion: ' + (txt || 'Solve this image step-by-step.') }, { type: 'image_url', image_url: { url: img } }] }]
+        : [{ role: 'system', content: sys }].concat(hist.slice(-6), [{ role: 'user', content: txt }]);
+      const r = await timedFetch('https://' + host + '/openai/v1/chat/completions', { method: 'POST', headers: hdr, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.6, max_tokens: 1024 }) }, 15000);
+      const d = await r.json();
+      if (r.ok) {
+        const a = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+        if (a && a.trim().length > 1) return { ok: true, text: a.trim() };
+      } else {
+        err = (d && d.error && d.error.message) || ('HTTP ' + r.status);
+      }
+    } catch (e) { err = e && e.name === 'AbortError' ? 'Request timed out' : (e.message || 'Network error'); }
+  }
+  return { ok: false, err };
+}
 async function handleSend(e) {
   e.preventDefault();
-  const inp = document.getElementById('userQuery');
-  const q = inp.value.trim();
-  const imgData = attachedImg;
-  if (!q && !imgData) return;
-  inp.value = '';
-  clearSelectedImage();
-
-  let uHtml = '';
-  if (imgData) uHtml += `<img src="${imgData}" style="max-width:170px; border-radius:10px; display:block; margin-bottom:6px;">`;
-  uHtml += q || '<i>Photo uploaded — please solve this question</i>';
-  appendMsg(uHtml, true, true);
-
-  if (!imgData && q) {
-    const quick = getQuickReply(q);
-    if (quick) {
-      chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: quick.replace(/<[^>]*>/g, ' ') });
-      appendMsg(quick, false, false);
-      return;
-    }
+  if (busy) return;
+  const inp = document.getElementById('qInp'), btn = document.getElementById('sndBtn');
+  const q = inp.value.trim(), im = imgData;
+  if (!q && !im) return;
+  busy = true; btn.disabled = true; inp.value = ''; clearImg();
+  addMsg((im ? '<img src="' + im + '" style="max-width:170px;border-radius:10px;display:block;margin-bottom:6px">' : '') + (q ? esc(q) : '<i>Photo uploaded</i>'), true, true);
+  if (!im && q) {
+    const qr = quickReply(q);
+    if (qr) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: qr.replace(/<[^>]*>/g, ' ') }); addMsg(qr, false, false); busy = false; btn.disabled = false; return; }
   }
-
-  const thinking = appendMsg('<span style="color:#64748b;">Thinking...</span>', false, true);
-  const result = await fetchSuperFastAI(q, imgData);
-
-  if (result.ok) {
-    chatHistory.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: result.text });
-    const cleanHtml = formatCleanReply(result.text);
-    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
-    speakText(cleanHtml);
-  } else {
-    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>⚠️ Error: ${result.err}`;
-  }
+  const wait = addMsg('Thinking...', false, true);
+  try {
+    const res = await askAI(q, im);
+    if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">BDH AI</span><br>' + h; speak(h); }
+    else { wait.innerHTML = '<span class="bdg">BDH AI</span><br>⚠️ Error: ' + esc(res.err); }
+  } finally { busy = false; btn.disabled = false; }
 }
 </script>
 </body>
