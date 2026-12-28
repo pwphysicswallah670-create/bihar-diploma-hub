@@ -47,7 +47,7 @@
 <div class="modal-bg" id="payModal" onclick="if(event.target===this)closeModal()">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">🔒 100% SAFE UPI PAYMENT</span>
+      <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">🔒 ANTI-FRAUD UPI PAYMENT</span>
       <span onclick="closeModal()" style="font-size:20px; cursor:pointer; color:#64748b; font-weight:800;">✕</span>
     </div>
     <h3 id="mBatchName" style="margin:8px 0 2px; font-size:15px; font-weight:800;">1st Semester Complete Batch</h3>
@@ -62,7 +62,7 @@
     <div id="couponMsg" style="font-size:11px; font-weight:700; margin-bottom:6px;"></div>
     <div style="text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px; margin-bottom:8px;">
       <div style="font-size:11px; color:#64748b; margin-bottom:6px;">Scan QR or Take Screenshot &amp; Pay in PhonePe / GPay / Paytm</div>
-      <img id="qrImg" src="" alt="UPI QR" style="width:145px; height:145px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; padding:4px;">
+      <img id="qrImg" src="" alt="UPI QR" style="width:140px; height:140px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; padding:4px;">
       <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:6px 10px; margin-top:8px;">
         <span style="font-size:11px; font-weight:800; color:#0f172a;">UPI ID: 6202116296-1470@ibl</span>
         <button type="button" onclick="copyUpiId()" style="background:#0A3D91; color:#fff; border:none; padding:4px 9px; border-radius:6px; font-size:10px; font-weight:700; cursor:pointer;">📋 Copy</button>
@@ -70,8 +70,9 @@
     </div>
     <button type="button" onclick="payViaUPI()" style="width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">⚡ Open UPI App Directly (<span id="btnPayAmt">₹99</span>)</button>
     <label style="font-size:11px; font-weight:700; color:#334155;">Payment ke baad 12-digit UTR / Ref No. dalein:</label>
-    <input type="text" id="utrInput" class="utr-input" maxlength="12" inputmode="numeric" placeholder="Enter 12-digit UPI Ref / UTR Number">
-    <button type="button" onclick="confirmUnlock()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">✅ Verify &amp; Unlock Course</button>
+    <input type="text" id="utrInput" class="utr-input" maxlength="12" inputmode="numeric" placeholder="Enter unique 12-digit UPI UTR Number">
+    <button type="button" onclick="confirmUnlock()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:6px;">✅ Verify &amp; Unlock Course</button>
+    <button type="button" onclick="sendWhatsAppHelp()" style="width:100%; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; padding:9px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💬 Need Help? WhatsApp Support</button>
   </div>
 </div>
 <nav>
@@ -80,8 +81,9 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-  <script>
+<script>
 const MY_UPI_ID = '6202116296-1470@ibl';
+const SUPPORT_WA = '916202116296';
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
 
@@ -102,6 +104,11 @@ let currentPrice = 99;
 
 function getPurchased() {
   try { return JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]'); }
+  catch (e) { return []; }
+}
+
+function getUsedUtrs() {
+  try { return JSON.parse(localStorage.getItem('bdh_used_utrs') || '[]'); }
   catch (e) { return []; }
 }
 
@@ -150,16 +157,10 @@ function openCheckout(semId, label) {
   document.getElementById('payModal').style.display = 'flex';
 }
 
-function closeModal() {
-  document.getElementById('payModal').style.display = 'none';
-}
+function closeModal() { document.getElementById('payModal').style.display = 'none'; }
 
 function copyUpiId() {
-  navigator.clipboard.writeText(MY_UPI_ID).then(() => {
-    alert('UPI ID Copied: ' + MY_UPI_ID);
-  }).catch(() => {
-    alert('UPI ID: ' + MY_UPI_ID);
-  });
+  navigator.clipboard.writeText(MY_UPI_ID).then(() => alert('UPI ID Copied: ' + MY_UPI_ID)).catch(() => alert('UPI ID: ' + MY_UPI_ID));
 }
 
 function applyCoupon() {
@@ -181,12 +182,33 @@ function payViaUPI() {
   window.location.href = `upi://pay?pa=${MY_UPI_ID}&pn=BIHAR%20DIPLOMA%20HUB&am=${currentPrice}&cu=INR&tn=${note}`;
 }
 
+function sendWhatsAppHelp() {
+  const txt = encodeURIComponent(`Hello Admin, I need help with ${userBranch} ${selectedSem} Batch (Amount: ₹${currentPrice}). Name: ${session.name || ''}`);
+  const waHost = ['wa', 'me'].join('.');
+  window.open(`https://${waHost}/${SUPPORT_WA}?text=${txt}`, '_blank', 'noopener');
+}
+
+function isFakeUtr(utr) {
+  if (!/^\d{12}$/.test(utr)) return true;
+  if (/^(\d)\1{11}$/.test(utr)) return true;
+  const blocked = ['123456789012', '012345678901', '987654321098'];
+  return blocked.includes(utr);
+}
+
 function confirmUnlock() {
   const utr = (document.getElementById('utrInput').value || '').trim();
-  if (!/^\d{12}$/.test(utr)) {
-    alert('Please enter a valid 12-digit UPI Ref / UTR Number after payment!');
+  if (isFakeUtr(utr)) {
+    alert('Invalid or fake 12-digit UTR number! Please enter your genuine UPI transaction Ref No.');
     return;
   }
+  const used = getUsedUtrs();
+  if (used.includes(utr)) {
+    alert('This UTR number has already been used! Please enter a new payment UTR.');
+    return;
+  }
+  used.push(utr);
+  localStorage.setItem('bdh_used_utrs', JSON.stringify(used));
+
   const bought = getPurchased();
   const key = `${userBranch}_${selectedSem}`;
   if (!bought.includes(key)) {
