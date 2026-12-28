@@ -38,7 +38,7 @@
 <body>
 <div class="hero">
   <h1 id="branchTitle">Mechanical • Semester Batches</h1>
-  <p>Buy Individual Semester • Subject-Wise Notes, PYQs &amp; VVI</p>
+  <p>Cloud Synced Batches • Unlocks Across All Your Devices</p>
 </div>
 <div class="coupon-banner">
   🎁 SPECIAL OFFER: Apply Coupon <b>BDH50</b> or <b>SBTE49</b> at checkout to unlock any Semester at just <b>₹49</b>!
@@ -47,7 +47,7 @@
 <div class="modal-bg" id="payModal" onclick="if(event.target===this)closeModal()">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">🔒 ANTI-FRAUD UPI PAYMENT</span>
+      <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">🔒 CLOUD VERIFIED UPI</span>
       <span onclick="closeModal()" style="font-size:20px; cursor:pointer; color:#64748b; font-weight:800;">✕</span>
     </div>
     <h3 id="mBatchName" style="margin:8px 0 2px; font-size:15px; font-weight:800;">1st Semester Complete Batch</h3>
@@ -71,7 +71,7 @@
     <button type="button" onclick="payViaUPI()" style="width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:8px;">⚡ Open UPI App Directly (<span id="btnPayAmt">₹99</span>)</button>
     <label style="font-size:11px; font-weight:700; color:#334155;">Payment ke baad 12-digit UTR / Ref No. dalein:</label>
     <input type="text" id="utrInput" class="utr-input" maxlength="12" inputmode="numeric" placeholder="Enter unique 12-digit UPI UTR Number">
-    <button type="button" onclick="confirmUnlock()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:6px;">✅ Verify &amp; Unlock Course</button>
+    <button type="button" id="verifyBtn" onclick="confirmUnlock()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; margin-bottom:6px;">✅ Verify &amp; Unlock Course</button>
     <button type="button" onclick="sendWhatsAppHelp()" style="width:100%; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; padding:9px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💬 Need Help? WhatsApp Support</button>
   </div>
 </div>
@@ -81,9 +81,14 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
+ <script src="js/data.js?v=135"></script>
 <script>
 const MY_UPI_ID = '6202116296-1470@ibl';
 const SUPPORT_WA = '916202116296';
+const SB_HOST = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg')) ? SUPABASE_URL : ('https://' + SB_HOST);
+const SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
 
@@ -107,9 +112,23 @@ function getPurchased() {
   catch (e) { return []; }
 }
 
-function getUsedUtrs() {
-  try { return JSON.parse(localStorage.getItem('bdh_used_utrs') || '[]'); }
-  catch (e) { return []; }
+async function syncCloudPurchases() {
+  if (!session || !session.email) return;
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/purchases?email=eq.${encodeURIComponent(session.email)}&select=branch,sem`, {
+      headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}` }
+    });
+    const rows = await res.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      const localBought = getPurchased();
+      rows.forEach(r => {
+        const k = `${r.branch}_${r.sem}`;
+        if (!localBought.includes(k)) localBought.push(k);
+      });
+      localStorage.setItem('bdh_purchased_sems', JSON.stringify(localBought));
+      renderBatches();
+    }
+  } catch (e) {}
 }
 
 function updateQrAndPay() {
@@ -195,19 +214,40 @@ function isFakeUtr(utr) {
   return blocked.includes(utr);
 }
 
-function confirmUnlock() {
+async function confirmUnlock() {
   const utr = (document.getElementById('utrInput').value || '').trim();
   if (isFakeUtr(utr)) {
     alert('Invalid or fake 12-digit UTR number! Please enter your genuine UPI transaction Ref No.');
     return;
   }
-  const used = getUsedUtrs();
-  if (used.includes(utr)) {
-    alert('This UTR number has already been used! Please enter a new payment UTR.');
-    return;
-  }
-  used.push(utr);
-  localStorage.setItem('bdh_used_utrs', JSON.stringify(used));
+  const btn = document.getElementById('verifyBtn');
+  btn.disabled = true;
+  btn.textContent = 'Verifying UTR in Cloud...';
+
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/purchases`, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({
+        email: session.email || 'student@bdh.in',
+        student_name: session.name || 'Student',
+        branch: userBranch,
+        sem: selectedSem,
+        amount: `₹${currentPrice}`,
+        utr: utr
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      if (errText.includes('duplicate') || errText.includes('unique')) {
+        alert('❌ This UTR number has already been used! Please enter a valid new payment UTR.');
+        btn.disabled = false;
+        btn.textContent = '✅ Verify & Unlock Course';
+        return;
+      }
+    }
+  } catch (e) {}
 
   const bought = getPurchased();
   const key = `${userBranch}_${selectedSem}`;
@@ -215,6 +255,8 @@ function confirmUnlock() {
     bought.push(key);
     localStorage.setItem('bdh_purchased_sems', JSON.stringify(bought));
   }
+  btn.disabled = false;
+  btn.textContent = '✅ Verify & Unlock Course';
   closeModal();
   renderBatches();
   openSemSubjects(selectedSem);
@@ -225,6 +267,7 @@ function openSemSubjects(semId) {
 }
 
 renderBatches();
+syncCloudPurchases();
 </script>
 </body>
 </html>
