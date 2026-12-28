@@ -61,7 +61,7 @@
 <div style="margin:12px">
   <button type="button" class="btn" style="background:#dc2626;width:100%;padding:13px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
 </div>
-<div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
+ <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <form class="mbox" onsubmit="saveEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <h3 style="margin:0;font-size:16px;font-weight:800">Edit Student Profile</h3>
@@ -181,6 +181,7 @@ function logoutApp() {
   if (confirm('Logout from your account?')) { localStorage.removeItem('bdh_session'); location.href = 'index.html'; }
 }
 </script>
+<script src="js/cloud-sync.js?v=1"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
