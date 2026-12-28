@@ -106,7 +106,7 @@
 <script src="js/data.js?v=220"></script>
 <script>
 const BRANCH_NAMES={CSE:'Computer Science & Engg.',Civil:'Civil Engineering',Mechanical:'Mechanical Engineering',Electrical:'Electrical Engineering',Electronics:'Electronics & Comm. Engg.'};
-const SEM_TITLES={'1st Sem':'Semester 1','2nd Sem':'Semester 2','3rd Sem':'Semester 3','4th Sem':'Semester 4','5th Sem':'Semester 5','6th Sem':'Semester 6'};
+const SEM_TITLES={'1st Sem':'Semester 1','2nd Sem':'Semester 2','3rd Sem':'Semester 3','4th Sem':'Semester 4','5th Sem':'Semester 5','6th Sem':'Semester 6','Job & Competition':'Job & Competition'};
 const session=JSON.parse(localStorage.getItem('bdh_session')||'null');
 let activeSem='1st Sem';
 if(!session){location.href='index.html';}else{
@@ -144,7 +144,7 @@ async function loadLiveNotice(){
 }
 loadLiveNotice();
 </script>
+<script src="js/cloud-sync.js?v=1"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-  
