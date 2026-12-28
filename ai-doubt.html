@@ -31,7 +31,7 @@
     <button type="button" class="back-btn" onclick="window.location.href='home.html'">← Back</button>
     <div>
       <h1 style="margin:0; font-size:16px; font-weight:800;">✨ BDH AI Assistant</h1>
-      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Smart Study &amp; Doubt Solver</p>
+      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">Hindi • English • Photo &amp; Exam Solver</p>
     </div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -51,7 +51,7 @@
   <div class="msg-ai">
     <span class="ai-badge">BDH AI</span><br>
     Namaste! Main aapka <b>BDH AI Assistant</b> hoon.<br><br>
-    Aap mujhse koi bhi study doubt, exam question, formula, motivation, ya app/payment help pooch sakte hain!
+    Aap mujhse <b>Hindi, Hinglish ya English</b> mein koi bhi sawal, study doubt, formula, motivation, ya photo bhejkar solution pooch sakte hain!
   </div>
 </div>
 
@@ -68,7 +68,7 @@
     <button type="button" class="ico-btn" id="micBtn" onclick="startVoiceInput()" title="Voice Chat">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
     </button>
-    <input type="text" id="userQuery" class="txt-inp" placeholder="Ask anything..." autocomplete="off">
+    <input type="text" id="userQuery" class="txt-inp" placeholder="Hindi ya English mein poochein..." autocomplete="off">
     <button type="submit" class="snd-btn" title="Send">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
     </button>
@@ -79,6 +79,7 @@ const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (session) document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Assistant`;
 let attachedImg = null;
 let voiceOut = false;
+let chatHistory = [];
 
 function toggleVoiceRead() {
   voiceOut = !voiceOut;
@@ -116,8 +117,9 @@ function appendMsg(html, isUser, skipVoice) {
 }
 
 function clearChat() {
+  chatHistory = [];
   if (window.speechSynthesis) window.speechSynthesis.cancel();
-  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH AI</span><br>Chat cleared! Apna naya question poochein.</div>`;
+  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH AI</span><br>Chat cleared! Apna naya sawal Hindi ya English mein poochein.</div>`;
 }
 
 function askPreset(q) { document.getElementById('userQuery').value = q; handleSend(new Event('submit')); }
@@ -144,22 +146,22 @@ function startVoiceInput() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { alert('Voice Mic not supported in this browser, please type your question.'); return; }
   const rec = new SR();
-  rec.lang = 'en-IN';
+  rec.lang = 'hi-IN';
   const mb = document.getElementById('micBtn');
   const inp = document.getElementById('userQuery');
   mb.classList.add('rec');
   inp.placeholder = 'Listening...';
-  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; handleSend(new Event('submit')); };
-  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; };
-  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Ask anything...'; };
+  rec.onresult = function (ev) { inp.value = ev.results[0][0].transcript; mb.classList.remove('rec'); inp.placeholder = 'Hindi ya English mein poochein...'; handleSend(new Event('submit')); };
+  rec.onerror = function () { mb.classList.remove('rec'); inp.placeholder = 'Hindi ya English mein poochein...'; };
+  rec.onend = function () { mb.classList.remove('rec'); inp.placeholder = 'Hindi ya English mein poochein...'; };
   rec.start();
 }
 
 function getQuickReply(qRaw) {
   const q = qRaw.toLowerCase().trim();
   const sName = session && session.name ? session.name : 'Student';
-  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q) || q.includes('kaise ho') || q.includes('kaise hain') || q.includes('kya haal') || q.includes('sab theek')) {
-    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon, ummeed hai aap bhi achhe honge. Bataiye aaj main aapki kya help kar sakta hoon?`;
+  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q) && q.length < 18) {
+    return `Namaste <b>${sName}</b>! Main bilkul badhiya hoon. Bataiye aaj main aapki kya help kar sakta hoon?`;
   }
   if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) {
     return `<b>💳 Payment &amp; Batch Unlock:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein apna Semester chunein.<br>2. Coupon code <b>BDH50</b> lagayein—price <b>₹49</b> ho jayega.<br>3. UPI se pay karke <b>12-digit UTR</b> dalein—batch turant unlock ho jayega.`;
@@ -176,6 +178,54 @@ function getQuickReply(qRaw) {
   return null;
 }
 
+async function fetchSmartAI(userText, imgData) {
+  const sysRule = `You are BDH AI, a smart, friendly, and highly capable AI assistant like ChatGPT and Gemini for Indian diploma students.
+CRITICAL RULES:
+1. LANGUAGE MATCH: If the user writes in Hinglish/Hindi (e.g., "mere padhaai mein man nahi lag raha", "kya kar rahe ho", "hindi mein batao"), ALWAYS reply in natural, warm Hinglish or Hindi—NEVER reply in pure English when the user speaks Hindi/Hinglish. If the user writes in pure English, reply in clear English.
+2. CONTEXT & RELEVANCE: Answer the exact question asked. If it is motivation, travel, or casual chat, reply naturally like a smart friend/mentor—do NOT add unrelated math or engineering topics. If it is a study/exam question, give a structured exam-oriented answer (Definition, Formula/Steps, Key Points).
+3. FORMATTING: Never use LaTeX $ signs or raw markdown ** stars.`;
+
+  const messages = [{ role: 'system', content: sysRule }];
+  chatHistory.slice(-6).forEach(m => messages.push(m));
+
+  if (imgData) {
+    messages.push({
+      role: 'user',
+      content: [
+        { type: 'text', text: userText || 'Solve this question from the image clearly step-by-step in simple Hinglish/English.' },
+        { type: 'image_url', image_url: { url: imgData } }
+      ]
+    });
+  } else {
+    messages.push({ role: 'user', content: userText });
+  }
+
+  const host = ['text', 'pollinations', 'ai'].join('.');
+  try {
+    const res = await fetch(`https://${host}/openai`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: imgData ? 'openai' : 'openai-fast', messages: messages, seed: Math.floor(Math.random() * 9999) })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (reply && reply.trim().length > 2) return reply.trim();
+    }
+  } catch (e) {}
+
+  try {
+    const simplePrompt = `${sysRule}\n\nUser: ${userText || 'Explain and solve the uploaded study question.'}`;
+    const res2 = await fetch(`https://${host}/${encodeURIComponent(simplePrompt)}?seed=${Date.now()}`);
+    if (res2.ok) {
+      const txt = await res2.text();
+      if (txt && txt.trim().length > 2) return txt.trim();
+    }
+  } catch (e2) {}
+
+  return null;
+}
+
 async function handleSend(e) {
   e.preventDefault();
   const inp = document.getElementById('userQuery');
@@ -187,34 +237,30 @@ async function handleSend(e) {
 
   let uHtml = '';
   if (imgData) uHtml += `<img src="${imgData}" style="max-width:170px; border-radius:10px; display:block; margin-bottom:6px;">`;
-  uHtml += q || '<i>Solve this question from photo</i>';
+  uHtml += q || '<i>Photo bheja hai — iska solution bataiye</i>';
   appendMsg(uHtml, true, true);
 
   if (!imgData && q) {
     const quick = getQuickReply(q);
-    if (quick) { appendMsg(quick, false, false); return; }
+    if (quick) {
+      chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: quick.replace(/<[^>]*>/g, ' ') });
+      appendMsg(quick, false, false);
+      return;
+    }
   }
 
   const thinking = appendMsg('<span style="color:#64748b;">Thinking...</span>', false, true);
-  const topic = q || 'uploaded engineering question image';
-  const prompt = `Answer the user's message directly, naturally, and concisely in clean simple English or Hinglish without any LaTeX dollar signs or markdown stars. If it is an engineering/diploma study question, give a clear exam-oriented answer (Definition, Formula, and Key Points). If it is a general or motivational question, answer naturally without adding unrelated math or subjects. Message: ${topic}`;
+  const aiRaw = await fetchSmartAI(q, imgData);
 
-  try {
-    const host = ['text', 'pollinations', 'ai'].join('.');
-    const res = await fetch(`https://${host}/${encodeURIComponent(prompt)}`);
-    if (res.ok) {
-      const ans = await res.text();
-      if (ans && ans.trim().length > 4) {
-        const cleanHtml = formatCleanReply(ans);
-        thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
-        speakText(cleanHtml);
-        return;
-      }
-    }
-  } catch (err) {}
-
-  const fallback = `Maaf kijiye, abhi network slow hai. Kripya apna sawal dobara poochein ya upar diye gaye <b>Formula Sheet / Exam Tips</b> buttons ka upyog karein.`;
-  thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${fallback}`;
+  if (aiRaw) {
+    chatHistory.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: aiRaw });
+    const cleanHtml = formatCleanReply(aiRaw);
+    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${cleanHtml}`;
+    speakText(cleanHtml);
+  } else {
+    const retryMsg = `Abhi server par thoda load hai. Kripya 2 second baad dobara <b>Send</b> dabayein!`;
+    thinking.innerHTML = `<span class="ai-badge">BDH AI</span><br>${retryMsg}`;
+  }
 }
 </script>
 </body>
