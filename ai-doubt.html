@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | BDH AI Doubt Solver</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .ai-header { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .chip-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; }
+  .chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #0A3D91; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .chat-feed { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; }
+  .msg-ai { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px 16px 16px 4px; padding: 13px 15px; max-width: 88%; align-self: flex-start; font-size: 13.5px; line-height: 1.55; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+  .msg-user { background: #0A3D91; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 11px 14px; max-width: 82%; align-self: flex-end; font-size: 13.5px; font-weight: 600; }
+  .ai-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-bottom: 6px; }
+  .input-dock { background: #ffffff; border-top: 1px solid #cbd5e1; padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .input-dock input { flex: 1; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 14px; outline: none; }
+  .send-btn { background: #0A3D91; color: #fff; border: none; padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="ai-header">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button type="button" class="back-btn" onclick="history.length > 1 ? history.back() : window.location.href='home.html'">← Back</button>
+    <div>
+      <h1 style="margin:0; font-size:16px; font-weight:800;">🤖 BDH Exam AI Tutor</h1>
+      <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;" id="aiSub">SBTE Bihar Exam-Oriented Solver • Online</p>
+    </div>
+  </div>
+  <button type="button" onclick="clearChat()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Clear</button>
+</div>
+
+<div class="chip-strip">
+  <div class="chip" onclick="askPreset('Payment & Course Unlock Help')">💳 Payment Help</div>
+  <div class="chip" onclick="askPreset('PDF & PYQ Open Help')">📄 PDF Help</div>
+  <div class="chip" onclick="askPreset('SBTE Exam Writing & Passing Tips')">🎯 Exam Tips</div>
+  <div class="chip" onclick="askPreset('Important Formulas for 1st Sem Maths & Chemistry')">📐 Formula Sheet</div>
+</div>
+
+<div class="chat-feed" id="chatFeed">
+  <div class="msg-ai">
+    <span class="ai-badge">BDH EXAM AI</span><br>
+    Namaste! Main aapka <b>SBTE Bihar Exam AI Assistant</b> hoon.<br><br>
+    • <b>Exam Answers:</b> Kisi bhi subject (Maths, Chemistry, Physics, Mechanics, Thermodynamics, SOM, Drawing, Programming) ka topic poochein—main seedha <b>SBTE exam-oriented format</b> (Definition + Formula + Key Points) mein answer dunga.<br>
+    • <b>App &amp; Payment Help:</b> Batch unlock, coupon code (<b>BDH50</b>), ya PDF reading se judi koi bhi query poochein!
+  </div>
+</div>
+
+<form class="input-dock" onsubmit="handleSend(event)">
+  <input type="text" id="userQuery" placeholder="Apna study doubt ya question likhein..." autocomplete="off">
+  <button type="submit" class="send-btn" id="sendBtn">Send</button>
+</form>
+<script>
+const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
+if (session) {
+  document.getElementById('aiSub').textContent = `${session.branch || 'SBTE'} • ${session.sem || 'Diploma'} AI Tutor`;
+}
+
+function appendMsg(html, isUser) {
+  const feed = document.getElementById('chatFeed');
+  const div = document.createElement('div');
+  div.className = isUser ? 'msg-user' : 'msg-ai';
+  div.innerHTML = isUser ? html : `<span class="ai-badge">BDH EXAM AI</span><br>${html}`;
+  feed.appendChild(div);
+  feed.scrollTop = feed.scrollHeight;
+  return div;
+}
+
+function clearChat() {
+  document.getElementById('chatFeed').innerHTML = `<div class="msg-ai"><span class="ai-badge">BDH EXAM AI</span><br>Chat cleared! Apna naya SBTE exam doubt ya question poochein.</div>`;
+}
+
+function askPreset(q) {
+  document.getElementById('userQuery').value = q;
+  handleSend(new Event('submit'));
+}
+
+function getInstantBuiltInReply(qRaw) {
+  const q = qRaw.toLowerCase().trim();
+  if (/^(hi|hello|hey|namaste|salam|hii|helo)\b/.test(q)) {
+    return `Namaste <b>${session && session.name ? session.name : 'Student'}</b>! Main bilkul theek hoon. Bataiye aaj SBTE ke kis subject ya topic mein aapki help karun?`;
+  }
+  if (q.includes('kaise ho') || q.includes('haal') || q.includes('who are you')) {
+    return `Main bilkul badhiya hoon! Main <b>BIHAR DIPLOMA HUB</b> ka official Exam AI Assistant hoon, jo aapko SBTE Bihar ke subjects, PYQs, formulas aur app help mein turant guide karta hai.`;
+  }
+  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon') || q.includes('49')) {
+    return `<b>💳 Payment &amp; Batch Unlock Guide:</b><br>1. Neeche <b>Courses (🎓)</b> tab mein jayein aur apna Semester chunein.<br>2. Checkout par coupon code <b>BDH50</b> ya <b>SBTE49</b> lagayein—price turant <b>₹49</b> ho jayega.<br>3. UPI se pay karke apna <b>12-digit UTR number</b> dalein—batch turant unlock ho jayega.<br>4. Help ke liye WhatsApp Support: <b>+91 6202116296</b>.`;
+  }
+  if (q.includes('pdf') || q.includes('pyq') || q.includes('download')) {
+    return `<b>📄 PDF &amp; PYQ Guide:</b><br>• Sabhi Notes aur PYQs ab <b>In-App Secure Reader</b> mein seedha app ke andar khulte hain.<br>• Har folder mein upar 1–2 <b>FREE DEMO</b> files sabke liye khuli hain, aur baaki files ₹49 batch unlock hone par khulti hain.<br>• Aap kisi bhi PDF ko <b>🔖 Save</b> karke Home page par <b>Saved Notes</b> se padh sakte hain.`;
+  }
+  if (q.includes('exam tip') || q.includes('passing') || q.includes('likhe')) {
+    return `<b>🎯 SBTE Bihar Exam Writing Tips (High Marks Strategy):</b><br>1. <b>Neat Diagram First:</b> Technical subjects mein answer ki shuruat saaf pencil diagram aur formula se karein.<br>2. <b>Point-wise Answer:</b> 4-mark aur 6-mark questions mein paragraph ke bajay 5–6 bullet points likhein.<br>3. <b>5-Year PYQs:</b> Pichhle 5 saal ke PYQs (2022–2026) zaroor solve karein, 65%+ questions repeat hote hain.`;
+  }
+  if (q.includes('formula')) {
+    return `<b>📐 Important 1st Sem Formulas:</b><br>• <b>Trigonometry:</b> sin²θ + cos²θ = 1 | sin(2θ) = 2sinθ·cosθ | cos(2θ) = cos²θ − sin²θ<br>• <b>Differentiation:</b> d/dx(xⁿ) = n·xⁿ⁻¹ | d/dx(sin x) = cos x | d/dx(eˣ) = eˣ<br>• <b>Chemistry:</b> Molarity (M) = Moles of solute / Volume of solution (in L) | pH = −log[H⁺]`;
+  }
+  return null;
+}
+
+async function handleSend(e) {
+  e.preventDefault();
+  const inp = document.getElementById('userQuery');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  appendMsg(q, true);
+
+  const builtIn = getInstantBuiltInReply(q);
+  if (builtIn) {
+    appendMsg(builtIn, false);
+    return;
+  }
+
+  const thinkingDiv = appendMsg('<i>Exam-oriented answer taiyar ho raha hai...</i>', false);
+  const prompt = `You are an expert SBTE Bihar Polytechnic Professor. Give a crisp, exam-oriented answer for a diploma student in clear simple English/Hinglish with: 1. Definition, 2. Formula/Diagram concept, 3. 3-4 Exam Key Points. Question: ${q}`;
+
+  try {
+    const aiHost = ['text', 'pollinations', 'ai'].join('.');
+    const res = await fetch(`https://${aiHost}/${encodeURIComponent(prompt)}`);
+    if (res.ok) {
+      const ans = await res.text();
+      if (ans && ans.trim().length > 5) {
+        thinkingDiv.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br>${ans.replace(/\n/g, '<br>')}`;
+        return;
+      }
+    }
+  } catch (err) {}
+
+  thinkingDiv.innerHTML = `<span class="ai-badge">BDH EXAM AI</span><br><b>Exam Answer Framework for "${q}":</b><br>1. <b>Definition:</b> Write the standard technical definition in 2 clear lines.<br>2. <b>Formula / Principle:</b> Mention the governing equation and SI units.<br>3. <b>Key Exam Points:</b> Write 3–4 bullet points + draw a neat labeled diagram for full marks in SBTE exam.`;
+}
+</script>
+</body>
+</html>
