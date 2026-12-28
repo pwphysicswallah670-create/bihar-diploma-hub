@@ -19,8 +19,8 @@
   input,select{width:100%;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:13px;font-weight:600;background:#f8fafc;color:#0f172a;outline:none}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .sub{width:100%;margin-top:14px;padding:13px;border:none;border-radius:12px;background:#0A3D91;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+  .sub:disabled{opacity:.6}
   .msg{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:700;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
-  .lnk{display:block;margin:10px auto 0;background:none;border:none;color:#0A3D91;font-size:12px;font-weight:700;cursor:pointer}
   .hide{display:none}
 </style>
 </head>
@@ -65,24 +65,27 @@
     </div>
     <label>Create Password</label>
     <input type="password" id="rPass" required minlength="6" placeholder="Minimum 6 characters">
-    <button type="submit" class="sub">Create Student Account →</button>
+    <button type="submit" id="rBtn" class="sub">Create Student Account →</button>
+    <div id="rErr" class="msg"></div>
   </form>
   <form id="fLog" class="hide" onsubmit="doLogin(event)">
     <label>Email ID</label>
     <input type="email" id="lEmail" required placeholder="Enter registered email">
     <label>Password</label>
     <input type="password" id="lPass" required placeholder="Enter password">
-    <button type="submit" class="sub">Login to Dashboard →</button>
+    <button type="submit" id="lBtn" class="sub">Login to Dashboard →</button>
     <div id="lErr" class="msg"></div>
-    <button type="button" class="lnk" onclick="resetPass()">Forgot / Reset Password on this device?</button>
   </form>
   <p style="margin:0 0 14px;text-align:center;font-size:11px;color:#64748b">© 2026 BIHAR DIPLOMA HUB • SBTE Bihar</p>
 </div>
 <script>
+const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 if (localStorage.getItem('bdh_session')) location.href = 'home.html';
-function getUsers() {
-  try { const arr = JSON.parse(localStorage.getItem('bdh_users') || '[]'); return Array.isArray(arr) ? arr : []; }
-  catch (e) { return []; }
+function showErr(id, txt) {
+  const b = document.getElementById(id);
+  b.textContent = txt;
+  b.style.display = 'block';
 }
 function setMode(m) {
   document.getElementById('tLog').classList.toggle('on', m === 'log');
@@ -90,68 +93,64 @@ function setMode(m) {
   document.getElementById('fLog').classList.toggle('hide', m !== 'log');
   document.getElementById('fReg').classList.toggle('hide', m !== 'reg');
   document.getElementById('lErr').style.display = 'none';
+  document.getElementById('rErr').style.display = 'none';
 }
-function doRegister(e) {
+async function rpc(fn, body) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  return await r.json();
+}
+async function doRegister(e) {
   e.preventDefault();
-  const user = {
-    name: document.getElementById('rName').value.trim(),
-    email: document.getElementById('rEmail').value.trim().toLowerCase(),
-    branch: document.getElementById('rBranch').value,
-    sem: document.getElementById('rSem').value,
-    pass: document.getElementById('rPass').value.trim()
+  const btn = document.getElementById('rBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving Account...';
+  const payload = {
+    p_email: document.getElementById('rEmail').value.trim().toLowerCase(),
+    p_name: document.getElementById('rName').value.trim(),
+    p_branch: document.getElementById('rBranch').value,
+    p_sem: document.getElementById('rSem').value,
+    p_pass: document.getElementById('rPass').value.trim()
   };
-  const users = getUsers().filter(u => (u.email || '').toLowerCase() !== user.email);
-  users.push(user);
-  localStorage.setItem('bdh_users', JSON.stringify(users));
-  localStorage.setItem('bdh_session', JSON.stringify(user));
-  location.href = 'home.html';
-}
-function doLogin(e) {
-  e.preventDefault();
-  const em = document.getElementById('lEmail').value.trim().toLowerCase();
-  const pw = document.getElementById('lPass').value.trim();
-  const errBox = document.getElementById('lErr');
-  const users = getUsers();
-  const found = users.find(u => (u.email || '').trim().toLowerCase() === em);
-  if (!found) {
-    if (pw.length >= 6) {
-      const synced = { name: em.split('@')[0], email: em, branch: 'Mechanical', sem: '1st Sem', pass: pw };
-      users.push(synced);
-      localStorage.setItem('bdh_users', JSON.stringify(users));
-      localStorage.setItem('bdh_session', JSON.stringify(synced));
+  try {
+    const res = await rpc('bdh_register_student', payload);
+    if (res && res.ok && res.user) {
+      localStorage.setItem('bdh_session', JSON.stringify(res.user));
       location.href = 'home.html';
       return;
     }
-    errBox.textContent = 'Account is device par nahi mila. Minimum 6 character password daalein ya New Registration karein.';
-    errBox.style.display = 'block';
-    return;
+    showErr('rErr', (res && (res.err || res.message)) || 'Registration failed. Run SQL in Supabase first.');
+  } catch (err) {
+    showErr('rErr', 'Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create Student Account →';
   }
-  if ((found.pass || '').trim() !== pw) {
-    errBox.textContent = 'Galat password hai. Neeche "Forgot / Reset Password" par tap karke naya password set kar sakte hain.';
-    errBox.style.display = 'block';
-    return;
-  }
-  localStorage.setItem('bdh_session', JSON.stringify(found));
-  location.href = 'home.html';
 }
-function resetPass() {
-  const em = (document.getElementById('lEmail').value || '').trim().toLowerCase();
-  if (!em) { alert('Pehle upar Email ID box mein apna email likhein.'); return; }
-  const np = prompt('Naya password set karein (minimum 6 characters):');
-  if (!np || np.trim().length < 6) { alert('Password kam se kam 6 characters ka hona chahiye.'); return; }
-  const users = getUsers();
-  const idx = users.findIndex(u => (u.email || '').trim().toLowerCase() === em);
-  if (idx >= 0) {
-    users[idx].pass = np.trim();
-    localStorage.setItem('bdh_users', JSON.stringify(users));
-    localStorage.setItem('bdh_session', JSON.stringify(users[idx]));
-  } else {
-    const nu = { name: em.split('@')[0], email: em, branch: 'Mechanical', sem: '1st Sem', pass: np.trim() };
-    users.push(nu);
-    localStorage.setItem('bdh_users', JSON.stringify(users));
-    localStorage.setItem('bdh_session', JSON.stringify(nu));
+async function doLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('lBtn');
+  btn.disabled = true;
+  btn.textContent = 'Checking Account...';
+  const em = document.getElementById('lEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('lPass').value.trim();
+  try {
+    const res = await rpc('bdh_login_student', { p_email: em, p_pass: pw });
+    if (res && res.ok && res.user) {
+      localStorage.setItem('bdh_session', JSON.stringify(res.user));
+      location.href = 'home.html';
+      return;
+    }
+    showErr('lErr', (res && (res.err || res.message)) || 'Invalid email or password.');
+  } catch (err) {
+    showErr('lErr', 'Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Login to Dashboard →';
   }
-  location.href = 'home.html';
 }
 </script>
 </body>
