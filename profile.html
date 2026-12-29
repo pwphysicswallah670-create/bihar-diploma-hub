@@ -8,7 +8,7 @@
 <meta property="og:title" content="BIHAR DIPLOMA HUB • SBTE Exam App">
 <meta property="og:description" content="Download Notes, 5-Year PYQs, VVI Guess &amp; Live Mock Tests. Use Code BDH50 for ₹49 Semester Pack!">
 <meta property="og:image" content="https://dpdns.org">
-<meta property="og:url" content="https://bihardiplomahubportal.dpdns.org/">
+<meta property="og:url" content="https://dpdns.org">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
@@ -179,11 +179,16 @@ function openHelpWA() {
   const br = (sess && sess.branch) ? sess.branch : 'Diploma';
   const sm = (sess && sess.sem) ? sess.sem : '';
   const msg =
-    'Hello BDH Support (Only Chat) 👋\n' +
-    '• Name: ' + who + '\n' +
-    '• Email: ' + em + '\n' +
-    '• Branch & Sem: ' + br + ' (' + sm + ')\n' +
-    '• Option (1=Payment/UTR, 2=Demo/PDF, 3=Coupon, 4=Password): ';
+    'Hello BDH Support 👋\n\n' +
+    '👤 Name: ' + who + '\n' +
+    '📧 Email: ' + em + '\n' +
+    '🎓 Course: ' + br + ' (' + sm + ')\n\n' +
+    '👇 Select Your Issue (Type 1, 2, 3 or 4):\n' +
+    '1️⃣ Payment / UTR Unlock\n' +
+    '2️⃣ Free Demo / Notes & PYQ\n' +
+    '3️⃣ ₹49 Coupon Code (BDH50)\n' +
+    '4️⃣ Password Reset / Other\n\n' +
+    'My Option: ';
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function shareTG() {
