@@ -20,12 +20,13 @@
   .app-link { background: rgba(255,255,255,0.16); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
   .stat-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
   .stat-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 10px 12px; }
-  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 12px 0; max-width: 640px; }
-  .a-tab { background: #ffffff; border: 1.5px solid #cbd5e1; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; text-align: center; cursor: pointer; color: #475569; }
+  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 12px 12px 0; max-width: 640px; }
+  .a-tab { background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 800; text-align: center; cursor: pointer; color: #475569; }
   .a-tab.active { background: #0A3D91; border-color: #0A3D91; color: #ffffff; }
   .card-box { background: #ffffff; margin: 12px; border-radius: 18px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,0.04); max-width: 640px; }
   .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #475569; margin: 10px 0 4px; text-transform: uppercase; }
-  .inp, .sel { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 600; background: #fff; color: #0f172a; }
+  .inp, .sel, .txtarea { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 600; background: #fff; color: #0f172a; }
+  .txtarea { min-height: 75px; resize: vertical; font-family: inherit; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-publish { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 14px; }
   .item-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-top: 10px; background: #f8fafc; }
@@ -68,12 +69,11 @@
       </div>
     </div>
   </div>
-
   <div class="admin-tabs">
-    <div class="a-tab active" id="tabMat" onclick="switchAdminTab('mat')">📚 Materials &amp; Notice</div>
-    <div class="a-tab" id="tabPay" onclick="switchAdminTab('pay')">💰 Live Payments &amp; UTR</div>
+    <div class="a-tab active" id="tabMat" onclick="switchAdminTab('mat')">📚 Materials</div>
+    <div class="a-tab" id="tabMock" onclick="switchAdminTab('mock')">📝 Mock Qs</div>
+    <div class="a-tab" id="tabPay" onclick="switchAdminTab('pay')">💰 Payments</div>
   </div>
-
   <div id="secMaterials">
     <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
       <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
@@ -82,14 +82,13 @@
         <button type="button" onclick="publishNotice()" style="background:#d97706; color:#fff; border:none; padding:0 16px; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Update</button>
       </div>
     </div>
-
     <div class="card-box">
       <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
       <form onsubmit="addMaterial(event)">
         <label class="field-lbl">Access Mode (Free Demo ya Paid Batch)</label>
         <select id="matAccess" class="sel" style="border-color:#0A3D91; background:#eff6ff;">
-          <option value="[FREE] ">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
-          <option value="[PAID] ">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
+          <option value="FREE">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
+          <option value="PAID">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
         </select>
         <label class="field-lbl">Material Title</label>
         <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
@@ -133,7 +132,6 @@
         <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
       </form>
     </div>
-
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; font-size:15px; font-weight:800;">📚 Manage Live Materials</h3>
@@ -143,7 +141,72 @@
       <div id="materialList"></div>
     </div>
   </div>
-
+  <div id="secMock" class="hidden">
+    <div class="card-box">
+      <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">📝 Add Mock Test Question + Solution</h2>
+      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Ek baar 150-200 questions daal dein, app har baar auto-reshuffle karke 15 questions dega.</p>
+      <form onsubmit="addSingleMockQ(event)">
+        <div class="grid-2">
+          <div>
+            <label class="field-lbl">Branch</label>
+            <select id="mqBranch" class="sel" onchange="syncAdminSubjects()">
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+              <option value="CSE">CSE</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Electronics">Electronics</option>
+              <option value="All">All Branches</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Semester</label>
+            <select id="mqSem" class="sel" onchange="syncAdminSubjects()">
+              <option value="1st Sem">1st Sem</option>
+              <option value="2nd Sem">2nd Sem</option>
+              <option value="3rd Sem">3rd Sem</option>
+              <option value="4th Sem">4th Sem</option>
+              <option value="5th Sem">5th Sem</option>
+              <option value="6th Sem">6th Sem</option>
+              <option value="Job &amp; Competition">Job &amp; Competition</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-lbl">Subject Name</label>
+        <select id="mqSubject" class="sel"></select>
+        <label class="field-lbl">Question Text</label>
+        <textarea id="mqText" class="txtarea" required placeholder="Type your question here..."></textarea>
+        <div class="grid-2">
+          <div><label class="field-lbl">Option A</label><input type="text" id="mqOptA" class="inp" required placeholder="Option A"></div>
+          <div><label class="field-lbl">Option B</label><input type="text" id="mqOptB" class="inp" required placeholder="Option B"></div>
+          <div><label class="field-lbl">Option C</label><input type="text" id="mqOptC" class="inp" required placeholder="Option C"></div>
+          <div><label class="field-lbl">Option D</label><input type="text" id="mqOptD" class="inp" required placeholder="Option D"></div>
+        </div>
+        <label class="field-lbl">Correct Answer</label>
+        <select id="mqAns" class="sel" style="background:#dcfce7; border-color:#16a34a;">
+          <option value="0">Option A is Correct</option>
+          <option value="1">Option B is Correct</option>
+          <option value="2">Option C is Correct</option>
+          <option value="3">Option D is Correct</option>
+        </select>
+        <label class="field-lbl">Detailed Solution / Explanation</label>
+        <textarea id="mqSol" class="txtarea" placeholder="Formula ya step-by-step explanation likhein..."></textarea>
+        <button type="submit" id="mqAddBtn" class="btn-publish">➕ Save Question Live</button>
+      </form>
+    </div>
+    <div class="card-box" style="background:#eff6ff; border-color:#bfdbfe;">
+      <h3 style="margin:0 0 4px; font-size:15px; font-weight:800; color:#0A3D91;">⚡ Fast Bulk Upload (Ek Saath 50-200 Questions)</h3>
+      <p style="font-size:11px; color:#334155; margin:0 0 8px;">Upar selected Branch, Sem &amp; Subject mein seedha upload hoga. Har line is format mein likhein:<br><b>Question | OptA | OptB | OptC | OptD | A/B/C/D | Solution</b></p>
+      <textarea id="bulkMockInp" class="txtarea" style="min-height:110px;" placeholder="What is SI unit of Force? | Newton | Joule | Watt | Pascal | A | Force = mass x acceleration, SI unit is Newton (N)."></textarea>
+      <button type="button" id="bulkBtn" onclick="bulkUploadMockQ()" style="width:100%; background:#0A3D91; color:#fff; border:none; padding:12px; border-radius:11px; font-size:13px; font-weight:800; cursor:pointer; margin-top:8px;">🚀 Upload All Bulk Questions</button>
+    </div>
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15px; font-weight:800;">📋 Uploaded Mock Questions (<span id="mockCount">0</span>)</h3>
+        <button type="button" onclick="loadMockQuestions()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+      </div>
+      <div id="mockQList"></div>
+    </div>
+  </div>
   <div id="secPayments" class="hidden">
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -163,6 +226,20 @@ const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUP
 const ADMIN_SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
 let allCloudRows = [];
 
+const SBTE_SUBJECTS = {
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engineering Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
+};
+
+function syncAdminSubjects() {
+  const b = document.getElementById('mqBranch').value;
+  const s = document.getElementById('mqSem').value;
+  const key = b + '_' + s;
+  const list = SBTE_SUBJECTS[key] ? SBTE_SUBJECTS[key] : SBTE_SUBJECTS['DEFAULT'];
+  document.getElementById('mqSubject').innerHTML = list.map(sub => '<option value="' + sub + '">' + sub + '</option>').join('');
+}
+syncAdminSubjects();
+
 function togglePass() {
   const inp = document.getElementById('adminPin');
   inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -170,10 +247,13 @@ function togglePass() {
 
 function switchAdminTab(tab) {
   document.getElementById('tabMat').classList.toggle('active', tab === 'mat');
+  document.getElementById('tabMock').classList.toggle('active', tab === 'mock');
   document.getElementById('tabPay').classList.toggle('active', tab === 'pay');
   document.getElementById('secMaterials').classList.toggle('hidden', tab !== 'mat');
+  document.getElementById('secMock').classList.toggle('hidden', tab !== 'mock');
   document.getElementById('secPayments').classList.toggle('hidden', tab !== 'pay');
   if (tab === 'pay') loadPayments();
+  if (tab === 'mock') loadMockQuestions();
 }
 
 function unlockAdmin() {
@@ -196,7 +276,7 @@ function unlockAdmin() {
       localStorage.setItem('bdh_admin_lock', Date.now() + 5 * 60 * 1000);
       document.getElementById('lockMsg').textContent = 'Admin locked for 5 minutes due to 3 failed attempts!';
     } else {
-      document.getElementById('lockMsg').textContent = `Wrong Passcode! ${3 - tries} attempts left.`;
+      document.getElementById('lockMsg').textContent = 'Wrong Passcode! ' + (3 - tries) + ' attempts left.';
     }
   }
 }
@@ -205,9 +285,9 @@ async function publishNotice() {
   const txt = (document.getElementById('noticeInput').value || '').trim();
   if (!txt) { alert('Please type a notice message first!'); return; }
   try {
-    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: window.location.origin + '/' })
     });
     if (res.ok) {
@@ -221,40 +301,34 @@ async function publishNotice() {
 async function addMaterial(e) {
   e.preventDefault();
   const btn = document.getElementById('pubBtn');
-  btn.disabled = true;
-  btn.textContent = 'Publishing to Cloud...';
+  btn.disabled = true; btn.textContent = 'Publishing to Cloud...';
   let rawLink = document.getElementById('matLink').value.trim();
   if (rawLink && !/^https?:\/\//i.test(rawLink)) rawLink = 'https://' + rawLink;
-
-  const prefix = document.getElementById('matAccess').value;
-  const cleanTitle = document.getElementById('matTitle').value.trim();
-
+  const tag = '[' + document.getElementById('matAccess').value.trim() + '] ';
   const payload = {
-    title: prefix + cleanTitle,
+    title: tag + document.getElementById('matTitle').value.trim(),
     category: document.getElementById('matCat').value,
     branch: document.getElementById('matBranch').value,
     sem: document.getElementById('matSem').value,
     link: rawLink
   };
-
   try {
-    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials`, {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(payload)
     });
     if (res.ok) { e.target.reset(); alert('✅ Published Live!'); loadCloudItems(); }
     else { alert('Error: ' + await res.text()); }
   } catch (err) { alert('Network Error: ' + err.message); }
-  btn.disabled = false;
-  btn.textContent = '🚀 Publish Live Now';
+  btn.disabled = false; btn.textContent = '🚀 Publish Live Now';
 }
 
 async function deleteItem(id) {
   if (!confirm('Delete this item permanently?')) return;
-  await fetch(`${ADMIN_SB_URL}/rest/v1/materials?id=eq.${id}`, {
+  await fetch(ADMIN_SB_URL + '/rest/v1/materials?id=eq.' + id, {
     method: 'DELETE',
-    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
+    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
   });
   loadCloudItems();
 }
@@ -267,52 +341,160 @@ function renderFiltered() {
     (m.branch || '').toLowerCase().includes(q) ||
     (m.category || '').toLowerCase().includes(q)
   );
-  box.innerHTML = filtered.length ? filtered.map(m => `
-    <div class="item-row">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="tag-badge">${m.category} • ${m.branch} (${m.sem})</span>
-        <button type="button" class="btn-del" onclick="deleteItem(${m.id})">Delete</button>
-      </div>
-      <div style="font-size:14px; font-weight:800; margin:6px 0 4px;">${m.title}</div>
-      <a href="${m.link}" target="_blank" style="font-size:12px; font-weight:700; color:#059669; text-decoration:none;">Open Link ↗</a>
-    </div>
-  `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
+  box.innerHTML = filtered.length ? filtered.map(m =>
+    '<div class="item-row">' +
+      '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<span class="tag-badge">' + m.category + ' • ' + m.branch + ' (' + m.sem + ')</span>' +
+        '<button type="button" class="btn-del" onclick="deleteItem(' + m.id + ')">Delete</button>' +
+      '</div>' +
+      '<div style="font-size:14px; font-weight:800; margin:6px 0 4px;">' + m.title + '</div>' +
+      '<a href="' + m.link + '" target="_blank" style="font-size:12px; font-weight:700; color:#059669; text-decoration:none;">Open Link ↗</a>' +
+    '</div>'
+  ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
 }
 
 async function loadCloudItems() {
   const box = document.getElementById('materialList');
   box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading cloud vault...</p>';
   try {
-    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials?select=*&order=created_at.desc', {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
     });
     const list = await res.json();
     allCloudRows = Array.isArray(list) ? list : [];
-    document.getElementById('totalUploads').textContent = `${allCloudRows.length} Items`;
+    document.getElementById('totalUploads').textContent = allCloudRows.length + ' Items';
     renderFiltered();
   } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load items.</p>'; }
+}
+ async function addSingleMockQ(e) {
+  e.preventDefault();
+  const btn = document.getElementById('mqAddBtn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  const payload = {
+    branch: document.getElementById('mqBranch').value,
+    sem: document.getElementById('mqSem').value,
+    subject: document.getElementById('mqSubject').value,
+    question: document.getElementById('mqText').value.trim(),
+    opt_a: document.getElementById('mqOptA').value.trim(),
+    opt_b: document.getElementById('mqOptB').value.trim(),
+    opt_c: document.getElementById('mqOptC').value.trim(),
+    opt_d: document.getElementById('mqOptD').value.trim(),
+    correct_idx: parseInt(document.getElementById('mqAns').value, 10),
+    solution: document.getElementById('mqSol').value.trim()
+  };
+  try {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
+      method: 'POST',
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      document.getElementById('mqText').value = '';
+      document.getElementById('mqOptA').value = '';
+      document.getElementById('mqOptB').value = '';
+      document.getElementById('mqOptC').value = '';
+      document.getElementById('mqOptD').value = '';
+      document.getElementById('mqSol').value = '';
+      alert('✅ Question Added to Mock Test Bank!');
+      loadMockQuestions();
+    } else { alert('Error: ' + await res.text()); }
+  } catch (err) { alert('Network Error'); }
+  btn.disabled = false; btn.textContent = '➕ Save Question Live';
+}
+
+async function bulkUploadMockQ() {
+  const raw = document.getElementById('bulkMockInp').value.trim();
+  if (!raw) { alert('Please paste questions first!'); return; }
+  const branch = document.getElementById('mqBranch').value;
+  const sem = document.getElementById('mqSem').value;
+  const subject = document.getElementById('mqSubject').value;
+  const mapAns = { A: 0, B: 1, C: 2, D: 3 };
+  const rows = [];
+
+  raw.split('\n').forEach(line => {
+    const p = line.split('|').map(x => x.trim());
+    if (p.length >= 6 && p[0]) {
+      const letter = (p[5] || 'A').toUpperCase();
+      const idx = mapAns[letter] !== undefined ? mapAns[letter] : 0;
+      rows.push({
+        branch: branch, sem: sem, subject: subject,
+        question: p[0], opt_a: p[1], opt_b: p[2], opt_c: p[3], opt_d: p[4],
+        correct_idx: idx,
+        solution: p[6] || ''
+      });
+    }
+  });
+  if (!rows.length) { alert('Format galat hai! Har line mein | lagakar likhein.'); return; }
+  const btn = document.getElementById('bulkBtn');
+  btn.disabled = true; btn.textContent = 'Uploading ' + rows.length + ' Questions...';
+  try {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
+      method: 'POST',
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(rows)
+    });
+    if (res.ok) {
+      document.getElementById('bulkMockInp').value = '';
+      alert('✅ ' + rows.length + ' Questions Uploaded Successfully!');
+      loadMockQuestions();
+    } else { alert('Error: ' + await res.text()); }
+  } catch (e) { alert('Upload failed'); }
+  btn.disabled = false; btn.textContent = '🚀 Upload All Bulk Questions';
+}
+
+async function deleteMockQ(id) {
+  if (!confirm('Delete this question?')) return;
+  await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?id=eq.' + id, {
+    method: 'DELETE',
+    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+  });
+  loadMockQuestions();
+}
+
+async function loadMockQuestions() {
+  const box = document.getElementById('mockQList');
+  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading questions...</p>';
+  try {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?select=*&order=id.desc&limit=50', {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    });
+    const list = await res.json();
+    const arr = Array.isArray(list) ? list : [];
+    const labels = ['A', 'B', 'C', 'D'];
+    document.getElementById('mockCount').textContent = arr.length;
+    box.innerHTML = arr.length ? arr.map(q =>
+      '<div class="item-row">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+          '<span class="tag-badge">' + q.branch + ' • ' + q.sem + ' • ' + q.subject + '</span>' +
+          '<button type="button" class="btn-del" onclick="deleteMockQ(' + q.id + ')">Delete</button>' +
+        '</div>' +
+        '<div style="font-size:13px; font-weight:800; margin:6px 0 4px;">' + q.question + '</div>' +
+        '<div style="font-size:11px; color:#059669; font-weight:700;">Ans: ' + (labels[q.correct_idx] || 'A') + '</div>' +
+      '</div>'
+    ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:12px 0;">Abhi koi question add nahi hua hai.</p>';
+  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Error loading questions.</p>'; }
 }
 
 async function loadPayments() {
   const box = document.getElementById('paymentList');
   box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading payment records...</p>';
   try {
-    const res = await fetch(`${ADMIN_SB_URL}/rest/v1/purchases?select=*&order=created_at.desc`, {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': `Bearer ${ADMIN_SB_KEY}` }
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/purchases?select=*&order=created_at.desc', {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
     });
     const rows = await res.json();
     if (Array.isArray(rows)) {
-      document.getElementById('totalPayments').textContent = `${rows.length} Sales`;
-      box.innerHTML = rows.length ? rows.map(p => `
-        <div class="item-row">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="pay-badge">${p.amount || '₹49'} • ${p.branch} (${p.sem})</span>
-            <span style="font-size:11px; font-weight:800; color:#0A3D91;">UTR: ${p.utr}</span>
-          </div>
-          <div style="font-size:14px; font-weight:800; margin:6px 0 2px;">${p.student_name || 'Student'}</div>
-          <div style="font-size:11px; color:#64748b;">${p.email}</div>
-        </div>
-      `).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No batch purchases recorded yet.</p>';
+      document.getElementById('totalPayments').textContent = rows.length + ' Sales';
+      box.innerHTML = rows.length ? rows.map(p =>
+        '<div class="item-row">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+            '<span class="pay-badge">' + (p.amount || '₹49') + ' • ' + p.branch + ' (' + p.sem + ')</span>' +
+            '<span style="font-size:11px; font-weight:800; color:#0A3D91;">UTR: ' + p.utr + '</span>' +
+          '</div>' +
+          '<div style="font-size:14px; font-weight:800; margin:6px 0 2px;">' + (p.student_name || 'Student') + '</div>' +
+          '<div style="font-size:11px; color:#64748b;">' + p.email + '</div>' +
+        '</div>'
+      ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No batch purchases recorded yet.</p>';
     }
   } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load payments.</p>'; }
 }
