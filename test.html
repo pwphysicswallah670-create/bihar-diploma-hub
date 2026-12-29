@@ -10,27 +10,28 @@
   body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; }
   .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
   .timer-pill { background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 10px; }
-  .card { background: #ffffff; margin: 12px; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); max-width: 600px; }
+  .card { background: #ffffff; margin: 12px auto; border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.03); max-width: 600px; width: calc(100% - 24px); }
+  .sel-sub { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 700; background: #f8fafc; color: #0f172a; margin-top: 6px; outline: none; }
   .q-num { display: inline-block; background: #eff6ff; color: #0A3D91; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; }
   .q-text { margin: 0 0 12px; font-size: 15px; font-weight: 800; line-height: 1.4; }
   .opt-btn { display: block; width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #1e293b; cursor: pointer; }
   .opt-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
   .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .sol-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 11px; padding: 10px 12px; margin-top: 8px; font-size: 12px; color: #78350f; line-height: 1.45; }
   .btn-submit { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
-
-  /* Top Scorers Leaderboard (Matching Existing Blue & Gold Theme) */
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .st-box { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 8px; }
   .lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .lb-badge { background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
   .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 11px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 7px; font-size: 12px; }
   .lb-row.me { background: #eff6ff; border: 1.5px solid #2563eb; }
-  .lb-rank { width: 26px; font-weight: 900; color: #0A3D91; font-size: 13px; }
+  .lb-rank { width: 28px; font-weight: 900; color: #0A3D91; font-size: 13px; }
   .lb-info { flex: 1; overflow: hidden; padding-right: 8px; }
   .lb-name { font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lb-meta { font-size: 10px; color: #64748b; font-weight: 600; }
   .lb-score { background: #0A3D91; color: #fff; font-weight: 900; font-size: 11px; padding: 4px 9px; border-radius: 8px; flex-shrink: 0; }
   .lb-row.me .lb-score { background: #059669; }
-
   nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
   nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   nav a.active { color: #0A3D91; }
@@ -40,29 +41,41 @@
 <div class="top-bar">
   <div>
     <h1 style="margin:0; font-size:16px; font-weight:800;" id="testHead">SBTE CBT Mock Test</h1>
-    <p style="margin:2px 0 0; font-size:11px; opacity:0.9;" id="testSub">Online Practice Exam</p>
+    <p style="margin:2px 0 0; font-size:11px; opacity:0.9;" id="testSub">15 Questions • 15 Minutes</p>
   </div>
-  <div class="timer-pill" id="timerBox">⏱️ 10:00</div>
+  <div class="timer-pill" id="timerBox">⏱️ 15:00</div>
+</div>
+ <div class="card" id="filterCard">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span style="font-size:11px; font-weight:800; color:#0A3D91; text-transform:uppercase;">📚 Select Subject Test</span>
+    <span id="qCountBadge" style="font-size:11px; font-weight:800; color:#059669;">Loading...</span>
+  </div>
+  <select id="subSelect" class="sel-sub" onchange="loadTestQuestions()"></select>
 </div>
 
 <div id="resultBanner" class="card" style="display:none; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; text-align:center;">
   <div style="font-size:11px; font-weight:800; color:#fbbf24;">TEST COMPLETED</div>
-  <h2 id="scoreText" style="margin:6px 0; font-size:24px; font-weight:900;">0 / 10</h2>
-  <p id="accuracyText" style="margin:0 0 12px; font-size:12px; color:#cbd5e1;">Review all correct answers below</p>
-  <button type="button" onclick="restartTest()" style="background:#f59e0b; color:#000; border:none; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">↻ Retake Mock Test</button>
+  <h2 id="scoreText" style="margin:6px 0 2px; font-size:24px; font-weight:900;">0 / 15</h2>
+  <div class="stat-row">
+    <div class="st-box"><div style="font-size:10px; color:#cbd5e1;">CORRECT</div><div id="resRight" style="font-size:15px; font-weight:900; color:#4ade80;">0</div></div>
+    <div class="st-box"><div style="font-size:10px; color:#cbd5e1;">WRONG</div><div id="resWrong" style="font-size:15px; font-weight:900; color:#f87171;">0</div></div>
+    <div class="st-box"><div style="font-size:10px; color:#cbd5e1;">ACCURACY</div><div id="resAcc" style="font-size:15px; font-weight:900; color:#fbbf24;">0%</div></div>
+  </div>
+  <button type="button" onclick="loadTestQuestions()" style="background:#f59e0b; color:#000; border:none; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">↻ New Reshuffled Test</button>
 </div>
 
 <div id="leaderboardCard" class="card" style="display:none;">
   <div class="lb-head">
-    <h3 style="margin:0; font-size:14px; font-weight:900; color:#0A3D91;">🏆 Top Scorers Leaderboard</h3>
-    <span class="lb-badge" id="lbSemTag">SBTE Toppers</span>
+    <h3 style="margin:0; font-size:14px; font-weight:900; color:#0A3D91;">🏆 Real Students Leaderboard</h3>
+    <span class="lb-badge" id="lbSemTag">Live Rank</span>
   </div>
   <div id="leaderboardList"></div>
 </div>
+
 <div id="quizContainer"></div>
 
-<div style="margin:12px; max-width:600px;" id="submitWrap">
-  <button type="button" class="btn-submit" onclick="submitTest()">✅ Submit Mock Test &amp; See Result</button>
+<div style="margin:12px auto; max-width:600px; width:calc(100% - 24px);" id="submitWrap">
+  <button type="button" class="btn-submit" onclick="submitTest()">✅ Submit Mock Test &amp; See Solution</button>
 </div>
 
 <nav>
@@ -71,37 +84,61 @@
   <a href="test.html" class="active"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
+ <script src="js/data.js?v=220"></script>
 <script>
+const SB_ID = 'farwkvotkhoahkwuqpeg';
+const SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_ID)) ? SUPABASE_URL : ('https://' + SB_ID + '.supabase.co');
+const SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
 
-const userBranch = (session && session.branch ? session.branch : 'Mechanical');
-const userSem = (session && session.sem ? session.sem : '1st Sem');
-const userName = (session && session.name ? session.name : 'You');
-document.getElementById('testHead').textContent = userBranch + ' • CBT Mock Test';
-document.getElementById('testSub').textContent = userSem + ' • SBTE Bihar Pattern';
+const userBranch = (session && session.branch) ? session.branch : 'Mechanical';
+const userSem = (session && session.sem) ? session.sem : '1st Sem';
+const userName = (session && session.name) ? session.name : 'Student';
+const userEmail = (session && session.email) ? session.email : '';
 
-const QUESTIONS = [
-  { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is the value of cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0 },
-  { q: 'Which chemical bond is formed by the complete transfer of electrons from one atom to another?', opts: ['Covalent bond', 'Ionic (Electrovalent) bond', 'Metallic bond', 'Hydrogen bond'], ans: 1 },
-  { q: 'What is the SI unit of Dynamic Viscosity?', opts: ['Newton-second / m² (Pa·s)', 'm² / second', 'Joule / second', 'Watt / m²'], ans: 0 },
-  { q: 'In Engineering Drawing, which line is used to represent hidden edges of an object?', opts: ['Continuous thick line', 'Dashed medium line', 'Chain thin line', 'Wavy line'], ans: 1 },
-  { q: 'Which of the following is a supervised machine learning task in Artificial Intelligence?', opts: ['Image Classification', 'K-Means Clustering', 'Apriori Association', 'Random Noise'], ans: 0 },
-  { q: 'What is the derivative of sin(2x) with respect to x?', opts: ['cos(2x)', '2 cos(2x)', '-2 cos(2x)', '2 sin(2x)'], ans: 1 },
-  { q: 'Which gas is the primary cause of the Greenhouse Effect and global warming?', opts: ['Oxygen', 'Nitrogen', 'Carbon Dioxide (CO₂)', 'Argon'], ans: 2 },
-  { q: 'According to Ohm’s Law, at constant temperature, current (I) is directly proportional to:', opts: ['Resistance', 'Voltage (Potential Difference)', 'Resistivity', 'Conductance'], ans: 1 },
-  { q: 'Which crystal structure has the highest Atomic Packing Factor (APF = 0.74)?', opts: ['Simple Cubic (SC)', 'Body-Centered Cubic (BCC)', 'Face-Centered Cubic (FCC)', 'Amorphous'], ans: 2 },
-  { q: 'In formal technical communication, what does "CC" stand for in an email?', opts: ['Carbon Copy', 'Central Control', 'Content Check', 'Client Copy'], ans: 0 }
+document.getElementById('testHead').textContent = userBranch + ' • CBT Mock Test';
+document.getElementById('testSub').textContent = userSem + ' • 15 Qs • 15 Mins';
+
+const SUBJECT_MAP = {
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engineering Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
+};
+
+const FALLBACK_QS = [
+  { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0, sol: 'Using sin²θ + cos²θ = 1, cos θ = √(1 - 9/25) = 4/5.' },
+  { q: 'Which chemical bond is formed by complete transfer of electrons?', opts: ['Covalent bond', 'Ionic bond', 'Metallic bond', 'Hydrogen bond'], ans: 1, sol: 'Ionic (electrovalent) bond forms when one atom transfers electrons completely to another.' },
+  { q: 'What is the SI unit of Dynamic Viscosity?', opts: ['Pa·s (N·s/m²)', 'm²/s', 'J/s', 'W/m²'], ans: 0, sol: 'Dynamic viscosity is shear stress divided by velocity gradient, unit is Pascal-second (Pa·s).' },
+  { q: 'In Engineering Drawing, which line represents hidden edges?', opts: ['Continuous thick', 'Dashed medium', 'Chain thin', 'Wavy line'], ans: 1, sol: 'Hidden outlines and edges are always drawn using dashed medium lines.' },
+  { q: 'Which of the following is a supervised machine learning task?', opts: ['Image Classification', 'K-Means Clustering', 'Apriori Rule', 'Random Noise'], ans: 0, sol: 'Image classification uses labeled training data, so it is supervised learning.' }
 ];
 
+(function initSubjects() {
+  const list = SUBJECT_MAP[userBranch + '_' + userSem] || SUBJECT_MAP['DEFAULT'];
+  let html = '<option value="ALL">🌟 All Subjects (Full Mock • Auto-Reshuffle)</option>';
+  list.forEach(s => { html += '<option value="' + s + '">📘 ' + s + '</option>'; });
+  document.getElementById('subSelect').innerHTML = html;
+})();
+
+let activeQuestions = [];
 let userAnswers = {};
 let isSubmitted = false;
-let secondsLeft = 600;
+let secondsLeft = 900;
 let timerInterval = null;
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
 
 function startTimer() {
   clearInterval(timerInterval);
-  secondsLeft = 600;
+  secondsLeft = 900;
   timerInterval = setInterval(() => {
     if (isSubmitted) { clearInterval(timerInterval); return; }
     secondsLeft--;
@@ -114,6 +151,37 @@ function startTimer() {
     }
   }, 1000);
 }
+ async function loadTestQuestions() {
+  userAnswers = {};
+  isSubmitted = false;
+  document.getElementById('resultBanner').style.display = 'none';
+  document.getElementById('leaderboardCard').style.display = 'none';
+  document.getElementById('submitWrap').style.display = 'block';
+  document.getElementById('quizContainer').innerHTML = '<div class="card" style="text-align:center;color:#64748b;font-size:13px;">Loading reshuffled questions...</div>';
+
+  const chosenSub = document.getElementById('subSelect').value;
+  let pool = [];
+  try {
+    let url = SB_URL + '/rest/v1/mock_questions?select=*&sem=eq.' + encodeURIComponent(userSem) + '&or=(branch.eq.' + encodeURIComponent(userBranch) + ',branch.eq.All)';
+    if (chosenSub !== 'ALL') url += '&subject=eq.' + encodeURIComponent(chosenSub);
+    const res = await fetch(url, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
+    const rows = await res.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      pool = rows.map(r => ({
+        q: r.question,
+        opts: [r.opt_a, r.opt_b, r.opt_c, r.opt_d],
+        ans: Number(r.correct_idx) || 0,
+        sol: r.solution || 'Review concept in your subject notes.'
+      }));
+    }
+  } catch (e) {}
+
+  if (!pool.length) pool = FALLBACK_QS;
+  activeQuestions = shuffleArray(pool).slice(0, 15);
+  document.getElementById('qCountBadge').textContent = activeQuestions.length + ' Qs Ready';
+  renderQuiz();
+  startTimer();
+}
 
 function selectOption(qIdx, optIdx) {
   if (isSubmitted) return;
@@ -123,7 +191,7 @@ function selectOption(qIdx, optIdx) {
 
 function renderQuiz() {
   const box = document.getElementById('quizContainer');
-  box.innerHTML = QUESTIONS.map((item, idx) => {
+  box.innerHTML = activeQuestions.map((item, idx) => {
     const chosen = userAnswers[idx];
     const optsHtml = item.opts.map((opt, oIdx) => {
       let cls = 'opt-btn';
@@ -134,64 +202,83 @@ function renderQuiz() {
       }
       return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ', ' + oIdx + ')">' + String.fromCharCode(65 + oIdx) + '. ' + opt + '</button>';
     }).join('');
-    return '<div class="card"><span class="q-num">Question ' + (idx + 1) + ' of ' + QUESTIONS.length + '</span><p class="q-text">' + item.q + '</p>' + optsHtml + '</div>';
+    const solHtml = isSubmitted ? ('<div class="sol-box"><b>💡 Solution:</b> ' + item.sol + '</div>') : '';
+    return '<div class="card"><span class="q-num">Question ' + (idx + 1) + ' of ' + activeQuestions.length + '</span><p class="q-text">' + item.q + '</p>' + optsHtml + solHtml + '</div>';
   }).join('');
 }
 
-function renderLeaderboard(myScore) {
+async function saveAndLoadLeaderboard(score, total, acc) {
+  const chosenSub = document.getElementById('subSelect').value;
   document.getElementById('lbSemTag').textContent = userBranch + ' • ' + userSem;
-  const bestPrev = parseInt(localStorage.getItem('bdh_best_score') || '0', 10);
-  const bestScore = Math.max(myScore, isNaN(bestPrev) ? 0 : bestPrev);
-  localStorage.setItem('bdh_best_score', String(bestScore));
-
-  const board = [
-    { name: 'Ankit Kumar', college: 'GP Patna-7', score: 9, isMe: false },
-    { name: 'Priya Kumari', college: 'NGP Patna-13', score: 8, isMe: false },
-    { name: 'Roshan Raj', college: 'GP Gaya', score: 8, isMe: false },
-    { name: 'Saurav Singh', college: 'GP Muzaffarpur', score: 7, isMe: false },
-    { name: userName + ' (You)', college: userBranch + ' • ' + userSem, score: bestScore, isMe: true }
-  ];
-  board.sort((a, b) => b.score - a.score);
-  const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
-
-  document.getElementById('leaderboardList').innerHTML = board.map((st, i) =>
-    '<div class="lb-row ' + (st.isMe ? 'me' : '') + '">' +
-      '<div class="lb-rank">' + medals[i] + '</div>' +
-      '<div class="lb-info"><div class="lb-name">' + st.name + '</div><div class="lb-meta">' + st.college + '</div></div>' +
-      '<div class="lb-score">' + st.score + ' / ' + QUESTIONS.length + '</div>' +
-    '</div>'
-  ).join('');
+  const listBox = document.getElementById('leaderboardList');
+  listBox.innerHTML = '<div style="text-align:center;font-size:12px;color:#64748b;padding:10px;">Updating real leaderboard...</div>';
   document.getElementById('leaderboardCard').style.display = 'block';
+
+  try {
+    if (userEmail) {
+      await fetch(SB_URL + '/rest/v1/mock_leaderboard', {
+        method: 'POST',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ name: userName, email: userEmail, branch: userBranch, sem: userSem, subject: chosenSub, score: score, total: total, accuracy: acc })
+      });
+    }
+    const qUrl = SB_URL + '/rest/v1/mock_leaderboard?select=*&branch=eq.' + encodeURIComponent(userBranch) + '&sem=eq.' + encodeURIComponent(userSem) + '&order=score.desc,accuracy.desc,id.desc&limit=20';
+    const res = await fetch(qUrl, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
+    const rows = await res.json();
+    const seen = new Set();
+    const uniqueTop = [];
+    if (Array.isArray(rows)) {
+      rows.forEach(r => {
+        const key = (r.email || r.name).toLowerCase();
+        if (!seen.has(key) && uniqueTop.length < 10) {
+          seen.add(key);
+          uniqueTop.push(r);
+        }
+      });
+    }
+    const medals = ['🥇', '🥈', '🥉'];
+    listBox.innerHTML = uniqueTop.length ? uniqueTop.map((st, i) => {
+      const isMe = userEmail && st.email && st.email.toLowerCase() === userEmail.toLowerCase();
+      const rankTxt = medals[i] ? medals[i] : ('#' + (i + 1));
+      return '<div class="lb-row ' + (isMe ? 'me' : '') + '">' +
+        '<div class="lb-rank">' + rankTxt + '</div>' +
+        '<div class="lb-info"><div class="lb-name">' + st.name + (isMe ? ' (You)' : '') + '</div><div class="lb-meta">' + st.branch + ' • ' + st.sem + ' (' + st.accuracy + '% Acc)</div></div>' +
+        '<div class="lb-score">' + st.score + ' / ' + st.total + '</div>' +
+      '</div>';
+    }).join('') : '<div style="text-align:center;font-size:12px;color:#64748b;padding:10px;">Be the first to top this leaderboard!</div>';
+  } catch (e) {
+    listBox.innerHTML = '<div style="text-align:center;font-size:12px;color:#dc2626;padding:10px;">Could not load live leaderboard.</div>';
+  }
 }
 
 function submitTest() {
   isSubmitted = true;
   clearInterval(timerInterval);
   let score = 0;
-  QUESTIONS.forEach((item, idx) => {
-    if (userAnswers[idx] === item.ans) score++;
+  let attempted = 0;
+  activeQuestions.forEach((item, idx) => {
+    if (userAnswers[idx] !== undefined) {
+      attempted++;
+      if (userAnswers[idx] === item.ans) score++;
+    }
   });
-  const pct = Math.round((score / QUESTIONS.length) * 100);
-  document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + QUESTIONS.length + ' (' + pct + '%)';
+  const total = activeQuestions.length;
+  const wrong = attempted - score;
+  const acc = total > 0 ? Math.round((score / total) * 100) : 0;
+
+  document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + total;
+  document.getElementById('resRight').textContent = score + ' ✅';
+  document.getElementById('resWrong').textContent = wrong + ' ❌';
+  document.getElementById('resAcc').textContent = acc + '%';
   document.getElementById('resultBanner').style.display = 'block';
   document.getElementById('submitWrap').style.display = 'none';
-  renderLeaderboard(score);
+
   renderQuiz();
+  saveAndLoadLeaderboard(score, total, acc);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function restartTest() {
-  userAnswers = {};
-  isSubmitted = false;
-  document.getElementById('resultBanner').style.display = 'none';
-  document.getElementById('leaderboardCard').style.display = 'none';
-  document.getElementById('submitWrap').style.display = 'block';
-  renderQuiz();
-  startTimer();
-}
-
-renderQuiz();
-startTimer();
+loadTestQuestions();
 </script>
 </body>
 </html>
