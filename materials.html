@@ -40,7 +40,7 @@
   nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
- <body oncontextmenu="return false;">
+<body oncontextmenu="return false;">
 <div class="top-bar">
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
   <div style="min-width:0">
@@ -71,7 +71,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=250"></script>
+<script src="js/data.js?v=260"></script>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
@@ -368,7 +368,8 @@ function renderView() {
   });
 
   if (matchedCloud.length > 0) {
-    const items = matchedCloud.map((m, idx) => {
+    const listToShow = isVviMode ? matchedCloud : [matchedCloud[0]];
+    const items = listToShow.map((m, idx) => {
       const rawT = m.title || '';
       const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstChapter || idx > 0);
       return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedChapter}` };
@@ -383,8 +384,7 @@ function renderView() {
       ]);
     } else {
       renderFilesList([
-        { title: `${shortCh} — Complete Handwritten Notes (Part-1)`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo PDF' : 'Batch PDF'}` },
-        { title: `${shortCh} — Solved Numericals & Formula Sheet`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Batch Special PDF` }
+        { title: `${shortCh} — Complete Handwritten Notes`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo PDF' : 'Batch Special PDF'}` }
       ]);
     }
   }
