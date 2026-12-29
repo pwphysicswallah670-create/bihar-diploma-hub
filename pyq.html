@@ -45,14 +45,14 @@
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
   <div>
     <h1 id="pageHead" style="margin:0; font-size:16px; font-weight:800;">PYQs &amp; Solutions</h1>
-    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">In-App Protected Vault</p>
+    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">10-Year In-App Protected Vault</p>
   </div>
 </div>
 <div class="dual-tabs">
   <div class="tab-box active" id="modePaper" onclick="switchMode('PYQs')">
     <span class="tab-ico">📑</span>
     <span class="tab-lbl">PYQs</span>
-    <span class="tab-sub">Question Papers</span>
+    <span class="tab-sub">10-Year Question Papers</span>
   </div>
   <div class="tab-box" id="modeSol" onclick="switchMode('PYQs Solution')">
     <span class="tab-ico">✅</span>
@@ -81,7 +81,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=170"></script>
+<script src="js/data.js?v=220"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
@@ -90,15 +90,14 @@ const params = new URLSearchParams(window.location.search);
 const reqSem = params.get('sem') || (session && session.sem ? session.sem : '1st Sem');
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 
-document.getElementById('pageHead').textContent = `${reqSem} • PYQ Vault`;
+document.getElementById('pageHead').textContent = `${reqSem} • 10-Year PYQ Vault`;
 document.getElementById('pageSub').textContent = `${userBranch} Engineering • In-App Reader`;
 
 let activeMode = 'PYQs';
 let selectedSubject = null;
 let selectedYear = null;
 let cloudRows = [];
-
-const SUBJECTS_DB = {
+ const SUBJECTS_DB = {
   'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
   'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
   'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
@@ -115,7 +114,7 @@ const SUBJECTS_DB = {
   'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
 };
 
-const YEARS = ['2026', '2025', '2024', '2023', '2022'];
+const YEARS = ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017'];
 
 function getSubjectsList() {
   const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
@@ -166,8 +165,7 @@ function goBackStep() {
 
 function openSubject(sub) { selectedSubject = sub; selectedYear = null; renderView(); }
 function openYear(yr) { selectedYear = yr; renderView(); }
-
-function renderView() {
+ function renderView() {
   const box = document.getElementById('contentArea');
   const crumb = document.getElementById('crumbText');
   const resetBtn = document.getElementById('resetLink');
@@ -179,7 +177,7 @@ function renderView() {
     resetBtn.style.display = 'none';
     box.innerHTML = getSubjectsList().map(s => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div><h3 class="f-title">${s}</h3><p class="f-sub">2026 – 2022 ${activeMode}</p></div></div><span style="font-weight:800; color:#64748b;">→</span></div>`;
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div><h3 class="f-title">${s}</h3><p class="f-sub">2026 – 2017 (10 Years) ${activeMode}</p></div></div><span style="font-weight:800; color:#64748b;">→</span></div>`;
     }).join('');
     return;
   }
@@ -206,16 +204,16 @@ function renderView() {
   });
 
   if (matched.length > 0) {
-    box.innerHTML = matched.map(m => {
+    box.innerHTML = matched.map((m, idx) => {
       const rawTitle = m.title || '';
-      const isPaid = rawTitle.startsWith('[PAID]');
+      const isPaid = rawTitle.startsWith('[PAID]') || (!rawTitle.startsWith('[FREE]') && selectedYear !== '2026' && idx > 0);
       const cleanTitle = rawTitle.replace(/^\[(PAID|FREE)\]\s*/i, '');
       const isUnlocked = !isPaid || bought.includes(`${userBranch}_${cleanSem}`);
       const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
       const safeTitle = cleanTitle.replace(/'/g, "\\'");
       return `
         <div class="paper-card">
-          <div style="font-size:15px; font-weight:800; color:#0f172a;">${cleanTitle}${isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</div>
+          <div style="font-size:15px; font-weight:800; color:#0f172a;">${cleanTitle}${isUnlocked && !bought.includes(`${userBranch}_${cleanSem}`) ? '<span class="free-pill">FREE DEMO</span>' : (isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>')}</div>
           <div style="font-size:12px; color:#64748b; margin-top:4px;">${activeMode} • ${selectedSubject} • ${selectedYear}</div>
           ${isUnlocked
             ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read ${activeMode} Inside App</button>`
