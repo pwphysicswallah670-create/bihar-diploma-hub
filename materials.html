@@ -6,53 +6,59 @@
 <title>BIHAR DIPLOMA HUB | Study Vault</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; -webkit-user-select: none; user-select: none; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #F4F6FB; color: #0F172A; padding-bottom: 92px; -webkit-user-select: none; user-select: none; }
   @media print { body { display: none !important; } }
-  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; }
-  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .crumb-bar { margin: 12px 12px 10px; padding: 9px 12px; background: #e2e8f0; border-radius: 10px; font-size: 12px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; align-items: center; }
-  .folder-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 14px 16px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 2px 5px rgba(15,23,42,0.03); }
-  .folder-card:active { background: #eff6ff; border-color: #2563eb; transform: scale(0.99); }
-  .f-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .f-icon { width: 40px; height: 40px; border-radius: 11px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
-  .f-icon.ch { background: #dbeafe; color: #1d4ed8; }
-  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.35; }
-  .f-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; font-weight: 600; }
-  .paper-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 15px; border: 1px solid #e2e8f0; }
-  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
-  .paid-pill { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
-  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
-  .btn-open { flex: 1; background: #0A3D91; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .btn-lock { flex: 1; background: #d97706; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .btn-sv { background: #eff6ff; color: #0A3D91; border: 1.5px solid #bfdbfe; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; }
-  .reader-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 200; flex-direction: column; }
-  .reader-head { background: #0f172a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1e293b; overflow: hidden; }
+  .wrap { max-width: 540px; margin: 0 auto; }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1E40AF 100%); color: #fff; padding: 16px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(10,61,145,0.18); }
+  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .crumb-bar { margin: 14px 14px 12px; padding: 10px 14px; background: #E2E8F0; border-radius: 12px; font-size: 12px; font-weight: 800; color: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 16px; padding: 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: transform 0.12s; }
+  .folder-card:active { background: #EFF6FF; border-color: #2563EB; transform: scale(0.985); }
+  .f-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
+  .f-icon { width: 44px; height: 44px; border-radius: 13px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .f-icon.ch-free { background: #DCFCE7; color: #15803D; }
+  .f-icon.ch-paid { background: #EFF6FF; color: #1D4ED8; }
+  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
+  .f-sub { margin: 3px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
+  .paper-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
+  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .btn-row { display: flex; gap: 10px; margin-top: 14px; }
+  .btn-open { flex: 1; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
+  .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
+  .btn-sv { background: #EFF6FF; color: #0A3D91; border: 1.5px solid #BFDBFE; padding: 0 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 200; flex-direction: column; }
+  .reader-head { background: #0F172A; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1E293B; overflow: hidden; }
   .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
   .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
-  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  nav a.active { color: #0A3D91; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; padding: 9px 0; z-index: 40; }
+  nav a { text-decoration: none; color: #64748B; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
  <body oncontextmenu="return false;">
 <div class="top-bar">
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
-  <div>
-    <h1 id="mTitle" style="margin:0; font-size:16px; font-weight:800;">Study Vault</h1>
-    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">In-App Protected Reader</p>
+  <div style="min-width:0">
+    <h1 id="mTitle" style="margin:0; font-size:16px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Study Vault</h1>
+    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Single-Chapter Protected Reader</p>
   </div>
 </div>
-<div class="crumb-bar">
-  <span id="crumbText">Select Subject</span>
-  <span id="resetLink" style="color:#0A3D91; cursor:pointer; display:none;" onclick="resetAll()">All Subjects</span>
+<div class="wrap">
+  <div class="crumb-bar">
+    <span id="crumbText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Select Subject</span>
+    <span id="resetLink" style="color:#0A3D91; cursor:pointer; display:none; white-space:nowrap; flex-shrink:0;" onclick="resetAll()">All Subjects</span>
+  </div>
+  <div id="mList"></div>
 </div>
-<div id="mList"></div>
 <div class="reader-overlay" id="readerModal">
   <div class="reader-head">
     <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading Document</div>
-    <button type="button" onclick="closeReader()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+    <button type="button" onclick="closeReader()" style="background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
   </div>
   <div class="reader-frame-wrap">
     <div class="popout-blocker" title="Protected View"></div>
@@ -65,7 +71,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=230"></script>
+<script src="js/data.js?v=250"></script>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
@@ -98,12 +104,63 @@ const SUBJECTS_DB = {
 };
 
 const CHAPTER_MAP = {
-  'Basic Engg. Mathematics': ['Unit-1: Trigonometry & Complex Numbers', 'Unit-2: Differential Calculus', 'Unit-3: Integral Calculus', 'Unit-4: Coordinate Geometry (2D)', 'Unit-5: Vector Algebra & Determinants'],
-  'Applied Chemistry - A': ['Unit-1: Atomic Structure & Chemical Bonding', 'Unit-2: Water Treatment & Hardness', 'Unit-3: Engineering Materials (Polymers & Alloys)', 'Unit-4: Chemistry of Fuels & Lubricants', 'Unit-5: Electrochemistry & Corrosion'],
-  'Introduction to Artificial Intelligence': ['Unit-1: Fundamentals of AI & Intelligent Agents', 'Unit-2: Problem Solving & Search Algorithms', 'Unit-3: Knowledge Representation & Reasoning', 'Unit-4: Basics of Machine Learning', 'Unit-5: Real-World AI Applications & Ethics'],
-  'Communication Skills (English)': ['Unit-1: Basics of Technical Communication', 'Unit-2: Reading Comprehension & Vocabulary', 'Unit-3: Professional Writing (Letters, Emails, Reports)', 'Unit-4: Listening & Speaking Skills', 'Unit-5: Soft Skills & Personality Development'],
-  'Engineering Drawing': ['Unit-1: Drawing Instruments, Lines & Lettering', 'Unit-2: Engineering Curves & Scales', 'Unit-3: Orthographic Projections', 'Unit-4: Isometric Projections', 'Unit-5: Freehand Sketching & CAD Basics'],
-  'Environmental Education & Sustainable Dev.': ['Unit-1: Ecosystem & Biodiversity', 'Unit-2: Air, Water & Soil Pollution Control', 'Unit-3: Renewable Energy Resources', 'Unit-4: Solid Waste Management', 'Unit-5: Sustainable Development & Environmental Laws']
+  'Basic Engg. Mathematics': [
+    'Chapter-1: Trigonometry',
+    'Chapter-2: Complex Numbers',
+    'Chapter-3: Differential Calculus',
+    'Chapter-4: Integral Calculus',
+    'Chapter-5: Coordinate Geometry (2D)',
+    'Chapter-6: Vector Algebra',
+    'Chapter-7: Determinants & Matrices'
+  ],
+  'Applied Chemistry - A': [
+    'Chapter-1: Atomic Structure',
+    'Chapter-2: Chemical Bonding',
+    'Chapter-3: Water Treatment',
+    'Chapter-4: Polymers & Plastics',
+    'Chapter-5: Engineering Alloys',
+    'Chapter-6: Chemistry of Fuels',
+    'Chapter-7: Lubricants',
+    'Chapter-8: Electrochemistry',
+    'Chapter-9: Corrosion Control'
+  ],
+  'Introduction to Artificial Intelligence': [
+    'Chapter-1: Fundamentals of AI',
+    'Chapter-2: Intelligent Agents',
+    'Chapter-3: Problem Solving & Search',
+    'Chapter-4: Knowledge Representation',
+    'Chapter-5: Machine Learning Basics',
+    'Chapter-6: Real-World AI Applications',
+    'Chapter-7: AI Ethics & Safety'
+  ],
+  'Communication Skills (English)': [
+    'Chapter-1: Technical Communication',
+    'Chapter-2: Reading Comprehension',
+    'Chapter-3: Vocabulary & Grammar',
+    'Chapter-4: Formal Letter Writing',
+    'Chapter-5: Email & Report Writing',
+    'Chapter-6: Listening & Speaking Skills',
+    'Chapter-7: Soft Skills Development'
+  ],
+  'Engineering Drawing': [
+    'Chapter-1: Drawing Instruments',
+    'Chapter-2: Lines & Lettering',
+    'Chapter-3: Engineering Curves',
+    'Chapter-4: Engineering Scales',
+    'Chapter-5: Orthographic Projections',
+    'Chapter-6: Isometric Projections',
+    'Chapter-7: Freehand Sketching',
+    'Chapter-8: AutoCAD Basics'
+  ],
+  'Environmental Education & Sustainable Dev.': [
+    'Chapter-1: Ecosystem',
+    'Chapter-2: Biodiversity',
+    'Chapter-3: Air Pollution Control',
+    'Chapter-4: Water & Soil Pollution',
+    'Chapter-5: Renewable Energy',
+    'Chapter-6: Solid Waste Management',
+    'Chapter-7: Sustainable Development'
+  ]
 };
  let selectedSubject = null;
 let selectedChapter = null;
@@ -126,11 +183,11 @@ function getSubjectsList() {
 
 function getChaptersList(sub) {
   return CHAPTER_MAP[sub] || [
-    'Unit-1: Fundamentals & Core Concepts',
-    'Unit-2: Analysis & Principles',
-    'Unit-3: Systems & Applications',
-    'Unit-4: Calculations & Design',
-    'Unit-5: Advanced Topics & Practice'
+    'Chapter-1: Core Fundamentals',
+    'Chapter-2: Basic Principles',
+    'Chapter-3: System Analysis',
+    'Chapter-4: Solved Numericals',
+    'Chapter-5: Advanced Applications'
   ];
 }
 
@@ -159,7 +216,7 @@ function openInAppDoc(idx) {
     return;
   }
   if (!item.url || item.url === '#') {
-    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is topic ko padh sakte hain.');
+    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is chapter ko padh sakte hain.');
     return;
   }
   localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: cleanSem }));
@@ -202,7 +259,7 @@ function openChapter(ch) { selectedChapter = ch; renderView(); }
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
 
   if (!items.length) {
-    box.innerHTML = `<div class="paper-card" style="text-align:center; padding:22px 14px;"><div style="font-size:26px; margin-bottom:6px;">📂</div><div style="font-size:14px; font-weight:800;">No Files Found</div><p style="font-size:12px; color:#64748b; margin:4px 0 0;">Admin se upload karte hi yahan show hone lagega.</p></div>`;
+    box.innerHTML = `<div class="paper-card" style="text-align:center; padding:24px 16px;"><div style="font-size:28px; margin-bottom:6px;">📂</div><div style="font-size:15px; font-weight:800;">No Files Found</div><p style="font-size:12px; color:#64748B; margin:4px 0 0;">Admin se upload karte hi yahan show hone lagega.</p></div>`;
     return;
   }
 
@@ -211,12 +268,15 @@ function openChapter(ch) { selectedChapter = ch; renderView(); }
     const isUnlocked = !m.isPaid || bought.includes(`${branch}_${cleanSem}`);
     return `
       <div class="paper-card">
-        <div style="font-size:15px; font-weight:800; color:#0f172a;">${esc(m.title)}${m.isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</div>
-        <div style="font-size:12px; color:#64748b; margin-top:4px;">${esc(m.subInfo || (cat + ' • In-App Protected Reader'))}</div>
+        <div class="card-top">
+          <div class="card-title">${esc(m.title)}</div>
+          ${isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">BATCH ONLY</span>'}
+        </div>
+        <div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${esc(m.subInfo || (cat + ' • In-App Protected Reader'))}</div>
         <div class="btn-row">
           <button type="button" class="btn-sv" onclick="toggleSave(${i})">${isSv ? '🔖' : '☆'}</button>
           ${isUnlocked
-            ? `<button type="button" class="btn-open" onclick="openInAppDoc(${i})">📖 Read ${cat} Inside App</button>`
+            ? `<button type="button" class="btn-open" onclick="openInAppDoc(${i})">📖 Read ${isVviMode ? 'VVI Set' : 'Notes'} Inside App</button>`
             : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch (₹49) to Read →</button>`}
         </div>
       </div>`;
@@ -228,6 +288,8 @@ function renderView() {
   const crumb = document.getElementById('crumbText');
   const resetBtn = document.getElementById('resetLink');
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
+  const bought = getArr('bdh_purchased_sems');
+  const hasBatch = bought.includes(`${branch}_${cleanSem}`);
 
   if (onlySaved) {
     document.getElementById('mTitle').textContent = 'Saved Notes';
@@ -256,87 +318,75 @@ function renderView() {
     return;
   }
 
-  document.getElementById('mTitle').textContent = `${cleanSem} • ${cat} Vault`;
-  document.getElementById('mSub').textContent = `${branch} Engineering • In-App Reader`;
+  document.getElementById('mTitle').textContent = `${cleanSem} • ${isVviMode ? 'VVI Questions' : 'Notes'} Vault`;
+  document.getElementById('mSub').textContent = `${branch} Engineering • Chapter-1 Free Demo`;
 
   if (!selectedSubject) {
-    crumb.textContent = `${cat} → Select Subject`;
+    crumb.textContent = `${isVviMode ? 'VVI Questions' : 'Notes'} → Select Subject`;
     resetBtn.style.display = 'none';
-    const fSub = isVviMode ? 'Chapter-Wise VVI Guess Sets (20 Qs/Set)' : 'Chapter-Wise Handwritten Notes';
+    const fSub = isVviMode ? 'Single-Chapter VVI Guess Sets (20 Qs/Set)' : 'Single-Chapter Handwritten Notes';
     box.innerHTML = getSubjectsList().map(s => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div><h3 class="f-title">${s}</h3><p class="f-sub">${fSub} • 1st Set Free</p></div></div><span style="font-weight:800; color:#64748b;">→</span></div>`;
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${fSub} • Ch-1 Free</p></div></div><span style="font-weight:900; color:#0A3D91; font-size:13px; white-space:nowrap;">Open →</span></div>`;
     }).join('');
     return;
   }
 
-  if (isVviMode && !selectedChapter) {
+  const chapters = getChaptersList(selectedSubject);
+
+  if (!selectedChapter) {
     crumb.textContent = `${selectedSubject} → Select Chapter`;
     resetBtn.style.display = 'inline';
-    box.innerHTML = getChaptersList(selectedSubject).map(ch => {
+    box.innerHTML = chapters.map((ch, idx) => {
       const safeCh = ch.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openChapter('${safeCh}')"><div class="f-left"><div class="f-icon ch">📑</div><div><h3 class="f-title">${ch}</h3><p class="f-sub">Set-1 (Free) • Set-2 &amp; Set-3 (20 Qs Each)</p></div></div><span style="font-weight:800; color:#1d4ed8;">Open →</span></div>`;
+      const isFreeCh = idx === 0;
+      const badge = (isFreeCh || hasBatch)
+        ? `<span class="free-pill">FREE DEMO</span>`
+        : `<span class="paid-pill">🔒 ₹49 BATCH</span>`;
+      const subDesc = isVviMode
+        ? (isFreeCh ? 'Set-1 Free Demo • Set-2 & 3 (20 Qs/Set)' : '3 VVI Practice Sets (20 Qs Each)')
+        : (isFreeCh ? 'Complete Handwritten Notes (Free Demo)' : 'Complete Handwritten Notes (Batch Only)');
+      return `<div class="folder-card" onclick="openChapter('${safeCh}')"><div class="f-left"><div class="f-icon ${isFreeCh ? 'ch-free' : 'ch-paid'}">${isFreeCh ? '🆓' : '📑'}</div><div style="min-width:0"><h3 class="f-title">${ch}</h3><p class="f-sub">${subDesc}</p></div></div>${badge}</div>`;
     }).join('');
     return;
   }
 
+  const chIndex = chapters.indexOf(selectedChapter);
+  const isFirstChapter = chIndex === 0;
   const subKey = selectedSubject.toLowerCase().split(' ')[0];
-  const chKey = selectedChapter ? selectedChapter.toLowerCase().replace(/^unit-\d+:\s*/i, '').split(' ')[0] : '';
+  const shortCh = selectedChapter.replace(/^Chapter-\d+:\s*/i, '');
+  const chKey = shortCh.toLowerCase().split(' ')[0];
 
-  if (isVviMode && selectedChapter) {
-    crumb.textContent = selectedChapter;
-    resetBtn.style.display = 'inline';
-
-    const matchedCloud = cloudRows.filter(r => {
-      const t = (r.title || '').toLowerCase();
-      const c = (r.category || '').toLowerCase();
-      const matchCat = c === 'vvi' || c.includes('imp');
-      return matchCat && (t.includes(chKey) || (t.includes(subKey) && t.includes(selectedChapter.toLowerCase().slice(0, 6))));
-    });
-
-    if (matchedCloud.length > 0) {
-      const items = matchedCloud.map((m, idx) => {
-        const rawT = m.title || '';
-        const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
-        return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedChapter}` };
-      });
-      renderFilesList(items);
-    } else {
-      const shortCh = selectedChapter.replace(/^Unit-\d+:\s*/i, '');
-      renderFilesList([
-        { title: `${shortCh} — VVI Practice Set-1 (Top 20 Questions)`, url: '#', isPaid: false, subInfo: `${selectedSubject} • Free Demo Set` },
-        { title: `${shortCh} — VVI Practice Set-2 (Top 20 Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Exam Special Set` },
-        { title: `${shortCh} — VVI Practice Set-3 (Expected SBTE Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Final Revision Set` }
-      ]);
-    }
-    return;
-  }
-
-  crumb.textContent = `${selectedSubject} (${cat})`;
+  crumb.textContent = selectedChapter;
   resetBtn.style.display = 'inline';
 
   const matchedCloud = cloudRows.filter(r => {
     const t = (r.title || '').toLowerCase();
     const c = (r.category || '').toLowerCase();
-    return c === cat.toLowerCase() && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(branch.toLowerCase()));
+    const matchCat = isVviMode ? (c === 'vvi' || c.includes('imp')) : (c === 'notes');
+    return matchCat && (t.includes(chKey) || (t.includes(subKey) && t.includes(shortCh.toLowerCase().slice(0, 6))));
   });
 
   if (matchedCloud.length > 0) {
     const items = matchedCloud.map((m, idx) => {
       const rawT = m.title || '';
-      const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
-      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${cat} • ${selectedSubject}` };
+      const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstChapter || idx > 0);
+      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedChapter}` };
     });
     renderFilesList(items);
   } else {
-    const units = getChaptersList(selectedSubject);
-    const defaultItems = units.map((u, idx) => ({
-      title: `${u} (Handwritten Notes)`,
-      url: '#',
-      isPaid: idx > 0,
-      subInfo: `Notes • ${selectedSubject}`
-    }));
-    renderFilesList(defaultItems);
+    if (isVviMode) {
+      renderFilesList([
+        { title: `${shortCh} — VVI Practice Set-1 (Top 20 Questions)`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo Set' : 'Batch Special Set'}` },
+        { title: `${shortCh} — VVI Practice Set-2 (Top 20 Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Exam Special Set` },
+        { title: `${shortCh} — VVI Practice Set-3 (Expected SBTE Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Final Revision Set` }
+      ]);
+    } else {
+      renderFilesList([
+        { title: `${shortCh} — Complete Handwritten Notes (Part-1)`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo PDF' : 'Batch PDF'}` },
+        { title: `${shortCh} — Solved Numericals & Formula Sheet`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Batch Special PDF` }
+      ]);
+    }
   }
 }
 
@@ -362,7 +412,3 @@ fetchMaterialsCloud();
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-
- 
- 
- 
