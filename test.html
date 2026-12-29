@@ -18,6 +18,19 @@
   .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
   .btn-submit { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+  /* Top Scorers Leaderboard (Matching Existing Blue & Gold Theme) */
+  .lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .lb-badge { background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
+  .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 11px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 7px; font-size: 12px; }
+  .lb-row.me { background: #eff6ff; border: 1.5px solid #2563eb; }
+  .lb-rank { width: 26px; font-weight: 900; color: #0A3D91; font-size: 13px; }
+  .lb-info { flex: 1; overflow: hidden; padding-right: 8px; }
+  .lb-name { font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-meta { font-size: 10px; color: #64748b; font-weight: 600; }
+  .lb-score { background: #0A3D91; color: #fff; font-weight: 900; font-size: 11px; padding: 4px 9px; border-radius: 8px; flex-shrink: 0; }
+  .lb-row.me .lb-score { background: #059669; }
+
   nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
   nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   nav a.active { color: #0A3D91; }
@@ -39,6 +52,13 @@
   <button type="button" onclick="restartTest()" style="background:#f59e0b; color:#000; border:none; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">↻ Retake Mock Test</button>
 </div>
 
+<div id="leaderboardCard" class="card" style="display:none;">
+  <div class="lb-head">
+    <h3 style="margin:0; font-size:14px; font-weight:900; color:#0A3D91;">🏆 Top Scorers Leaderboard</h3>
+    <span class="lb-badge" id="lbSemTag">SBTE Toppers</span>
+  </div>
+  <div id="leaderboardList"></div>
+</div>
 <div id="quizContainer"></div>
 
 <div style="margin:12px; max-width:600px;" id="submitWrap">
@@ -51,14 +71,15 @@
   <a href="test.html" class="active"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-  <script>
+<script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
 
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 const userSem = (session && session.sem ? session.sem : '1st Sem');
-document.getElementById('testHead').textContent = `${userBranch} • CBT Mock Test`;
-document.getElementById('testSub').textContent = `${userSem} • SBTE Bihar Pattern`;
+const userName = (session && session.name ? session.name : 'You');
+document.getElementById('testHead').textContent = userBranch + ' • CBT Mock Test';
+document.getElementById('testSub').textContent = userSem + ' • SBTE Bihar Pattern';
 
 const QUESTIONS = [
   { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is the value of cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0 },
@@ -86,7 +107,7 @@ function startTimer() {
     secondsLeft--;
     const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
     const s = String(secondsLeft % 60).padStart(2, '0');
-    document.getElementById('timerBox').textContent = `⏱️ ${m}:${s}`;
+    document.getElementById('timerBox').textContent = '⏱️ ' + m + ':' + s;
     if (secondsLeft <= 0) {
       clearInterval(timerInterval);
       submitTest();
@@ -104,21 +125,43 @@ function renderQuiz() {
   const box = document.getElementById('quizContainer');
   box.innerHTML = QUESTIONS.map((item, idx) => {
     const chosen = userAnswers[idx];
-    return `
-      <div class="card">
-        <span class="q-num">Question ${idx + 1} of ${QUESTIONS.length}</span>
-        <p class="q-text">${item.q}</p>
-        ${item.opts.map((opt, oIdx) => {
-          let cls = 'opt-btn';
-          if (!isSubmitted && chosen === oIdx) cls += ' selected';
-          if (isSubmitted) {
-            if (oIdx === item.ans) cls += ' correct';
-            else if (chosen === oIdx && chosen !== item.ans) cls += ' wrong';
-          }
-          return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
-        }).join('')}
-      </div>`;
+    const optsHtml = item.opts.map((opt, oIdx) => {
+      let cls = 'opt-btn';
+      if (!isSubmitted && chosen === oIdx) cls += ' selected';
+      if (isSubmitted) {
+        if (oIdx === item.ans) cls += ' correct';
+        else if (chosen === oIdx && chosen !== item.ans) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ', ' + oIdx + ')">' + String.fromCharCode(65 + oIdx) + '. ' + opt + '</button>';
+    }).join('');
+    return '<div class="card"><span class="q-num">Question ' + (idx + 1) + ' of ' + QUESTIONS.length + '</span><p class="q-text">' + item.q + '</p>' + optsHtml + '</div>';
   }).join('');
+}
+
+function renderLeaderboard(myScore) {
+  document.getElementById('lbSemTag').textContent = userBranch + ' • ' + userSem;
+  const bestPrev = parseInt(localStorage.getItem('bdh_best_score') || '0', 10);
+  const bestScore = Math.max(myScore, isNaN(bestPrev) ? 0 : bestPrev);
+  localStorage.setItem('bdh_best_score', String(bestScore));
+
+  const board = [
+    { name: 'Ankit Kumar', college: 'GP Patna-7', score: 9, isMe: false },
+    { name: 'Priya Kumari', college: 'NGP Patna-13', score: 8, isMe: false },
+    { name: 'Roshan Raj', college: 'GP Gaya', score: 8, isMe: false },
+    { name: 'Saurav Singh', college: 'GP Muzaffarpur', score: 7, isMe: false },
+    { name: userName + ' (You)', college: userBranch + ' • ' + userSem, score: bestScore, isMe: true }
+  ];
+  board.sort((a, b) => b.score - a.score);
+  const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
+
+  document.getElementById('leaderboardList').innerHTML = board.map((st, i) =>
+    '<div class="lb-row ' + (st.isMe ? 'me' : '') + '">' +
+      '<div class="lb-rank">' + medals[i] + '</div>' +
+      '<div class="lb-info"><div class="lb-name">' + st.name + '</div><div class="lb-meta">' + st.college + '</div></div>' +
+      '<div class="lb-score">' + st.score + ' / ' + QUESTIONS.length + '</div>' +
+    '</div>'
+  ).join('');
+  document.getElementById('leaderboardCard').style.display = 'block';
 }
 
 function submitTest() {
@@ -129,9 +172,10 @@ function submitTest() {
     if (userAnswers[idx] === item.ans) score++;
   });
   const pct = Math.round((score / QUESTIONS.length) * 100);
-  document.getElementById('scoreText').textContent = `Score: ${score} / ${QUESTIONS.length} (${pct}%)`;
+  document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + QUESTIONS.length + ' (' + pct + '%)';
   document.getElementById('resultBanner').style.display = 'block';
   document.getElementById('submitWrap').style.display = 'none';
+  renderLeaderboard(score);
   renderQuiz();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -140,6 +184,7 @@ function restartTest() {
   userAnswers = {};
   isSubmitted = false;
   document.getElementById('resultBanner').style.display = 'none';
+  document.getElementById('leaderboardCard').style.display = 'none';
   document.getElementById('submitWrap').style.display = 'block';
   renderQuiz();
   startTimer();
