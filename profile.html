@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR DIPLOMA HUB | Profile</title>
+<title>BIHAR DIPLOMA HUB | Student Profile</title>
 <meta name="description" content="SBTE Bihar Polytechnic Handwritten Notes, 5-Year Solved PYQs, VVI Guess Papers, Live CBT Mock Tests &amp; AI Doubt Solver.">
 <meta property="og:title" content="BIHAR DIPLOMA HUB • SBTE Exam App">
 <meta property="og:description" content="Download Notes, 5-Year PYQs, VVI Guess &amp; Live Mock Tests. Use Code BDH50 for ₹49 Semester Pack!">
@@ -11,66 +11,100 @@
 <meta property="og:url" content="https://dpdns.org">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:88px}
-  .hero{background:linear-gradient(135deg,#0A3D91,#2563eb);color:#fff;margin:14px 12px;padding:18px 16px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .card{background:#fff;margin:12px;border-radius:16px;padding:16px;border:1px solid #e2e8f0}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .btn{border:none;border-radius:11px;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer;color:#fff;text-align:center;text-decoration:none;display:block}
-  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:16px}
-  .mbox{background:#fff;color:#0f172a;width:100%;max-width:400px;border-radius:20px;padding:20px;border:1px solid #e2e8f0;max-height:90vh;overflow-y:auto}
-  .mbox label{display:block;font-size:11px;font-weight:800;color:#334155;margin:10px 0 4px}
-  .mbox input,.mbox select{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600;outline:none}
-  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 0;z-index:40}
-  nav a{text-decoration:none;color:#64748b;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-  nav a.active{color:#0A3D91}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:96px}
+  .wrap{max-width:540px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,#0A3D91 0%,#2563EB 100%);color:#fff;margin:14px 12px;padding:22px 18px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 12px 28px rgba(10,61,145,.22)}
+  .av{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.45);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .card{background:#fff;margin:14px 12px;border-radius:20px;padding:18px;border:1px solid #E2E8F0;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+  .c-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .c-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .btn{border:none;border-radius:13px;padding:13px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
+  .btn:active{transform:scale(.97)}
+  .info-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #F1F5F9;font-size:13px}
+  .info-row:last-child{border-bottom:none;padding-bottom:0}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:16px}
+  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:22px;border:1px solid #E2E8F0;max-height:90vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .mbox label{display:block;font-size:11px;font-weight:800;color:#334155;margin:12px 0 5px;text-transform:uppercase}
+  .mbox input,.mbox select{width:100%;padding:12px 13px;border:1.5px solid #CBD5E1;border-radius:12px;background:#F8FAFC;color:#0F172A;font-size:13px;font-weight:700;outline:none}
+  nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:9px 0;z-index:40}
+  nav a{text-decoration:none;color:#64748B;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav a.active{color:#0A3D91;font-weight:900}
 </style>
 </head>
 <body>
-<div class="hero">
-  <div style="display:flex;align-items:center;gap:12px;min-width:0">
-    <div class="av" id="pAv">S</div>
-    <div style="min-width:0">
-      <div id="pName" style="font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Student</div>
-      <div id="pMeta" style="font-size:12px;opacity:.92">Mechanical • 1st Sem</div>
-      <div id="pExtra" style="font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+<div class="wrap">
+  <div class="hero">
+    <div style="display:flex;align-items:center;gap:14px;min-width:0">
+      <div class="av" id="pAv">S</div>
+      <div style="min-width:0">
+        <div id="pName" style="font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Student</div>
+        <div id="pMeta" style="font-size:12px;font-weight:700;opacity:.95;margin-top:2px">Mechanical • 1st Sem</div>
+        <div id="pExtra" style="font-size:11px;opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      </div>
+    </div>
+    <button type="button" onclick="openEdit()" style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">✎ Edit</button>
+  </div>
+  <div class="card">
+    <div class="c-head">
+      <div class="c-ico" style="background:#EFF6FF;color:#0A3D91">🎓</div>
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#0F172A">Academic Profile &amp; Pass</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600">Your active SBTE Bihar study track</div>
+      </div>
+    </div>
+    <div class="info-row"><span style="color:#64748B;font-weight:600">Selected Branch</span><strong id="vBranch">Mechanical</strong></div>
+    <div class="info-row"><span style="color:#64748B;font-weight:600">Active Semester</span><strong id="vSem">1st Sem</strong></div>
+    <div class="info-row"><span style="color:#64748B;font-weight:600">Batch Access</span><strong id="vPass" style="color:#059669">Free Demo Active</strong></div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0FDF4 100%);border-color:#BBF7D0">
+    <div class="c-head">
+      <div class="c-ico" style="background:#DCFCE7;color:#15803D">🚀</div>
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#0F172A">Share App with College Friends</div>
+        <div style="font-size:11px;color:#475569;font-weight:600">Help classmates get Notes, 5-Year PYQs &amp; ₹49 Offer</div>
+      </div>
+    </div>
+    <div class="row2">
+      <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="shareWA()">💬 WhatsApp</button>
+      <button type="button" class="btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.25)" onclick="shareTG()">✈️ Telegram</button>
+    </div>
+    <button type="button" class="btn" style="background:#0F172A;width:100%;margin-top:10px" onclick="copyAppLink()">📋 Copy App Link &amp; Offer Message</button>
+  </div>
+
+  <div class="card">
+    <div class="c-head">
+      <div class="c-ico" style="background:#EFF6FF;color:#1D4ED8">🎧</div>
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#0F172A">24x7 Help &amp; Student Support</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600">Instant AI Tutor or WhatsApp Chat Support (No Calls)</div>
+      </div>
+    </div>
+    <div class="row2">
+      <a class="btn" style="background:#0A3D91;box-shadow:0 4px 12px rgba(10,61,145,.25)" href="ai-doubt.html">✨ Instant AI Help</a>
+      <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="openHelpWA()">💬 WhatsApp Chat</button>
     </div>
   </div>
-  <button type="button" onclick="openEdit()" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">✎ Edit</button>
-</div>
-<div class="card">
-  <div style="font-size:14px;font-weight:800">🚀 Share App with College Friends</div>
-  <p style="margin:4px 0 0;font-size:12px;color:#475569">Apne college ke WhatsApp aur Telegram group mein share karein aur sabki help karein!</p>
-  <div class="row2">
-    <button type="button" class="btn" style="background:#16a34a" onclick="shareWA()">💬 WhatsApp Share</button>
-    <button type="button" class="btn" style="background:#0284c7" onclick="shareTG()">✈️ Telegram Share</button>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <strong style="font-size:14px;color:#0F172A">ℹ️ Disclaimer &amp; Legal</strong>
+      <a href="privacy.html" style="font-size:12px;font-weight:800;color:#0A3D91;text-decoration:none">Privacy &amp; Terms →</a>
+    </div>
+    <p style="margin:0;font-size:12px;color:#64748B;line-height:1.55">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
   </div>
-  <button type="button" class="btn" style="background:#0f172a;width:100%;margin-top:8px" onclick="copyAppLink()">📋 Copy App Link (Instagram / Bio)</button>
-</div>
-<div class="card">
-  <div style="font-size:14px;font-weight:800">🎧 Help &amp; Student Support</div>
-  <p style="margin:4px 0 0;font-size:12px;color:#475569">Pehle Instant AI Help se turant jawab paayein. Zaroorat ho to WhatsApp par message ya screenshot bhejein (no calls).</p>
-  <div class="row2">
-    <a class="btn" style="background:#0A3D91" href="ai-doubt.html">✨ Instant AI Help</a>
-    <button type="button" class="btn" style="background:#16a34a" onclick="openHelpWA()">💬 WhatsApp Chat</button>
+
+  <div style="margin:14px 12px">
+    <button type="button" class="btn" style="background:#FEF2F2;color:#DC2626;border:1.5px solid #FECACA;width:100%;padding:14px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
   </div>
-</div>
-<div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-    <strong style="font-size:13px">ℹ️ Disclaimer &amp; Legal</strong>
-    <a href="privacy.html" style="font-size:11px;font-weight:700;color:#0A3D91;text-decoration:none">Privacy Policy &amp; Terms →</a>
-  </div>
-  <p style="margin:0;font-size:11px;color:#64748b;line-height:1.5">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
-</div>
-<div style="margin:12px">
-  <button type="button" class="btn" style="background:#dc2626;width:100%;padding:13px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
 </div>
 <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <form class="mbox" onsubmit="saveEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <h3 style="margin:0;font-size:16px;font-weight:800">Edit Student Profile</h3>
-      <button type="button" onclick="closeEdit()" style="width:30px;height:30px;border-radius:50%;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:800;cursor:pointer">✕</button>
+      <h3 style="margin:0;font-size:17px;font-weight:900">Edit Student Profile</h3>
+      <button type="button" onclick="closeEdit()" style="width:32px;height:32px;border-radius:50%;border:1px solid #CBD5E1;background:#F1F5F9;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
     </div>
     <label>Full Name</label>
     <input type="text" id="eName" required placeholder="Enter full name">
@@ -98,8 +132,8 @@
         </select>
       </div>
     </div>
-    <div class="row2" style="margin-top:14px">
-      <button type="button" class="btn" style="background:#e2e8f0;color:#0f172a" onclick="closeEdit()">Cancel</button>
+    <div class="row2" style="margin-top:16px">
+      <button type="button" class="btn" style="background:#E2E8F0;color:#0F172A" onclick="closeEdit()">Cancel</button>
       <button type="submit" class="btn" style="background:#0A3D91">Save Changes</button>
     </div>
   </form>
@@ -117,15 +151,40 @@ const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const SUPPORT_NUM = '916202116296';
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!sess) { location.href = 'index.html'; }
+
+function getPromoMessage() {
+  return (
+    '🎓 BIHAR DIPLOMA HUB (SBTE Bihar)\n' +
+    'Polytechnic छात्रों के लिए Best Exam App!\n\n' +
+    '✅ Handwritten Subject Notes (PDF)\n' +
+    '✅ Last 5-Year SBTE Solved PYQs\n' +
+    '✅ VVI Guess Papers & Model Sets\n' +
+    '✅ Live CBT Mock Tests + Real Rank\n' +
+    '✅ 24x7 AI Doubt Solver (Hindi/English)\n\n' +
+    '🔥 Exam Offer: Full Semester Batch सिर्फ़ ₹49 में!\n' +
+    '🎟️ Coupon Code: BDH50\n\n' +
+    '👇 अभी फ्री Demo Notes खोलें और तैयारी शुरू करें:\n' +
+    APP_URL
+  );
+}
+
 function renderProfile() {
   if (!sess) return;
   const nm = sess.name || 'Student';
+  const br = sess.branch || 'Mechanical';
+  const sm = sess.sem || '1st Sem';
   document.getElementById('pAv').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('pName').textContent = nm;
-  document.getElementById('pMeta').textContent = (sess.branch || 'Mechanical') + ' • ' + (sess.sem || '1st Sem');
+  document.getElementById('pMeta').textContent = br + ' • ' + sm;
   document.getElementById('pExtra').textContent = sess.email || '';
+  document.getElementById('vBranch').textContent = br;
+  document.getElementById('vSem').textContent = sm;
+  const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
+  const isOpen = Array.isArray(bought) && bought.includes(br + '_' + sm);
+  document.getElementById('vPass').textContent = isOpen ? '✅ Full Batch Unlocked' : '🟢 Free Demo Active';
 }
 renderProfile();
+
 function openEdit() {
   document.getElementById('eName').value = sess.name || '';
   document.getElementById('eBranch').value = sess.branch || 'Mechanical';
@@ -133,6 +192,7 @@ function openEdit() {
   document.getElementById('editModal').style.display = 'flex';
 }
 function closeEdit() { document.getElementById('editModal').style.display = 'none'; }
+
 async function saveEdit(e) {
   e.preventDefault();
   sess.name = document.getElementById('eName').value.trim() || sess.name;
@@ -145,33 +205,18 @@ async function saveEdit(e) {
     await fetch(SB_URL + '/rest/v1/rpc/bdh_update_student', {
       method: 'POST',
       headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        p_email: sess.email || '',
-        p_name: sess.name,
-        p_branch: sess.branch,
-        p_sem: sess.sem,
-        p_college: '',
-        p_phone: ''
-      })
+      body: JSON.stringify({ p_email: sess.email || '', p_name: sess.name, p_branch: sess.branch, p_sem: sess.sem, p_college: '', p_phone: '' })
     });
   } catch (err) {}
   closeEdit();
   renderProfile();
 }
+
 function shareWA() {
-  const msg =
-    '🎓 BIHAR DIPLOMA HUB (SBTE Bihar)\n' +
-    'Polytechnic छात्रों के लिए Best Exam App!\n\n' +
-    '✅ Handwritten Subject Notes (PDF)\n' +
-    '✅ Last 5-Year SBTE Solved PYQs\n' +
-    '✅ VVI Guess Papers & Model Sets\n' +
-    '✅ Live CBT Mock Tests + Real Rank\n' +
-    '✅ 24x7 AI Doubt Solver (Hindi/English)\n\n' +
-    '🔥 Exam Offer: Full Semester Batch सिर्फ़ ₹49 में!\n' +
-    '🎟️ Coupon Code: BDH50\n\n' +
-    '👇 अभी फ्री Demo Notes खोलें और तैयारी शुरू करें:\n' +
-    APP_URL;
-  window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
+}
+function shareTG() {
+  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
 }
 function openHelpWA() {
   const who = (sess && sess.name) ? sess.name : 'Student';
@@ -191,14 +236,9 @@ function openHelpWA() {
     'My Option: ';
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
-function shareTG() {
-  const tgText = '🎓 BIHAR DIPLOMA HUB (SBTE Bihar) - Handwritten Notes, 5-Year PYQs, VVI Guess & Live Mock Tests! Use Code BDH50 for ₹49 Batch Offer.';
-  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent(tgText), '_blank', 'noopener');
-}
 function copyAppLink() {
-  const copyMsg = '🎓 BIHAR DIPLOMA HUB (SBTE Bihar) - Notes, 5-Year PYQs & Live Mock Tests (Code BDH50 for ₹49 Offer): ' + APP_URL;
-  if (navigator.clipboard) navigator.clipboard.writeText(copyMsg).then(() => alert('App link & offer message copied!'));
-  else prompt('Copy this link:', copyMsg);
+  if (navigator.clipboard) navigator.clipboard.writeText(getPromoMessage()).then(() => alert('App link & offer message copied!'));
+  else prompt('Copy this message:', getPromoMessage());
 }
 function logoutApp() {
   if (confirm('Logout from your account?')) { localStorage.removeItem('bdh_session'); location.href = 'index.html'; }
