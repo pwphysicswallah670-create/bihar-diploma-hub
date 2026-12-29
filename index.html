@@ -41,6 +41,8 @@
   .msg.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
   .fp-link{display:block;text-align:right;margin-top:8px;font-size:12px;font-weight:800;color:#0A3D91;cursor:pointer;text-decoration:underline}
   .hide{display:none}
+  .legal-foot{background:#f8fafc;border-top:1px solid #e2e8f0;padding:11px 14px;text-align:center;font-size:11px;color:#475569;line-height:1.5}
+  .legal-foot a{color:#0A3D91;font-weight:800;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -130,7 +132,10 @@
     <span class="fp-link" style="text-align:center;margin-top:10px" onclick="setMode('log')">← Back to Student Login</span>
     <div id="fpMsg" class="msg"></div>
   </form>
-  <p style="margin:0 0 14px;text-align:center;font-size:11px;color:#64748b">© 2026 BIHAR DIPLOMA HUB • SBTE Bihar</p>
+  <footer class="legal-foot">
+    <div>© 2026 <strong>BIHAR DIPLOMA HUB</strong> • Legal Name: <strong>MD SHARIB ALI</strong></div>
+    <div style="margin-top:3px"><a href="privacy.html">About Us, Pricing, Terms, Refund &amp; Contact Policy</a></div>
+  </footer>
 </div>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
