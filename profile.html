@@ -7,7 +7,7 @@
 <meta name="description" content="SBTE Bihar Polytechnic Handwritten Notes, 10-Year Solved PYQs, VVI Guess Papers, Live CBT Mock Tests &amp; AI Doubt Solver.">
 <meta property="og:site_name" content="BIHAR DIPLOMA HUB">
 <meta property="og:title" content="BIHAR DIPLOMA HUB • Official SBTE App">
-<meta property="og:description" content="Download Chapter-Wise Notes, 10-Year PYQs, VVI Guess Sets &amp; Live CBT Mock Tests. Use Code BDH50 for ₹49 Semester Pack!">
+<meta property="og:description" content="1st Unit/Paper FREE DEMO in Every Subject! Download Android App or Open Web Portal. Use Code BDH50 for ₹49 Semester Pack!">
 <meta property="og:image" content="https://dpdns.org">
 <meta property="og:url" content="https://dpdns.org">
 <link rel="icon" type="image/png" href="icon.png">
@@ -34,7 +34,7 @@
   nav a.active{color:#0A3D91;font-weight:900}
 </style>
 </head>
- <body>
+<body>
 <div class="wrap">
   <div class="hero">
     <div style="display:flex;align-items:center;gap:14px;min-width:0">
@@ -65,14 +65,14 @@
       <div class="c-ico" style="background:#DCFCE7;color:#15803D">🚀</div>
       <div>
         <div style="font-size:15px;font-weight:900;color:#0F172A">Share App with College Friends</div>
-        <div style="font-size:11px;color:#475569;font-weight:600">Help classmates get Notes, 10-Year PYQs &amp; ₹49 Offer</div>
+        <div style="font-size:11px;color:#475569;font-weight:600">Direct APK Download + Web Link + ₹49 Offer</div>
       </div>
     </div>
     <div class="row2">
       <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="shareWA()">💬 WhatsApp</button>
       <button type="button" class="btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.25)" onclick="shareTG()">✈️ Telegram</button>
     </div>
-    <button type="button" class="btn" style="background:#0F172A;width:100%;margin-top:10px" onclick="copyAppLink()">📋 Copy App Link &amp; Offer Message</button>
+    <button type="button" class="btn" style="background:#0F172A;width:100%;margin-top:10px" onclick="copyAppLink()">📋 Copy APK + Web Link Message</button>
   </div>
 
   <div class="card">
@@ -101,7 +101,7 @@
     <button type="button" class="btn" style="background:#FEF2F2;color:#DC2626;border:1.5px solid #FECACA;width:100%;padding:14px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
   </div>
 </div>
-  <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
+<div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <form class="mbox" onsubmit="saveEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <h3 style="margin:0;font-size:17px;font-weight:900">Edit Student Profile</h3>
@@ -147,6 +147,7 @@
 </nav>
 <script>
 const APP_URL = 'https://' + ['bihardiplomahubportal', 'dpdns', 'org'].join('.') + '/';
+const APK_URL = APP_URL + encodeURIComponent('BIHAR DIPLOMA HUB .apk');
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const SUPPORT_NUM = '916202116296';
@@ -155,16 +156,19 @@ if (!sess) { location.href = 'index.html'; }
 
 function getPromoMessage() {
   return (
-    '🎓 *BIHAR DIPLOMA HUB — Official SBTE App Live!* 🚀\n\n' +
-    'बिहार पॉलिटेक्निक (SBTE) के सभी सेमेस्टर और ब्रांच (CSE, Mechanical, Civil, Electrical, Electronics) के छात्रों के लिए एक ही ऐप में पूरी तैयारी:\n\n' +
-    '✅ *Chapter-Wise Handwritten Notes* (1st Unit Free Demo)\n' +
-    '✅ *Last 10-Year PYQs & Solved Answers* (2017–2026)\n' +
-    '✅ *Exam Special VVI Guess Papers* (20-20 Qs Sets)\n' +
-    '✅ *Live 15-Min CBT Mock Test* + *Real Students Leaderboard*\n' +
-    '✅ *24×7 AI Doubt Solver* (Hindi/English)\n\n' +
-    '🔥 *LAUNCH OFFER:* पूरे सेमेस्टर का Master Batch मात्र *₹49* में अनलॉक करें!\n' +
-    '🎟️ Promo Code: *BDH50* (Flat ₹50 OFF)\n\n' +
-    '👇 *अभी ऐप खोलें और Free Demo चेक करें:*\n' +
+    '🎓 *BIHAR DIPLOMA HUB — Official SBTE EdTech App!* 🚀\n\n' +
+    'अब बिहार पॉलिटेक्निक (SBTE) के सभी सेमेस्टर (1st से 6th Sem) और ब्रांच *(CSE, Mechanical, Civil, Electrical, Electronics)* की पूरी तैयारी एक ही ऐप में:\n\n' +
+    '📚 *Chapter-Wise Handwritten Notes* — *(1st Unit FREE DEMO)*\n' +
+    '📑 *10-Year PYQs & Solved Papers (2017–2026)* — *(1st Paper FREE DEMO)*\n' +
+    '⭐ *VVI Guess Papers (20-20 Qs Sets)* — *(1st Set FREE DEMO)*\n' +
+    '⏱️ *Live 15-Min CBT Mock Test* — *(Unlimited FREE + Real Rank)*\n' +
+    '🤖 *24×7 AI Doubt Solver* — *(Hindi & English में तुरंत हल)*\n\n' +
+    '🔥 *SPECIAL LAUNCH OFFER:*\n' +
+    'पूरे सेमेस्टर का Master Batch अनलॉक करें सिर्फ़ *₹49* में!\n' +
+    '🎟️ Apply Promo Code: *BDH50* (Flat ₹50 OFF)\n\n' +
+    '📲 *Direct Android App (.apk) Download:*\n' +
+    APK_URL + '\n\n' +
+    '🌐 *Open Directly in Chrome (Web Portal):*\n' +
     APP_URL
   );
 }
@@ -217,7 +221,7 @@ function shareWA() {
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
 }
 function shareTG() {
-  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
+  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APK_URL) + '&text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
 }
 function openHelpWA() {
   const who = (sess && sess.name) ? sess.name : 'Student';
@@ -238,7 +242,7 @@ function openHelpWA() {
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function copyAppLink() {
-  if (navigator.clipboard) navigator.clipboard.writeText(getPromoMessage()).then(() => alert('App link & offer message copied!'));
+  if (navigator.clipboard) navigator.clipboard.writeText(getPromoMessage()).then(() => alert('APK + Web Link message copied!'));
   else prompt('Copy this message:', getPromoMessage());
 }
 function logoutApp() {
