@@ -49,7 +49,7 @@
     <p id="lockMsg" style="color:#dc2626; font-size:12px; font-weight:700; margin:10px 0 0;"></p>
   </div>
 </div>
-<div id="adminBody" class="hidden">
+ <div id="adminBody" class="hidden">
   <div class="admin-top">
     <div class="top-flex">
       <div>
@@ -74,6 +74,7 @@
     <div class="a-tab" id="tabMock" onclick="switchAdminTab('mock')">📝 Mock Qs</div>
     <div class="a-tab" id="tabPay" onclick="switchAdminTab('pay')">💰 Payments</div>
   </div>
+
   <div id="secMaterials">
     <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
       <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
@@ -208,17 +209,25 @@
     </div>
   </div>
   <div id="secPayments" class="hidden">
+    <div class="card-box" style="background:#eff6ff; border-color:#bfdbfe;">
+      <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#0A3D91;">🔑 Student Password Lookup &amp; Reset</h3>
+      <div style="display:flex; gap:8px;">
+        <input type="email" id="stuSearchEmail" class="inp" placeholder="Student ka email dalein...">
+        <button type="button" onclick="findStudentAccount()" style="background:#0A3D91; color:#fff; border:none; padding:0 16px; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;">Search</button>
+      </div>
+      <div id="stuResetBox" style="margin-top:8px;"></div>
+    </div>
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="margin:0; font-size:15px; font-weight:800;">💰 Student Payments &amp; 12-Digit UTR</h3>
+        <h3 style="margin:0; font-size:15px; font-weight:800;">💰 Live Payments &amp; 12-Digit UTR</h3>
         <button type="button" onclick="loadPayments()" style="background:#dcfce7; color:#15803d; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
       </div>
-      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Apne PhonePe / Paytm bank statement ke UTR se milan karein:</p>
+      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Apne PhonePe / Paytm history ke UTR se milan karein. Fake UTR dikhe toh Block dabayein:</p>
       <div id="paymentList"></div>
     </div>
   </div>
-</div>
-<script src="js/data.js?v=200"></script>
+ </div>
+ <script src="js/data.js?v=200"></script>
 <script>
 const SECRET_ADMIN_PIN = 'BDH@8242';
 const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
@@ -395,11 +404,11 @@ async function loadCloudItems() {
       document.getElementById('mqOptC').value = '';
       document.getElementById('mqOptD').value = '';
       document.getElementById('mqSol').value = '';
-      alert('✅ Question Added to Mock Test Bank!');
+      alert('Question Added to Mock Test Bank!');
       loadMockQuestions();
     } else { alert('Error: ' + await res.text()); }
   } catch (err) { alert('Network Error'); }
-  btn.disabled = false; btn.textContent = '➕ Save Question Live';
+  btn.disabled = false; btn.textContent = '+ Save Question Live';
 }
 
 async function bulkUploadMockQ() {
@@ -424,7 +433,7 @@ async function bulkUploadMockQ() {
       });
     }
   });
-  if (!rows.length) { alert('Format galat hai! Har line mein | lagakar likhein.'); return; }
+  if (!rows.length) { alert('Format error! Use | separator.'); return; }
   const btn = document.getElementById('bulkBtn');
   btn.disabled = true; btn.textContent = 'Uploading ' + rows.length + ' Questions...';
   try {
@@ -435,11 +444,11 @@ async function bulkUploadMockQ() {
     });
     if (res.ok) {
       document.getElementById('bulkMockInp').value = '';
-      alert('✅ ' + rows.length + ' Questions Uploaded Successfully!');
+      alert(rows.length + ' Questions Uploaded Successfully!');
       loadMockQuestions();
     } else { alert('Error: ' + await res.text()); }
   } catch (e) { alert('Upload failed'); }
-  btn.disabled = false; btn.textContent = '🚀 Upload All Bulk Questions';
+  btn.disabled = false; btn.textContent = 'Upload All Bulk Questions';
 }
 
 async function deleteMockQ(id) {
@@ -453,7 +462,7 @@ async function deleteMockQ(id) {
 
 async function loadMockQuestions() {
   const box = document.getElementById('mockQList');
-  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading questions...</p>';
+  box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:12px;">Loading questions...</p>';
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?select=*&order=id.desc&limit=50', {
       headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
@@ -464,22 +473,84 @@ async function loadMockQuestions() {
     document.getElementById('mockCount').textContent = arr.length;
     box.innerHTML = arr.length ? arr.map(q =>
       '<div class="item-row">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
           '<span class="tag-badge">' + q.branch + ' • ' + q.sem + ' • ' + q.subject + '</span>' +
           '<button type="button" class="btn-del" onclick="deleteMockQ(' + q.id + ')">Delete</button>' +
         '</div>' +
-        '<div style="font-size:13px; font-weight:800; margin:6px 0 4px;">' + q.question + '</div>' +
-        '<div style="font-size:11px; color:#059669; font-weight:700;">Ans: ' + (labels[q.correct_idx] || 'A') + '</div>' +
+        '<div style="font-size:13px;font-weight:800;margin:6px 0 4px;">' + q.question + '</div>' +
+        '<div style="font-size:11px;color:#059669;font-weight:700;">Ans: ' + (labels[q.correct_idx] || 'A') + '</div>' +
       '</div>'
-    ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:12px 0;">Abhi koi question add nahi hua hai.</p>';
-  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Error loading questions.</p>'; }
+    ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:12px 0;">No questions added yet.</p>';
+  } catch (e) { box.innerHTML = '<p style="text-align:center;color:#dc2626;font-size:12px;">Error loading questions.</p>'; }
+}
+ async function findStudentAccount() {
+  const em = (document.getElementById('stuSearchEmail').value || '').trim().toLowerCase();
+  const box = document.getElementById('stuResetBox');
+  if (!em) return;
+  box.innerHTML = '<div style="font-size:12px;color:#64748b;">Searching...</div>';
+  try {
+    const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(em) + '&select=*', {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    });
+    const rows = await r.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      const u = rows[0];
+      box.innerHTML = '<div class="item-row" style="background:#fff;">' +
+        '<div style="font-size:13px;font-weight:800;">' + (u.name || 'Student') + ' (' + (u.branch || '') + ' • ' + (u.sem || '') + ')</div>' +
+        '<div style="font-size:11px;color:#475569;margin:3px 0 8px;">Email: ' + u.email + '</div>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<input type="text" id="newStuPass" class="inp" placeholder="New password (min 4 chars)">' +
+          '<button type="button" onclick="resetStudentPass(\'' + u.email + '\')" style="background:#059669;color:#fff;border:none;padding:0 14px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;">Reset</button>' +
+        '</div>' +
+      '</div>';
+    } else {
+      box.innerHTML = '<div style="font-size:12px;color:#dc2626;font-weight:700;">Student not found in cloud database.</div>';
+    }
+  } catch (e) { box.innerHTML = '<div style="font-size:12px;color:#dc2626;">Search error.</div>'; }
+}
+
+async function resetStudentPass(email) {
+  const np = (document.getElementById('newStuPass').value || '').trim();
+  if (np.length < 4) { alert('Enter at least 4 characters.'); return; }
+  const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email), {
+    method: 'PATCH',
+    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pass: np })
+  });
+  if (r.ok) alert('Password updated! New password: ' + np);
+  else alert('Could not update password.');
+}
+
+async function revokeFakePayment(payId, email, courseKey) {
+  if (!confirm('Block this Fake UTR and lock student batch?')) return;
+  try {
+    await fetch(ADMIN_SB_URL + '/rest/v1/student_payments?id=eq.' + payId, {
+      method: 'DELETE',
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    });
+    const accRes = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email) + '&select=purchased_sems', {
+      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    });
+    const accRows = await accRes.json();
+    if (Array.isArray(accRows) && accRows.length > 0) {
+      const oldList = Array.isArray(accRows[0].purchased_sems) ? accRows[0].purchased_sems : [];
+      const updated = oldList.filter(k => k !== courseKey);
+      await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email), {
+        method: 'PATCH',
+        headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ purchased_sems: updated })
+      });
+    }
+    alert('Fake UTR Blocked & Student Batch Locked!');
+    loadPayments();
+  } catch (e) { alert('Error blocking payment.'); }
 }
 
 async function loadPayments() {
   const box = document.getElementById('paymentList');
-  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading payment records...</p>';
+  box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:12px;">Loading payment records...</p>';
   try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/purchases?select=*&order=created_at.desc', {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/student_payments?select=*&order=id.desc', {
       headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
     });
     const rows = await res.json();
@@ -487,16 +558,16 @@ async function loadPayments() {
       document.getElementById('totalPayments').textContent = rows.length + ' Sales';
       box.innerHTML = rows.length ? rows.map(p =>
         '<div class="item-row">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-            '<span class="pay-badge">' + (p.amount || '₹49') + ' • ' + p.branch + ' (' + p.sem + ')</span>' +
-            '<span style="font-size:11px; font-weight:800; color:#0A3D91;">UTR: ' + p.utr + '</span>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+            '<span class="pay-badge">Rs.' + (p.amount || '49') + ' • ' + (p.course_key || '') + '</span>' +
+            '<button type="button" class="btn-del" onclick="revokeFakePayment(' + p.id + ',\'' + p.email + '\',\'' + (p.course_key || '') + '\')">Block Fake</button>' +
           '</div>' +
-          '<div style="font-size:14px; font-weight:800; margin:6px 0 2px;">' + (p.student_name || 'Student') + '</div>' +
-          '<div style="font-size:11px; color:#64748b;">' + p.email + '</div>' +
+          '<div style="font-size:13px;font-weight:900;color:#0A3D91;margin:6px 0 2px;">UTR: ' + p.utr + '</div>' +
+          '<div style="font-size:11px;color:#64748b;">' + p.email + '</div>' +
         '</div>'
-      ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No batch purchases recorded yet.</p>';
+      ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:14px 0;">No batch purchases recorded yet.</p>';
     }
-  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load payments.</p>'; }
+  } catch (e) { box.innerHTML = '<p style="text-align:center;color:#dc2626;font-size:12px;">Could not load payments.</p>'; }
 }
 </script>
 </body>
