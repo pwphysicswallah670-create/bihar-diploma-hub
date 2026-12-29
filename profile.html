@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Profile</title>
+<meta name="description" content="SBTE Bihar Polytechnic Handwritten Notes, 5-Year Solved PYQs, VVI Guess Papers, Live CBT Mock Tests &amp; AI Doubt Solver.">
+<meta property="og:title" content="BIHAR DIPLOMA HUB • SBTE Exam App">
+<meta property="og:description" content="Download Notes, 5-Year PYQs, VVI Guess &amp; Live Mock Tests. Use Code BDH50 for ₹49 Semester Pack!">
+<meta property="og:image" content="https://dpdns.org">
+<meta property="og:url" content="https://bihardiplomahubportal.dpdns.org/">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
@@ -61,7 +66,7 @@
 <div style="margin:12px">
   <button type="button" class="btn" style="background:#dc2626;width:100%;padding:13px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
 </div>
- <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
+<div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <form class="mbox" onsubmit="saveEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <h3 style="margin:0;font-size:16px;font-weight:800">Edit Student Profile</h3>
@@ -154,22 +159,41 @@ async function saveEdit(e) {
   renderProfile();
 }
 function shareWA() {
-  const msg = 'SBTE Bihar Polytechnic Notes, 5-Year PYQs, VVI Guess & AI Doubt Solver: ' + APP_URL;
+  const msg =
+    '🎓 BIHAR DIPLOMA HUB (SBTE Bihar)\n' +
+    'Polytechnic छात्रों के लिए Best Exam App!\n\n' +
+    '✅ Handwritten Subject Notes (PDF)\n' +
+    '✅ Last 5-Year SBTE Solved PYQs\n' +
+    '✅ VVI Guess Papers & Model Sets\n' +
+    '✅ Live CBT Mock Tests + Real Rank\n' +
+    '✅ 24x7 AI Doubt Solver (Hindi/English)\n\n' +
+    '🔥 Exam Offer: Full Semester Batch सिर्फ़ ₹49 में!\n' +
+    '🎟️ Coupon Code: BDH50\n\n' +
+    '👇 अभी फ्री Demo Notes खोलें और तैयारी शुरू करें:\n' +
+    APP_URL;
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function openHelpWA() {
   const who = (sess && sess.name) ? sess.name : 'Student';
+  const em = (sess && sess.email) ? sess.email : '';
   const br = (sess && sess.branch) ? sess.branch : 'Diploma';
   const sm = (sess && sess.sem) ? sess.sem : '';
-  const msg = 'Hello BDH Support (Only Chat), Name: ' + who + ' | ' + br + ' ' + sm + ' | Issue (1=Payment/UTR, 2=PDF/Demo, 3=Coupon): ';
+  const msg =
+    'Hello BDH Support (Only Chat) 👋\n' +
+    '• Name: ' + who + '\n' +
+    '• Email: ' + em + '\n' +
+    '• Branch & Sem: ' + br + ' (' + sm + ')\n' +
+    '• Option (1=Payment/UTR, 2=Demo/PDF, 3=Coupon, 4=Password): ';
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function shareTG() {
-  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent('BIHAR DIPLOMA HUB - Notes, PYQs & AI Tutor'), '_blank', 'noopener');
+  const tgText = '🎓 BIHAR DIPLOMA HUB (SBTE Bihar) - Handwritten Notes, 5-Year PYQs, VVI Guess & Live Mock Tests! Use Code BDH50 for ₹49 Batch Offer.';
+  window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent(tgText), '_blank', 'noopener');
 }
 function copyAppLink() {
-  if (navigator.clipboard) navigator.clipboard.writeText(APP_URL).then(() => alert('App link copied!'));
-  else prompt('Copy this link:', APP_URL);
+  const copyMsg = '🎓 BIHAR DIPLOMA HUB (SBTE Bihar) - Notes, 5-Year PYQs & Live Mock Tests (Code BDH50 for ₹49 Offer): ' + APP_URL;
+  if (navigator.clipboard) navigator.clipboard.writeText(copyMsg).then(() => alert('App link & offer message copied!'));
+  else prompt('Copy this link:', copyMsg);
 }
 function logoutApp() {
   if (confirm('Logout from your account?')) { localStorage.removeItem('bdh_session'); location.href = 'index.html'; }
