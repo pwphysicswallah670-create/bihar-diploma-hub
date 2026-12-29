@@ -1,94 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BIHAR DIPLOMA HUB | Study Vault</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: #f3f5f9; color: #0f172a; padding-bottom: 84px; -webkit-user-select: none; user-select: none; }
+  @media print { body { display: none !important; } }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1e3a8a 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; }
+  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .crumb-bar { margin: 12px 12px 10px; padding: 9px 12px; background: #e2e8f0; border-radius: 10px; font-size: 12px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; align-items: center; }
+  .folder-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 14px 16px; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 2px 5px rgba(15,23,42,0.03); }
+  .folder-card:active { background: #eff6ff; border-color: #2563eb; transform: scale(0.99); }
+  .f-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .f-icon { width: 40px; height: 40px; border-radius: 11px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.35; }
+  .f-sub { margin: 2px 0 0; font-size: 11px; color: #64748b; font-weight: 600; }
+  .paper-card { background: #ffffff; margin: 10px 12px; border-radius: 14px; padding: 15px; border: 1px solid #e2e8f0; }
+  .free-pill { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .paid-pill { background: #f59e0b; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-open { flex: 1; background: #0A3D91; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-lock { flex: 1; background: #d97706; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-sv { background: #eff6ff; color: #0A3D91; border: 1.5px solid #bfdbfe; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .reader-overlay { display: none; position: fixed; inset: 0; background: #0f172a; z-index: 200; flex-direction: column; }
+  .reader-head { background: #0f172a; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1e293b; overflow: hidden; }
+  .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+  .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
+  nav a { text-decoration: none; color: #64748b; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav a.active { color: #0A3D91; }
+</style>
+</head>
+<body oncontextmenu="return false;">
+<div class="top-bar">
+  <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
+  <div>
+    <h1 id="mTitle" style="margin:0; font-size:16px; font-weight:800;">Study Vault</h1>
+    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#dbeafe;">In-App Protected Reader</p>
+  </div>
+</div>
+<div class="crumb-bar">
+  <span id="crumbText">Select Subject</span>
+  <span id="resetLink" style="color:#0A3D91; cursor:pointer; display:none;" onclick="resetAll()">All Subjects</span>
+</div>
+<div id="mList"></div>
+<div class="reader-overlay" id="readerModal">
+  <div class="reader-head">
+    <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading Document</div>
+    <button type="button" onclick="closeReader()" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+  </div>
+  <div class="reader-frame-wrap">
+    <div class="popout-blocker" title="Protected View"></div>
+    <iframe id="readerFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+  </div>
+</div>
+<nav>
+  <a href="home.html" class="active"><span>🏠</span>Home</a>
+  <a href="courses.html"><span>🎓</span>Courses</a>
+  <a href="test.html"><span>📝</span>Tests</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+<script src="js/data.js?v=220"></script>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
-if (!sess) { location.href = 'index.html'; }
-const params = new URLSearchParams(location.search);
+if (!sess) window.location.href = 'index.html';
+
+const params = new URLSearchParams(window.location.search);
 const sem = params.get('sem') || (sess && sess.sem) || '1st Sem';
-const cat = params.get('cat') || '';
+const cat = params.get('cat') || 'Notes';
 const q = (params.get('q') || '').trim().toLowerCase();
 const onlySaved = params.get('saved') === '1';
 const branch = (sess && sess.branch) || 'Mechanical';
-document.getElementById('mTitle').textContent = onlySaved ? 'Saved Notes' : (q ? 'Search: ' + q : sem + (cat ? ' • ' + cat : ''));
-document.getElementById('mSub').textContent = branch + ' • 1st File FREE DEMO • Rest PAID';
+
+const SUBJECTS_DB = {
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
+  'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
+  'Mechanical_4th Sem': ['Measurements & Metrology', 'Strength of Materials', 'Thermal Engg. - II', 'Theory of Machines & Mechanisms', 'Tool Engineering'],
+  'Mechanical_5th Sem': ['Advanced Manufacturing Processes', 'Theory of Machines & Design', 'Automobile Engineering', 'Power Plant Engineering', 'Industrial Automation & Robotics'],
+  'Mechanical_6th Sem': ['Entrepreneurship & Start-ups', 'Production & Operations Management', 'Refrigeration & Air Conditioning', 'Maintenance & Safety Engg.'],
+  'Civil_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
+  'Civil_3rd Sem': ['Building Construction & Materials', 'Basic Surveying', 'Mechanics of Materials', 'Concrete Technology', 'Geotechnical Engineering'],
+  'CSE_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of IT & Computer System', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'CSE_3rd Sem': ['Discrete Mathematics', 'Computer Programming through C', 'Digital Electronics & Microprocessor', 'Computer Organization & Architecture', 'Web Technology'],
+  'Electrical_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electrical_3rd Sem': ['Introduction to Electric Power Generation', 'Electrical Circuits', 'Electrical & Electronic Measurements', 'Electric Motors & Transformers', 'Fundamentals of Basic Electronics'],
+  'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
+  'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
+};
+
+const CHAPTER_MAP = {
+  'Basic Engg. Mathematics': ['Unit-1: Trigonometry & Complex Numbers', 'Unit-2: Differential Calculus', 'Unit-3: Integral Calculus', 'Unit-4: Coordinate Geometry (2D)', 'Unit-5: Vector Algebra & Determinants'],
+  'Applied Chemistry - A': ['Unit-1: Atomic Structure & Chemical Bonding', 'Unit-2: Water Treatment & Hardness', 'Unit-3: Engineering Materials (Polymers & Alloys)', 'Unit-4: Chemistry of Fuels & Lubricants', 'Unit-5: Electrochemistry & Corrosion'],
+  'Introduction to Artificial Intelligence': ['Unit-1: Fundamentals of AI & Intelligent Agents', 'Unit-2: Problem Solving & Search Algorithms', 'Unit-3: Knowledge Representation & Reasoning', 'Unit-4: Basics of Machine Learning', 'Unit-5: Real-World AI Applications & Ethics'],
+  'Communication Skills (English)': ['Unit-1: Basics of Technical Communication', 'Unit-2: Reading Comprehension & Vocabulary', 'Unit-3: Professional Writing (Letters, Emails, Reports)', 'Unit-4: Listening & Speaking Skills', 'Unit-5: Soft Skills & Personality Development'],
+  'Engineering Drawing': ['Unit-1: Drawing Instruments, Lines & Lettering', 'Unit-2: Engineering Curves & Scales', 'Unit-3: Orthographic Projections', 'Unit-4: Isometric Projections', 'Unit-5: Freehand Sketching & CAD Basics'],
+  'Environmental Education & Sustainable Dev.': ['Unit-1: Ecosystem & Biodiversity', 'Unit-2: Air, Water & Soil Pollution Control', 'Unit-3: Renewable Energy Resources', 'Unit-4: Solid Waste Management', 'Unit-5: Sustainable Development & Environmental Laws']
+};
+  let selectedSubject = null;
+let cloudRows = [];
+let currentItems = [];
 
 function getArr(k) {
   try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; }
   catch (e) { return []; }
 }
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-let loadedRows = [];
 
-function isUnlocked(item, idx) {
+function getSubjectsList() {
+  const cleanSem = sem === 'All' ? '1st Sem' : sem;
+  const key = `${branch}_${cleanSem}`;
+  if (SUBJECTS_DB[key]) return SUBJECTS_DB[key];
+  if (SUBJECTS_DB[`Mechanical_${cleanSem}`]) return SUBJECTS_DB[`Mechanical_${cleanSem}`];
+  return SUBJECTS_DB['Mechanical_1st Sem'];
+}
+
+function toEmbedUrl(raw) {
+  let u = (raw || '').trim();
+  if (!u || u === '#') return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  const gHost = ['drive', 'google', 'com'].join('.');
+  const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (u.includes(gHost) && gMatch) {
+    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
+  }
+  return u;
+}
+
+function openInAppDoc(idx) {
+  const item = currentItems[idx];
+  if (!item) return;
+  const cleanSem = sem === 'All' ? '1st Sem' : sem;
   const bought = getArr('bdh_purchased_sems');
-  return idx === 0 || bought.includes(branch + '_' + (item.semester || sem));
+  const isUnlocked = !item.isPaid || bought.includes(`${branch}_${cleanSem}`);
+
+  if (!isUnlocked) {
+    alert(`Yeh Paid content hai. Courses tab mein BDH50 code se ₹49 mein poora ${cleanSem} batch unlock karein.`);
+    window.location.href = 'courses.html';
+    return;
+  }
+  if (!item.url || item.url === '#') {
+    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is topic ko padh sakte hain.');
+    return;
+  }
+  localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: cleanSem }));
+  document.getElementById('readerTitle').textContent = item.title;
+  document.getElementById('readerFrame').src = toEmbedUrl(item.url);
+  document.getElementById('readerModal').style.display = 'flex';
+}
+
+function closeReader() {
+  document.getElementById('readerFrame').src = '';
+  document.getElementById('readerModal').style.display = 'none';
 }
 
 function toggleSave(idx) {
-  const item = loadedRows[idx];
+  const item = currentItems[idx];
   if (!item) return;
   let saved = getArr('bdh_saved');
-  const exists = saved.some(x => x.title === item.title && x.file_url === item.file_url);
-  if (exists) saved = saved.filter(x => !(x.title === item.title && x.file_url === item.file_url));
-  else saved.push({ title: item.title, category: item.category || cat || 'Notes', semester: item.semester || sem, file_url: item.file_url });
+  const exists = saved.some(x => x.title === item.title);
+  if (exists) saved = saved.filter(x => x.title !== item.title);
+  else saved.push({ title: item.title, category: cat, semester: sem, file_url: item.url });
   localStorage.setItem('bdh_saved', JSON.stringify(saved));
-  renderList(onlySaved ? saved : loadedRows);
+  renderFilesList(currentItems);
 }
 
-function openItem(idx) {
-  const item = loadedRows[idx];
-  if (!item) return;
-  if (!isUnlocked(item, idx)) {
-    alert('Yeh Paid content hai. Courses tab mein BDH50 code se ₹49 mein poora batch unlock karein.');
-    location.href = 'courses.html';
-    return;
-  }
-  localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: item.semester || sem }));
-  const raw = String(item.file_url || item.url || '').trim();
-  if (!raw) { alert('File link abhi upload nahi hua hai.'); return; }
-  document.getElementById('vName').textContent = item.title || 'Document';
-  document.getElementById('vFrame').src = raw;
-  document.getElementById('pdfViewer').style.display = 'flex';
-}
-function closeViewer() { document.getElementById('vFrame').src = ''; document.getElementById('pdfViewer').style.display = 'none'; }
+function resetAll() { selectedSubject = null; renderView(); }
 
-function renderList(rows) {
-  loadedRows = rows;
+function goBackStep() {
+  if (selectedSubject && !onlySaved && !q) { selectedSubject = null; renderView(); }
+  else { window.location.href = 'home.html'; }
+}
+
+function openSubject(sub) { selectedSubject = sub; renderView(); }
+  function renderFilesList(items) {
+  currentItems = items;
   const box = document.getElementById('mList');
   const saved = getArr('bdh_saved');
-  if (!rows.length) {
-    box.innerHTML = '<div class="card"><div style="font-size:13px;color:#475569">Abhi koi file nahi mili. Admin panel se upload hone par yahan turant dikhegi.</div></div>';
+  const bought = getArr('bdh_purchased_sems');
+  const cleanSem = sem === 'All' ? '1st Sem' : sem;
+
+  if (!items.length) {
+    box.innerHTML = `<div class="paper-card" style="text-align:center; padding:22px 14px;"><div style="font-size:26px; margin-bottom:6px;">📂</div><div style="font-size:14px; font-weight:800;">No Files Found</div><p style="font-size:12px; color:#64748b; margin:4px 0 0;">Admin se upload karte hi yahan show hone lagega.</p></div>`;
     return;
   }
-  box.innerHTML = rows.map((r, i) => {
-    const isSv = saved.some(x => x.title === r.title && x.file_url === r.file_url);
-    const unlocked = isUnlocked(r, i);
-    const badgeCls = i === 0 ? 'demo' : (unlocked ? 'open' : 'paid');
-    const badgeTxt = i === 0 ? '● FREE DEMO' : (unlocked ? 'UNLOCKED' : '🔒 PAID');
-    const btnTxt = unlocked ? 'Open' : '🔒 Unlock';
-    const btnCls = unlocked ? 'btn' : 'btn unlock';
-    return '<div class="card ' + (unlocked ? '' : 'locked') + '"><div style="min-width:0"><span class="tag ' + badgeCls + '">' + badgeTxt + '</span><div style="font-size:14px;font-weight:700;word-wrap:break-word">' + esc(r.title) + '</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="btn sv" onclick="toggleSave(' + i + ')">' + (isSv ? '🔖' : '☆') + '</button><button type="button" class="' + btnCls + '" onclick="openItem(' + i + ')">' + btnTxt + '</button></div></div>';
+
+  box.innerHTML = items.map((m, i) => {
+    const isSv = saved.some(x => x.title === m.title);
+    const isUnlocked = !m.isPaid || bought.includes(`${branch}_${cleanSem}`);
+    return `
+      <div class="paper-card">
+        <div style="font-size:15px; font-weight:800; color:#0f172a;">${esc(m.title)}${m.isPaid ? '<span class="paid-pill">BATCH ONLY</span>' : '<span class="free-pill">FREE DEMO</span>'}</div>
+        <div style="font-size:12px; color:#64748b; margin-top:4px;">${esc(m.subInfo || (cat + ' • In-App Protected Reader'))}</div>
+        <div class="btn-row">
+          <button type="button" class="btn-sv" onclick="toggleSave(${i})">${isSv ? '🔖' : '☆'}</button>
+          ${isUnlocked
+            ? `<button type="button" class="btn-open" onclick="openInAppDoc(${i})">📖 Read ${cat} Inside App</button>`
+            : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch (₹49) to Read →</button>`}
+        </div>
+      </div>`;
   }).join('');
 }
 
-async function loadMaterials() {
-  if (onlySaved) { renderList(getArr('bdh_saved')); return; }
-  try {
-    const r = await fetch(SB_URL + '/rest/v1/materials?order=created_at.desc&limit=200', { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
-    const all = await r.json();
-    const filtered = (Array.isArray(all) ? all : []).filter(x => {
-      if (String(x.category || '').toUpperCase() === 'NOTICE') return false;
-      if (q) return String(x.title || '').toLowerCase().includes(q) || String(x.subject || '').toLowerCase().includes(q);
-      const okSem = !x.semester || x.semester === sem;
-      const okCat = !cat || !x.category || String(x.category).toLowerCase() === cat.toLowerCase();
-      return okSem && okCat;
+function renderView() {
+  const box = document.getElementById('mList');
+  const crumb = document.getElementById('crumbText');
+  const resetBtn = document.getElementById('resetLink');
+  const cleanSem = sem === 'All' ? '1st Sem' : sem;
+
+  if (onlySaved) {
+    document.getElementById('mTitle').textContent = 'Saved Notes';
+    document.getElementById('mSub').textContent = `${branch} • Bookmarked Vault`;
+    crumb.textContent = 'Saved Study Materials';
+    resetBtn.style.display = 'none';
+    const sv = getArr('bdh_saved').map(x => ({ title: x.title, url: x.file_url || x.link || '', isPaid: false, subInfo: x.semester || cleanSem }));
+    renderFilesList(sv);
+    return;
+  }
+
+  if (q) {
+    document.getElementById('mTitle').textContent = `Search: ${q}`;
+    document.getElementById('mSub').textContent = `${branch} • All Subjects`;
+    crumb.textContent = `Search Results for "${q}"`;
+    resetBtn.style.display = 'none';
+    const matched = cloudRows.filter(r => {
+      const t = (r.title || '').toLowerCase();
+      return String(r.category || '').toUpperCase() !== 'NOTICE' && t.includes(q);
+    }).map((r, idx) => {
+      const rawT = r.title || '';
+      const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
+      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: r.link || r.file_url || '', isPaid: isPaid, subInfo: `${r.category || 'Notes'} • ${r.sem || cleanSem}` };
     });
-    renderList(filtered);
-  } catch (e) {
-    renderList([]);
+    renderFilesList(matched);
+    return;
+  }
+
+  document.getElementById('mTitle').textContent = `${cleanSem} • ${cat} Vault`;
+  document.getElementById('mSub').textContent = `${branch} Engineering • In-App Reader`;
+
+  if (!selectedSubject) {
+    crumb.textContent = `${cat} → Select Subject`;
+    resetBtn.style.display = 'none';
+    const fSub = cat === 'VVI' ? 'VVI Guess Papers & Model Sets' : 'Chapter-Wise Handwritten Notes';
+    box.innerHTML = getSubjectsList().map(s => {
+      const safeS = s.replace(/'/g, "\\'");
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div><h3 class="f-title">${s}</h3><p class="f-sub">${fSub} • 1st File Free</p></div></div><span style="font-weight:800; color:#64748b;">→</span></div>`;
+    }).join('');
+    return;
+  }
+
+  crumb.textContent = `${selectedSubject} (${cat})`;
+  resetBtn.style.display = 'inline';
+
+  const subKey = selectedSubject.toLowerCase().split(' ')[0];
+  const matchedCloud = cloudRows.filter(r => {
+    const t = (r.title || '').toLowerCase();
+    const c = (r.category || '').toLowerCase();
+    return c === cat.toLowerCase() && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(branch.toLowerCase()));
+  });
+
+  if (matchedCloud.length > 0) {
+    const items = matchedCloud.map((m, idx) => {
+      const rawT = m.title || '';
+      const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
+      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${cat} • ${selectedSubject}` };
+    });
+    renderFilesList(items);
+  } else {
+    let defaultItems = [];
+    if (cat === 'VVI') {
+      defaultItems = [
+        { title: `${selectedSubject} — VVI Guess Paper Set-1 (2026 Exam)`, url: '#', isPaid: false, subInfo: `${cat} • ${selectedSubject}` },
+        { title: `${selectedSubject} — VVI Guess Paper Set-2 (Most Important)`, url: '#', isPaid: true, subInfo: `${cat} • ${selectedSubject}` },
+        { title: `${selectedSubject} — SBTE Model Paper with Answer Key`, url: '#', isPaid: true, subInfo: `${cat} • ${selectedSubject}` },
+        { title: `${selectedSubject} — Important Numerical & Formula Sheet`, url: '#', isPaid: true, subInfo: `${cat} • ${selectedSubject}` }
+      ];
+    } else {
+      const units = CHAPTER_MAP[selectedSubject] || ['Unit-1: Complete Handwritten Notes', 'Unit-2: Complete Handwritten Notes', 'Unit-3: Complete Handwritten Notes', 'Unit-4: Complete Handwritten Notes', 'Unit-5: Complete Handwritten Notes'];
+      defaultItems = units.map((u, idx) => ({
+        title: `${u} (Handwritten Notes)`,
+        url: '#',
+        isPaid: idx > 0,
+        subInfo: `Notes • ${selectedSubject}`
+      }));
+    }
+    renderFilesList(defaultItems);
   }
 }
-loadMaterials();
+
+async function fetchMaterialsCloud() {
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    const data = await res.json();
+    if (Array.isArray(data)) {
+      cloudRows = data;
+      localStorage.setItem('bdh_materials_cache', JSON.stringify(data));
+    }
+  } catch (e) {
+    try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
+  }
+  renderView();
+}
+
+fetchMaterialsCloud();
 </script>
 <script src="js/cloud-sync.js?v=2"></script>
 <script src="js/ai-helper.js?v=220"></script>
