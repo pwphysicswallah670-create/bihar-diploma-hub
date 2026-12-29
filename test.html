@@ -7,36 +7,53 @@
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #F4F6FB; color: #0F172A; padding-bottom: 92px; }
-  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1E3A8A 100%); color: #fff; padding: 15px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(10,61,145,0.2); }
-  .timer-pill { background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 10px; }
-  .card { background: #ffffff; margin: 12px auto; border-radius: 18px; padding: 16px; border: 1px solid #E2E8F0; box-shadow: 0 4px 14px rgba(15,23,42,0.04); max-width: 600px; width: calc(100% - 24px); }
-  .sel-sub { width: 100%; padding: 11px 12px; border: 1.5px solid #CBD5E1; border-radius: 11px; font-size: 13px; font-weight: 700; background: #F8FAFC; color: #0F172A; margin-top: 6px; outline: none; }
-  .q-num { display: inline-block; background: #EFF6FF; color: #0A3D91; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; }
-  .q-text { margin: 0 0 12px; font-size: 15px; font-weight: 800; line-height: 1.45; }
-  .opt-btn { display: block; width: 100%; text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 12px 13px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #1E293B; cursor: pointer; }
-  .opt-btn.selected { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
-  .opt-btn.correct { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
-  .opt-btn.wrong { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
-  .sol-box { background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 11px 13px; margin-top: 8px; font-size: 12px; color: #78350F; line-height: 1.5; }
-  .btn-submit { width: 100%; background: linear-gradient(135deg, #059669, #10B981); color: #fff; border: none; padding: 14px; border-radius: 13px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(5,150,105,0.28); }
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
-  .st-box { background: rgba(255,255,255,0.12); border-radius: 11px; padding: 9px; }
-  .rev-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
-  .r-tab { padding: 9px 6px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #475569; font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; }
+  body { margin: 0; background: #F1F5F9; color: #0F172A; padding-bottom: 96px; }
+  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1D4ED8 100%); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 45; box-shadow: 0 4px 18px rgba(10,61,145,0.22); }
+  .timer-pill { background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 900; padding: 7px 12px; border-radius: 11px; border: 1px solid #FDE68A; box-shadow: 0 2px 8px rgba(0,0,0,0.12); white-space: nowrap; }
+  .card { background: #FFFFFF; margin: 12px auto; border-radius: 20px; padding: 16px; border: 1px solid #E2E8F0; box-shadow: 0 6px 20px rgba(15,23,42,0.04); max-width: 600px; width: calc(100% - 24px); }
+  .sel-sub { width: 100%; padding: 12px 13px; border: 1.5px solid #CBD5E1; border-radius: 12px; font-size: 13px; font-weight: 800; background: #F8FAFC; color: #0F172A; margin-top: 8px; outline: none; }
+  .cbt-hud { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F1F5F9; }
+  .hud-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 6px; }
+  .hud-bar { width: 100%; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .hud-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #059669, #10B981); border-radius: 999px; transition: width 0.3s ease; }
+  .palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 11px; }
+  .pal-btn { height: 30px; border-radius: 8px; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #475569; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .pal-btn.ans { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
+  .pal-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .pal-btn.bad { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .q-num { display: inline-flex; align-items: center; gap: 5px; background: #EFF6FF; color: #0A3D91; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 8px; border: 1px solid #BFDBFE; }
+  .q-marks { font-size: 10.5px; font-weight: 800; color: #059669; background: #ECFDF5; padding: 3px 8px; border-radius: 6px; }
+  .q-text { margin: 0 0 14px; font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.5; }
+  .opt-btn { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 11px 13px; margin-bottom: 9px; font-size: 13.5px; font-weight: 700; color: #1E293B; cursor: pointer; transition: all 0.14s; }
+  .opt-btn:active { transform: scale(0.99); }
+  .opt-tag { width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #475569; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .opt-btn.selected { background: #EFF6FF; border-color: #2563EB; color: #1E3A8A; box-shadow: 0 3px 10px rgba(37,99,235,0.10); }
+  .opt-btn.selected .opt-tag { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+  .opt-btn.correct { background: #ECFDF5; border-color: #16A34A; color: #14532D; }
+  .opt-btn.correct .opt-tag { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+  .opt-btn.wrong { background: #FEF2F2; border-color: #DC2626; color: #7F1D1D; }
+  .opt-btn.wrong .opt-tag { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .sol-box { background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border: 1.5px solid #FCD34D; border-radius: 14px; padding: 12px 14px; margin-top: 10px; font-size: 12.5px; color: #78350F; line-height: 1.55; }
+  .sol-head { font-weight: 900; color: #92400E; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+  .btn-submit { width: 100%; background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: #fff; border: none; padding: 15px; border-radius: 15px; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(5,150,105,0.28); }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin: 14px 0; }
+  .st-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); border-radius: 13px; padding: 10px 6px; }
+  .rev-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .r-tab { padding: 10px 6px; border-radius: 11px; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #475569; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; }
   .r-tab.active { background: #0A3D91; border-color: #0A3D91; color: #fff; }
   .lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .lb-badge { background: #FEF3C7; color: #92400E; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
-  .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 11px; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 7px; font-size: 12px; }
+  .lb-badge { background: #FEF3C7; color: #92400E; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 999px; border: 1px solid #FDE68A; }
+  .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 8px; font-size: 12px; }
   .lb-row.me { background: #EFF6FF; border: 1.5px solid #2563EB; }
-  .lb-rank { width: 28px; font-weight: 900; color: #0A3D91; font-size: 13px; }
+  .lb-rank { width: 30px; font-weight: 900; color: #0A3D91; font-size: 14px; }
   .lb-info { flex: 1; overflow: hidden; padding-right: 8px; }
   .lb-name { font-weight: 800; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-meta { font-size: 10px; color: #64748B; font-weight: 600; }
-  .lb-score { background: #0A3D91; color: #fff; font-weight: 900; font-size: 11px; padding: 4px 9px; border-radius: 8px; flex-shrink: 0; }
+  .lb-meta { font-size: 10.5px; color: #64748B; font-weight: 600; margin-top: 2px; }
+  .lb-score { background: #0A3D91; color: #fff; font-weight: 900; font-size: 11.5px; padding: 5px 10px; border-radius: 9px; flex-shrink: 0; }
   .lb-row.me .lb-score { background: #059669; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 40; }
-  nav a { text-decoration: none; color: #64748B; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; padding: 8px 0 9px; z-index: 40; }
+  nav a { text-decoration: none; color: #64748B; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
   nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
@@ -44,50 +61,60 @@
 <div class="top-bar">
   <div>
     <h1 style="margin:0; font-size:16px; font-weight:900;" id="testHead">SBTE CBT Mock Test</h1>
-    <p style="margin:2px 0 0; font-size:11px; opacity:0.9;" id="testSub">15 Questions • 15 Minutes</p>
+    <p style="margin:2px 0 0; font-size:11px; color:#DBEAFE; font-weight:600;" id="testSub">15 Questions • 15 Minutes</p>
   </div>
   <div class="timer-pill" id="timerBox">⏱️ 15:00</div>
 </div>
- <div class="card" id="filterCard">
+
+<div class="card" id="filterCard">
   <div style="display:flex; justify-content:space-between; align-items:center;">
-    <span style="font-size:11px; font-weight:800; color:#0A3D91; text-transform:uppercase;">📚 Select Subject Test</span>
-    <span id="qCountBadge" style="font-size:11px; font-weight:800; color:#059669;">15 Qs Ready</span>
+    <span style="font-size:11px; font-weight:900; color:#0A3D91; text-transform:uppercase; letter-spacing:0.3px;">📚 Select Subject Test</span>
+    <span id="qCountBadge" style="font-size:11px; font-weight:900; color:#059669; background:#ECFDF5; padding:3px 9px; border-radius:999px;">15 Qs Ready</span>
   </div>
   <select id="subSelect" class="sel-sub" onchange="loadTestQuestions()"></select>
+  <div class="cbt-hud">
+    <div class="hud-top">
+      <span id="ansProgressTxt">Answered: 0 / 15</span>
+      <span id="hudStatusTxt" style="color:#0A3D91;">Tap number to jump</span>
+    </div>
+    <div class="hud-bar"><div class="hud-fill" id="ansProgressBar"></div></div>
+    <div class="palette-grid" id="qPalette"></div>
+  </div>
 </div>
 
-<div id="resultBanner" class="card" style="display:none; background:linear-gradient(135deg,#0F172A,#1E3A8A); color:#fff; text-align:center;">
-  <div style="font-size:11px; font-weight:800; color:#FBBF24;">CBT MOCK TEST COMPLETED</div>
-  <h2 id="scoreText" style="margin:6px 0 2px; font-size:24px; font-weight:900;">0 / 15</h2>
+<div id="resultBanner" class="card" style="display:none; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%); color:#fff; text-align:center; border:none;">
+  <div style="display:inline-block; background:rgba(251,191,36,0.18); border:1px solid rgba(251,191,36,0.4); color:#FBBF24; font-size:10.5px; font-weight:900; padding:4px 11px; border-radius:999px; letter-spacing:0.4px;">🎯 CBT EXAM SCORECARD</div>
+  <h2 id="scoreText" style="margin:8px 0 2px; font-size:28px; font-weight:900;">Score: 0 / 15</h2>
+  <div id="perfRemark" style="font-size:12px; color:#DBEAFE; font-weight:600;">Review solutions below to boost accuracy</div>
   <div class="stat-row">
-    <div class="st-box"><div style="font-size:10px; color:#CBD5E1;">CORRECT</div><div id="resRight" style="font-size:15px; font-weight:900; color:#4ADE80;">0</div></div>
-    <div class="st-box"><div style="font-size:10px; color:#CBD5E1;">WRONG</div><div id="resWrong" style="font-size:15px; font-weight:900; color:#F87171;">0</div></div>
-    <div class="st-box"><div style="font-size:10px; color:#CBD5E1;">ACCURACY</div><div id="resAcc" style="font-size:15px; font-weight:900; color:#FBBF24;">0%</div></div>
+    <div class="st-box"><div style="font-size:10px; color:#CBD5E1; font-weight:700;">CORRECT</div><div id="resRight" style="font-size:16px; font-weight:900; color:#4ADE80; margin-top:2px;">0 ✅</div></div>
+    <div class="st-box"><div style="font-size:10px; color:#CBD5E1; font-weight:700;">WRONG</div><div id="resWrong" style="font-size:16px; font-weight:900; color:#F87171; margin-top:2px;">0 ❌</div></div>
+    <div class="st-box"><div style="font-size:10px; color:#CBD5E1; font-weight:700;">ACCURACY</div><div id="resAcc" style="font-size:16px; font-weight:900; color:#FBBF24; margin-top:2px;">0%</div></div>
   </div>
-  <button type="button" onclick="loadTestQuestions()" style="background:#F59E0B; color:#000; border:none; padding:11px 18px; border-radius:11px; font-size:13px; font-weight:900; cursor:pointer; width:100%;">↻ Attempt New Set (15 Reshuffled Qs)</button>
+  <button type="button" onclick="loadTestQuestions()" style="background:linear-gradient(90deg,#F59E0B,#FBBF24); color:#0F172A; border:none; padding:13px 18px; border-radius:13px; font-size:13.5px; font-weight:900; cursor:pointer; width:100%; box-shadow:0 6px 16px rgba(245,158,11,0.35);">🚀 Start Next Practice Set →</button>
 </div>
 
 <div id="leaderboardCard" class="card" style="display:none;">
   <div class="lb-head">
-    <h3 style="margin:0; font-size:14px; font-weight:900; color:#0A3D91;">🏆 Real Students Leaderboard</h3>
+    <h3 style="margin:0; font-size:14.5px; font-weight:900; color:#0A3D91;">🏆 Real Students Leaderboard</h3>
     <span class="lb-badge" id="lbSemTag">Live Rank</span>
   </div>
   <div id="leaderboardList"></div>
 </div>
 
-<div id="reviewFilterCard" class="card" style="display:none; padding:12px 14px;">
-  <div style="font-size:11px; font-weight:800; color:#475569; text-transform:uppercase;">🔍 Solution &amp; Answer Analysis</div>
+<div id="reviewFilterCard" class="card" style="display:none; padding:14px;">
+  <div style="font-size:11px; font-weight:900; color:#334155; text-transform:uppercase; letter-spacing:0.3px;">🔍 Solution &amp; Correction Analysis</div>
   <div class="rev-tabs">
     <button type="button" class="r-tab active" id="rfAll" onclick="setReviewFilter('all')">All (15)</button>
     <button type="button" class="r-tab" id="rfWrong" onclick="setReviewFilter('wrong')">❌ Wrong Only</button>
-    <button type="button" class="r-tab" id="rfRight" onclick="setReviewFilter('right')">✅ Correct Only</button>
+    <button type="button" class="r-tab" id="rfRight" onclick="setReviewFilter('right')">✅ Right Only</button>
   </div>
 </div>
 
 <div id="quizContainer"></div>
 
-<div style="margin:12px auto; max-width:600px; width:calc(100% - 24px);" id="submitWrap">
-  <button type="button" class="btn-submit" onclick="submitTest()">✅ Submit Mock Test &amp; View Solutions</button>
+<div style="margin:14px auto; max-width:600px; width:calc(100% - 24px);" id="submitWrap">
+  <button type="button" class="btn-submit" onclick="submitTest()">✅ Submit CBT Test &amp; View Solutions</button>
 </div>
 
 <nav>
@@ -96,7 +123,7 @@
   <a href="test.html" class="active"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
- <script src="js/data.js?v=220"></script>
+<script src="js/data.js?v=270"></script>
 <script>
 const SB_ID = 'farwkvotkhoahkwuqpeg';
 const SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_ID)) ? SUPABASE_URL : ('https://' + SB_ID + '.supabase.co');
@@ -119,24 +146,23 @@ const SUBJECT_MAP = {
 };
 
 const FALLBACK_QS = [
-  { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0, sol: 'Using sin²θ + cos²θ = 1, cos θ = √(1 - 9/25) = 4/5.' },
-  { q: 'Which chemical bond is formed by complete transfer of electrons?', opts: ['Covalent bond', 'Ionic bond', 'Metallic bond', 'Hydrogen bond'], ans: 1, sol: 'Ionic (electrovalent) bond forms when one atom transfers valence electrons completely to another.' },
-  { q: 'What is the SI unit of Dynamic Viscosity?', opts: ['Pa·s (N·s/m²)', 'm²/s', 'J/s', 'W/m²'], ans: 0, sol: 'Dynamic viscosity = shear stress / velocity gradient, SI unit is Pascal-second (Pa·s).' },
+  { q: 'If sin θ = 3/5 and θ is in the first quadrant, what is cos θ?', opts: ['4/5', '3/4', '5/4', '1/5'], ans: 0, sol: 'Using sin²θ + cos²θ = 1, cos θ = √(1 - 9/25) = √(16/25) = 4/5.' },
+  { q: 'Which chemical bond is formed by complete transfer of electrons?', opts: ['Covalent bond', 'Ionic bond', 'Metallic bond', 'Hydrogen bond'], ans: 1, sol: 'Ionic (electrovalent) bond forms when one atom transfers valence electrons completely to another atom.' },
+  { q: 'What is the SI unit of Dynamic Viscosity?', opts: ['Pa·s (N·s/m²)', 'm²/s', 'J/s', 'W/m²'], ans: 0, sol: 'Dynamic viscosity = shear stress / velocity gradient, whose SI unit is Pascal-second (Pa·s).' },
   { q: 'In Engineering Drawing, which line represents hidden edges?', opts: ['Continuous thick', 'Dashed medium', 'Chain thin', 'Wavy line'], ans: 1, sol: 'Hidden outlines and internal edges are always drawn using dashed medium lines.' },
   { q: 'Which of the following is a supervised machine learning task?', opts: ['Image Classification', 'K-Means Clustering', 'Apriori Rule', 'Random Noise'], ans: 0, sol: 'Image classification uses labeled training data, making it supervised learning.' },
   { q: 'What is the derivative of sin(2x) with respect to x?', opts: ['cos(2x)', '2 cos(2x)', '-2 cos(2x)', '2 sin(2x)'], ans: 1, sol: 'By chain rule, d/dx[sin(2x)] = cos(2x) · d/dx(2x) = 2 cos(2x).' },
-  { q: 'Which gas is the primary cause of Greenhouse Effect?', opts: ['Oxygen', 'Nitrogen', 'Carbon Dioxide (CO₂)', 'Argon'], ans: 2, sol: 'Carbon Dioxide (CO₂) traps infrared radiation in Earth atmosphere.' },
-  { q: 'According to Ohm’s Law, at constant temperature, current (I) is proportional to:', opts: ['Resistance', 'Voltage (Potential Difference)', 'Resistivity', 'Conductance'], ans: 1, sol: 'Ohm’s Law states V = I·R, so current I is directly proportional to voltage V.' },
-  { q: 'Which crystal structure has the highest Atomic Packing Factor (0.74)?', opts: ['Simple Cubic', 'Body-Centered Cubic', 'Face-Centered Cubic (FCC)', 'Amorphous'], ans: 2, sol: 'FCC and HCP structures have the maximum packing efficiency of 74% (0.74).' },
-  { q: 'In formal email writing, what does "CC" stand for?', opts: ['Carbon Copy', 'Central Control', 'Content Check', 'Client Copy'], ans: 0, sol: 'CC stands for Carbon Copy, used to send a copy of email to secondary recipients.' },
-  { q: 'What is the pH value of pure neutral water at 25°C?', opts: ['0', '7', '14', '5.5'], ans: 1, sol: 'Pure water has equal H+ and OH- ion concentrations, giving a neutral pH of 7.' },
+  { q: 'Which gas is the primary cause of Greenhouse Effect?', opts: ['Oxygen', 'Nitrogen', 'Carbon Dioxide (CO₂)', 'Argon'], ans: 2, sol: 'Carbon Dioxide (CO₂) traps outgoing infrared heat radiation in Earth atmosphere.' },
+  { q: 'According to Ohm’s Law, at constant temperature, current (I) is proportional to:', opts: ['Resistance', 'Voltage (Potential Difference)', 'Resistivity', 'Conductance'], ans: 1, sol: 'Ohm’s Law states V = I·R, so at constant R, current I is directly proportional to voltage V.' },
+  { q: 'Which crystal structure has the highest Atomic Packing Factor (0.74)?', opts: ['Simple Cubic', 'Body-Centered Cubic', 'Face-Centered Cubic (FCC)', 'Amorphous'], ans: 2, sol: 'FCC and HCP structures have the maximum atomic packing efficiency of 74% (0.74).' },
+  { q: 'In formal email writing, what does "CC" stand for?', opts: ['Carbon Copy', 'Central Control', 'Content Check', 'Client Copy'], ans: 0, sol: 'CC stands for Carbon Copy, used to send a copy of an email to secondary recipients.' },
+  { q: 'What is the pH value of pure neutral water at 25°C?', opts: ['0', '7', '14', '5.5'], ans: 1, sol: 'Pure neutral water has equal H+ and OH- ion concentrations, giving a pH of 7.' },
   { q: 'What is the angle between two isometric axes in Isometric Projection?', opts: ['90°', '60°', '120°', '45°'], ans: 2, sol: 'The three isometric axes are equally inclined at 120° to each other.' },
-  { q: 'Which data structure works on LIFO (Last In First Out) principle?', opts: ['Queue', 'Stack', 'Array', 'Linked List'], ans: 1, sol: 'Stack follows Last In First Out (LIFO), where push and pop happen at the top.' },
+  { q: 'Which data structure works on LIFO (Last In First Out) principle?', opts: ['Queue', 'Stack', 'Array', 'Linked List'], ans: 1, sol: 'Stack follows Last In First Out (LIFO), where insertion and deletion happen at the top.' },
   { q: 'What is the value of log₁₀(1000)?', opts: ['2', '3', '10', '100'], ans: 1, sol: 'Since 10³ = 1000, log₁₀(1000) = 3.' },
-  { q: 'Which renewable energy source uses photovoltaic cells?', opts: ['Wind Energy', 'Solar Energy', 'Geothermal Energy', 'Tidal Energy'], ans: 1, sol: 'Photovoltaic (PV) solar panels convert sunlight directly into electrical energy.' }
+  { q: 'Which renewable energy source uses photovoltaic cells?', opts: ['Wind Energy', 'Solar Energy', 'Geothermal Energy', 'Tidal Energy'], ans: 1, sol: 'Photovoltaic (PV) solar panels convert sunlight directly into DC electrical energy.' }
 ];
-
-(function initSubjects() {
+ (function initSubjects() {
   const list = SUBJECT_MAP[userBranch + '_' + userSem] || SUBJECT_MAP['DEFAULT'];
   let html = '<option value="ALL">🌟 All Subjects (Full Mock • 15 Qs)</option>';
   list.forEach(s => { html += '<option value="' + s + '">📘 ' + s + '</option>'; });
@@ -174,7 +200,36 @@ function startTimer() {
     }
   }, 1000);
 }
- async function loadTestQuestions() {
+
+function updatePalette() {
+  const total = activeQuestions.length || 15;
+  const ansCount = Object.keys(userAnswers).length;
+  document.getElementById('ansProgressTxt').textContent = 'Answered: ' + ansCount + ' / ' + total;
+  document.getElementById('ansProgressBar').style.width = Math.round((ansCount / total) * 100) + '%';
+  document.getElementById('hudStatusTxt').textContent = isSubmitted ? 'Exam Submitted' : 'Tap number to jump';
+
+  const palBox = document.getElementById('qPalette');
+  palBox.innerHTML = activeQuestions.map((item, idx) => {
+    let cls = 'pal-btn';
+    const chosen = userAnswers[idx];
+    if (!isSubmitted && chosen !== undefined) cls += ' ans';
+    if (isSubmitted) {
+      if (chosen === item.ans) cls += ' ok';
+      else if (chosen !== undefined) cls += ' bad';
+    }
+    return '<button type="button" class="' + cls + '" onclick="jumpToQ(' + idx + ')">' + (idx + 1) + '</button>';
+  }).join('');
+}
+
+function jumpToQ(idx) {
+  if (isSubmitted && reviewFilter !== 'all') {
+    setReviewFilter('all');
+  }
+  const el = document.getElementById('qCard_' + idx);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function loadTestQuestions() {
   userAnswers = {};
   isSubmitted = false;
   reviewFilter = 'all';
@@ -182,7 +237,7 @@ function startTimer() {
   document.getElementById('leaderboardCard').style.display = 'none';
   document.getElementById('reviewFilterCard').style.display = 'none';
   document.getElementById('submitWrap').style.display = 'block';
-  document.getElementById('quizContainer').innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:13px;">Loading 15 reshuffled questions...</div>';
+  document.getElementById('quizContainer').innerHTML = '<div class="card" style="text-align:center;color:#64748B;font-size:13px;">Preparing fresh practice set...</div>';
 
   const chosenSub = document.getElementById('subSelect').value;
   let pool = [];
@@ -204,6 +259,7 @@ function startTimer() {
   if (!pool.length) pool = FALLBACK_QS;
   activeQuestions = shuffleArray(pool).slice(0, 15);
   document.getElementById('qCountBadge').textContent = activeQuestions.length + ' Qs Ready';
+  updatePalette();
   renderQuiz();
   startTimer();
 }
@@ -211,10 +267,10 @@ function startTimer() {
 function selectOption(qIdx, optIdx) {
   if (isSubmitted) return;
   userAnswers[qIdx] = optIdx;
+  updatePalette();
   renderQuiz();
 }
-
-function setReviewFilter(mode) {
+ function setReviewFilter(mode) {
   reviewFilter = mode;
   document.getElementById('rfAll').classList.toggle('active', mode === 'all');
   document.getElementById('rfWrong').classList.toggle('active', mode === 'wrong');
@@ -238,10 +294,26 @@ function renderQuiz() {
         if (oIdx === item.ans) cls += ' correct';
         else if (chosen === oIdx && chosen !== item.ans) cls += ' wrong';
       }
-      return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ', ' + oIdx + ')">' + String.fromCharCode(65 + oIdx) + '. ' + opt + '</button>';
+      const letter = String.fromCharCode(65 + oIdx);
+      return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ', ' + oIdx + ')"><span class="opt-tag">' + letter + '</span><span style="flex:1">' + opt + '</span></button>';
     }).join('');
-    const solHtml = isSubmitted ? ('<div class="sol-box"><b>💡 Solution:</b> ' + item.sol + '</div>') : '';
-    return '<div class="card"><span class="q-num">Question ' + (idx + 1) + ' of ' + activeQuestions.length + '</span><p class="q-text">' + item.q + '</p>' + optsHtml + solHtml + '</div>';
+
+    let statusPill = '<span class="q-marks">+1 Mark</span>';
+    if (isSubmitted) {
+      if (chosen === undefined) statusPill = '<span class="q-marks" style="background:#F1F5F9;color:#64748B;">Skipped</span>';
+      else if (isCorrect) statusPill = '<span class="q-marks" style="background:#DCFCE7;color:#15803D;">✅ Correct (+1)</span>';
+      else statusPill = '<span class="q-marks" style="background:#FEE2E2;color:#DC2626;">❌ Wrong (0)</span>';
+    }
+
+    const correctAnsText = String.fromCharCode(65 + item.ans) + '. ' + item.opts[item.ans];
+    const solHtml = isSubmitted ? (
+      '<div class="sol-box">' +
+        '<div class="sol-head">💡 Concept &amp; Correction • Correct: ' + correctAnsText + '</div>' +
+        '<div>' + item.sol + '</div>' +
+      '</div>'
+    ) : '';
+
+    return '<div class="card" id="qCard_' + idx + '"><div class="q-head"><span class="q-num">Question ' + (idx + 1) + ' of ' + activeQuestions.length + '</span>' + statusPill + '</div><p class="q-text">' + item.q + '</p>' + optsHtml + solHtml + '</div>';
   }).join('');
   box.innerHTML = cards || '<div class="card" style="text-align:center;color:#64748B;font-size:13px;">No questions in this filter.</div>';
 }
@@ -306,23 +378,25 @@ function submitTest() {
   const acc = total > 0 ? Math.round((score / total) * 100) : 0;
 
   document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + total;
+  document.getElementById('perfRemark').textContent = acc >= 75 ? '🌟 Outstanding! Top SBTE Exam Readiness' : (acc >= 45 ? '👍 Good Attempt! Review wrong answers below' : '📖 Keep Practicing! Check solutions & concepts below');
   document.getElementById('resRight').textContent = score + ' ✅';
   document.getElementById('resWrong').textContent = wrong + ' ❌';
   document.getElementById('resAcc').textContent = acc + '%';
   document.getElementById('rfAll').textContent = 'All (' + total + ')';
-  document.getElementById('rfWrong').textContent = '❌ Wrong (' + (total - score) + ')';
+  document.getElementById('rfWrong').textContent = '❌ Wrong (' + wrong + ')';
   document.getElementById('rfRight').textContent = '✅ Right (' + score + ')';
-
   document.getElementById('resultBanner').style.display = 'block';
   document.getElementById('reviewFilterCard').style.display = 'block';
   document.getElementById('submitWrap').style.display = 'none';
-
+  updatePalette();
   renderQuiz();
-  saveAndLoadLeaderboard(score, total, acc);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  saveAndLoadLeaderboard(score, total, acc);
 }
 
 loadTestQuestions();
 </script>
+<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
