@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:148px}
+  body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:96px}
   .wrap{max-width:560px;margin:0 auto}
   .topbar{background:linear-gradient(135deg,#0A3D91 0%,#1D4ED8 100%);color:#fff;padding:15px 16px;position:sticky;top:0;z-index:45;box-shadow:0 6px 20px rgba(10,61,145,.22)}
   .top-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -53,8 +53,6 @@
   .btn{border:none;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0A3D91 0%,#2563EB 100%);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(37,99,235,.28)}
   .btn.ok{background:linear-gradient(135deg,#059669,#10B981)}
   .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;box-shadow:none}
-  .sticky-buy{position:fixed;bottom:58px;left:0;right:0;background:#0F172A;color:#fff;padding:10px 14px;z-index:42;border-top:1px solid #334155;box-shadow:0 -6px 20px rgba(15,23,42,.18)}
-  .sb-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
   .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:18px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.25);max-height:92vh;overflow-y:auto}
   .qr-wrap{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:15px;padding:13px;text-align:center;margin:10px 0}
@@ -66,7 +64,7 @@
   nav a.active{color:#1D4ED8;font-weight:900}
 </style>
 </head>
-<body>
+ <body>
 <header class="topbar">
   <div class="top-in">
     <div>
@@ -120,16 +118,6 @@
   <div id="courseList"></div>
 </div>
 
-<div class="sticky-buy" id="stickyBar">
-  <div class="sb-in">
-    <div>
-      <div style="font-size:11px;color:#93C5FD;font-weight:700">Apply Code: <b style="color:#FBBF24">BDH50</b></div>
-      <div style="font-size:15px;font-weight:900">Sirf ₹49 <span style="font-size:11px;color:#94A3B8;text-decoration:line-through">₹499</span></div>
-    </div>
-    <button type="button" class="btn" style="padding:10px 18px" onclick="openPay()">Buy Now →</button>
-  </div>
-</div>
-
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
   <form class="mbox" onsubmit="submitUtr(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -164,7 +152,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script>
+  <script>
 const UPI_ID = '6202116296@nyes';
 const PAYEE_NAME = 'Md Sharib Ali';
 const BATCH_INFO = {
@@ -208,17 +196,14 @@ function renderMyBatch() {
   const key = branch + '_' + userSem;
   const isOpen = getBought().includes(key);
   const topBtn = document.getElementById('topCtaBtn');
-  const sticky = document.getElementById('stickyBar');
   if (isOpen) {
     topBtn.textContent = '✅ Full Batch Unlocked • Open Folders →';
     topBtn.className = 'hero-cta ok';
     topBtn.onclick = openSem;
-    sticky.style.display = 'none';
   } else {
     topBtn.textContent = '🔓 Unlock ' + userSem + ' Batch (Sirf ₹49) →';
     topBtn.className = 'hero-cta';
     topBtn.onclick = openPay;
-    sticky.style.display = 'block';
   }
   document.getElementById('courseList').innerHTML =
     '<article class="batch ' + (isOpen ? 'open' : '') + '">' +
