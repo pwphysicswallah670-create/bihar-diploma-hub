@@ -7,7 +7,7 @@
 <meta name="description" content="SBTE Bihar Polytechnic Handwritten Notes, 10-Year Solved PYQs, VVI Guess Papers, Live CBT Mock Tests &amp; AI Doubt Solver.">
 <meta property="og:site_name" content="BIHAR DIPLOMA HUB">
 <meta property="og:title" content="BIHAR DIPLOMA HUB • Official SBTE App">
-<meta property="og:description" content="1st Unit/Paper FREE DEMO in Every Subject! Download Android App or Open Web Portal. Use Code BDH50 for ₹49 Semester Pack!">
+<meta property="og:description" content="1st Chapter/Paper FREE DEMO in Every Subject! Download Android App or Open Web Portal. Use Code BDH50 for ₹49 Semester Pack!">
 <meta property="og:image" content="https://dpdns.org">
 <meta property="og:url" content="https://bihardiplomahubportal.dpdns.org/">
 <link rel="icon" type="image/png" href="icon.png">
@@ -20,7 +20,8 @@
   .card{background:#fff;margin:14px 12px;border-radius:20px;padding:18px;border:1px solid #E2E8F0;box-shadow:0 6px 18px rgba(15,23,42,.04)}
   .c-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .c-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .offer-strip{background:#ECFDF5;border:1.5px dashed #10B981;border-radius:12px;padding:9px 12px;margin:8px 0 12px;font-size:12px;font-weight:800;color:#065F46;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .btn{border:none;border-radius:13px;padding:13px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
   .btn:active{transform:scale(.97)}
   .info-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #F1F5F9;font-size:13px}
@@ -47,6 +48,7 @@
     </div>
     <button type="button" onclick="openEdit()" style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">✎ Edit</button>
   </div>
+
   <div class="card">
     <div class="c-head">
       <div class="c-ico" style="background:#EFF6FF;color:#0A3D91">🎓</div>
@@ -60,19 +62,23 @@
     <div class="info-row"><span style="color:#64748B;font-weight:600">Batch Access</span><strong id="vPass" style="color:#059669">Free Demo Active</strong></div>
   </div>
 
-  <div class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0FDF4 100%);border-color:#BBF7D0">
+  <div class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0FDF4 100%);border:1.5px solid #86EFAC">
     <div class="c-head">
       <div class="c-ico" style="background:#DCFCE7;color:#15803D">🚀</div>
       <div>
         <div style="font-size:15px;font-weight:900;color:#0F172A">Share App with College Friends</div>
-        <div style="font-size:11px;color:#475569;font-weight:600">Direct APK Download + Web Link + ₹49 Offer</div>
+        <div style="font-size:11px;color:#475569;font-weight:600">1-Click Invite • Direct APK + Web Portal Link</div>
       </div>
+    </div>
+    <div class="offer-strip">
+      <span>🔥 <s style="color:#64748B">₹499</s> ➔ ₹99</span>
+      <span style="background:#059669;color:#fff;padding:3px 9px;border-radius:999px;font-size:11px">Code: BDH50 = ₹49 ✅</span>
     </div>
     <div class="row2">
       <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="shareWA()">💬 WhatsApp</button>
       <button type="button" class="btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.25)" onclick="shareTG()">✈️ Telegram</button>
     </div>
-    <button type="button" class="btn" style="background:#0F172A;width:100%;margin-top:10px" onclick="copyAppLink()">📋 Copy APK + Web Link Message</button>
+    <button type="button" class="btn" style="background:#0F172A;width:100%;margin-top:10px" onclick="copyAppLink()">📋 Copy Clean Invite Message</button>
   </div>
 
   <div class="card">
@@ -92,7 +98,7 @@
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
       <strong style="font-size:14px;color:#0F172A">ℹ️ Disclaimer &amp; Legal</strong>
-      <a href="privacy.html" style="font-size:12px;font-weight:800;color:#0A3D91;text-decoration:none">Privacy &amp; Terms →</a>
+      <a href="privacy.html" style="font-size:12px;font-weight:800;color:#0A3D91;text-decoration:none">Policies &amp; Pricing →</a>
     </div>
     <p style="margin:0;font-size:12px;color:#64748B;line-height:1.55">BIHAR DIPLOMA HUB is an independent educational platform built to help polytechnic students and is not affiliated with SBTE Bihar.</p>
   </div>
@@ -156,16 +162,19 @@ if (!sess) { location.href = 'index.html'; }
 
 function getPromoMessage() {
   return (
-    '🎓 *BIHAR DIPLOMA HUB — Official SBTE App!* 🚀\n' +
-    'बिहार पॉलिटेक्निक (1st–6th Sem • All Branches) की पूरी तैयारी अब एक ही ऐप में:\n\n' +
-    '📚 *Chapter-Wise Notes* — _(1st Unit FREE DEMO)_\n' +
-    '📑 *10-Yr PYQs & Solutions* — _(2026 FREE DEMO)_\n' +
-    '⭐ *VVI Guess Sets (20 Qs)* — _(1st Set FREE DEMO)_\n' +
-    '⏱️ *Live CBT Mock Test* + *24×7 AI Tutor* — _(FREE)_\n\n' +
-    '🔥 *OFFER:* Full Semester Batch मात्र *₹49* में! _(Code: *BDH50*)_\n\n' +
-    '📲 *Direct Android App (.apk) Download:*\n' +
+    '🎓 *BIHAR DIPLOMA HUB — Official SBTE EdTech App!* 🚀\n\n' +
+    'अब बिहार पॉलिटेक्निक *(1st से 6th Sem • All Branches)* की पूरी तैयारी एक ही ऐप में:\n\n' +
+    '📚 *Handwritten Notes* — (1st Chapter FREE)\n' +
+    '📄 *10-Year Solved PYQs* — (2026 Paper FREE)\n' +
+    '⭐ *VVI Guess Sets (20 Qs)* — (1st Set FREE)\n' +
+    '⏱️ *Live CBT Mock Test* — (FREE + Bihar Rank)\n' +
+    '🤖 *24×7 AI Tutor* — (Hindi & English में तुरंत हल)\n\n' +
+    '🔥 *MEGA EXAM OFFER:*\n' +
+    'मूल कीमत: ~₹499~ ❌ ➔ ऑफर प्राइस: *₹99*\n' +
+    '🎟️ कोड *BDH50* लगाएं ➔ पाएं *सिर्फ़ ₹49 में!* ✅\n\n' +
+    '📲 *Download Android App (.apk):*\n' +
     APK_URL + '\n\n' +
-    '🌐 *Open Web Portal (Chrome):*\n' +
+    '🌐 *Open Web App:*\n' +
     APP_URL
   );
 }
@@ -239,7 +248,7 @@ function openHelpWA() {
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function copyAppLink() {
-  if (navigator.clipboard) navigator.clipboard.writeText(getPromoMessage()).then(() => alert('APK + Web Link message copied!'));
+  if (navigator.clipboard) navigator.clipboard.writeText(getPromoMessage()).then(() => alert('Invite message with APK & Web Link copied!'));
   else prompt('Copy this message:', getPromoMessage());
 }
 function logoutApp() {
@@ -250,3 +259,5 @@ function logoutApp() {
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
+
