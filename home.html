@@ -18,6 +18,20 @@
   .notice-tag{background:#dc2626;color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;flex-shrink:0}
   .quick-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 12px 0}
   .tool-pill{background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:9px 10px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;text-align:center}
+
+  /* Modern EdTech Streak & Syllabus Progress Widget (Matching Existing Theme) */
+  .edtech-tracker{background:#fff;margin:10px 12px 0;padding:13px 14px;border-radius:16px;border:1px solid #dbeafe;box-shadow:0 4px 12px rgba(10,61,145,.05);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+  .streak-pill{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fcd34d;border-radius:13px;padding:8px 11px;text-align:center;min-width:86px}
+  .streak-num{font-size:18px;font-weight:900;color:#b45309;line-height:1.1;display:block}
+  .streak-lbl{font-size:9px;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:.3px;margin-top:2px;display:block}
+  .prog-wrap{overflow:hidden}
+  .prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
+  .prog-title{font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog-pct{background:#eff6ff;color:#0A3D91;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;flex-shrink:0}
+  .prog-track{width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .prog-fill{height:100%;width:15%;background:linear-gradient(90deg,#0A3D91,#2563eb);border-radius:999px;transition:width .5s ease}
+  .prog-sub{font-size:10px;color:#64748b;font-weight:600;margin-top:5px;display:flex;justify-content:space-between}
+
   .continue-bar{display:none;background:#ecfdf5;border:1.5px solid #6ee7b7;margin:10px 12px 0;padding:11px 14px;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
   .single-sem-card{background:#fff;margin:14px 12px;border-radius:16px;padding:16px;border:1px solid #e2e8f0}
   .sem-badge{display:inline-block;background:#eff6ff;color:#0A3D91;font-size:11px;font-weight:800;padding:3px 10px;border-radius:8px;margin-bottom:6px}
@@ -48,6 +62,27 @@
   <div class="quick-tools">
     <div class="tool-pill" onclick="location.href='materials.html?saved=1'">🔖 Saved Notes</div>
     <div class="tool-pill" onclick="openCgpaCalc()">🧮 SBTE CGPA Calc</div>
+  </div>
+
+  <!-- Daily Study Streak & Syllabus Progress Bar -->
+  <div class="edtech-tracker">
+    <div class="streak-pill">
+      <span class="streak-num" id="streakCount">🔥 1</span>
+      <span class="streak-lbl" id="streakLabel">Day Streak</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span class="prog-title" id="progSemTitle">📊 Syllabus Progress</span>
+        <span class="prog-pct" id="progPct">15%</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+      <div class="prog-sub">
+        <span id="progStatusText">Keep studying daily!</span>
+        <span style="color:#0A3D91;font-weight:800;cursor:pointer" onclick="goFolder(activeSem,'Notes')">Study →</span>
+      </div>
+    </div>
   </div>
   <div class="continue-bar" id="continueCard" onclick="resumeLastRead()">
     <div style="overflow:hidden">
@@ -119,6 +154,34 @@ if(!session){location.href='index.html';}else{
   document.getElementById('branchBadge').textContent=BRANCH_NAMES[b]||b;
   document.getElementById('singleSemHeading').textContent=SEM_TITLES[activeSem]||activeSem;
 }
+
+(function initEdtechTracker(){
+  try{
+    const today=new Date().toDateString();
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    let st=JSON.parse(localStorage.getItem('bdh_study_streak')||'{"count":1,"last":""}');
+    if(st.last!==today){
+      st.count=(st.last===yesterday)?(st.count||1)+1:1;
+      st.last=today;
+      localStorage.setItem('bdh_study_streak',JSON.stringify(st));
+    }
+    const c=st.count||1;
+    document.getElementById('streakCount').textContent='🔥 '+c;
+    document.getElementById('streakLabel').textContent=(c===1?'Day Streak':'Days Streak');
+
+    const savedArr=JSON.parse(localStorage.getItem('bdh_saved')||'[]');
+    const lastRead=JSON.parse(localStorage.getItem('bdh_last_read')||'null');
+    const b=(session&&session.branch)||'Mechanical';
+    const isUnlocked=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').includes(b+'_'+activeSem);
+    let pct=15+(isUnlocked?25:0)+(Array.isArray(savedArr)?Math.min(30,savedArr.length*6):0)+(lastRead?15:0)+Math.min(15,c*3);
+    pct=Math.min(100,pct);
+    document.getElementById('progSemTitle').textContent='📊 '+activeSem+' Syllabus';
+    document.getElementById('progPct').textContent=pct+'%';
+    document.getElementById('progFill').style.width=pct+'%';
+    document.getElementById('progStatusText').textContent=isUnlocked?'Full Batch Active • Keep Going!':'Free Demo Active • Unlock for 100%';
+  }catch(e){}
+})();
+
 try{const last=JSON.parse(localStorage.getItem('bdh_last_read')||'null');if(last&&last.title){document.getElementById('lastReadTitle').textContent=last.title;document.getElementById('continueCard').style.display='flex';}}catch(e){}
 function resumeLastRead(){const last=JSON.parse(localStorage.getItem('bdh_last_read')||'null');if(last&&last.title)location.href='materials.html?q='+encodeURIComponent(last.title);}
 function goFolder(sem,cat){location.href='materials.html?sem='+encodeURIComponent(sem)+'&cat='+encodeURIComponent(cat);}
@@ -139,7 +202,8 @@ async function loadLiveNotice(){
     const key=(typeof SUPABASE_KEY!=='undefined'&&SUPABASE_KEY)?SUPABASE_KEY:'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
     const r=await fetch(url+'/rest/v1/materials?category=eq.NOTICE&order=created_at.desc&limit=1',{headers:{apikey:key,Authorization:'Bearer '+key}});
     const rows=await r.json();
-    if(Array.isArray(rows)&&rows.length&&rows[0].title)document.getElementById('liveNoticeText').textContent='📢 '+rows[0].title;
+    const first=Array.isArray(rows)?rows.at(0):null;
+    if(first&&first.title)document.getElementById('liveNoticeText').textContent='📢 '+first.title;
   }catch(e){}
 }
 loadLiveNotice();
