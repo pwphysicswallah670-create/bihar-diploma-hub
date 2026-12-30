@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=360">
+<link rel="stylesheet" href="css/app.css?v=380">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:#EEF2F6;color:#0F172A;padding-bottom:84px;-webkit-user-select:none;user-select:none}
+  body{margin:0;background:#EEF2F6;color:#0F172A;padding-bottom:68px !important;-webkit-user-select:none;user-select:none}
   input{-webkit-user-select:auto;user-select:auto}
-  .wrap{max-width:540px;margin:0 auto;padding:0 !important}
 
-  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:14px 16px !important;border-radius:0 0 24px 24px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 8px 22px rgba(11,25,44,.2) !important}
+  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:14px 16px !important;border-radius:0 0 24px 24px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 8px 22px rgba(11,25,44,.2) !important;width:100%;max-width:100% !important}
   .top-in{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:5.5px 12px;border-radius:999px;white-space:nowrap}
 
+  /* Full-Height Balanced Container (Zero Bottom Empty Space & Zero Overlap) */
+  .wrap{width:100% !important;max-width:540px !important;margin:0 auto !important;min-height:calc(100vh - 134px);min-height:calc(100dvh - 134px);padding:12px 10px 12px !important;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+
+  #courseList{background:transparent !important;padding:0 !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important}
+
   /* Unified Luxury Batch Pass Card */
-  .pass-card{margin:13px 13px 0;border-radius:22px;background:linear-gradient(145deg,#0F172A 0%,#1E1B4B 52%,#1E3A8A 100%);color:#fff;box-shadow:0 12px 28px rgba(15,23,42,.22);border:1.5px solid rgba(147,197,253,.32);overflow:hidden}
+  .pass-card{margin:0 !important;width:100%;border-radius:22px;background:linear-gradient(145deg,#0F172A 0%,#1E1B4B 52%,#1E3A8A 100%);color:#fff;box-shadow:0 12px 28px rgba(15,23,42,.22);border:1.5px solid rgba(147,197,253,.32);overflow:hidden}
   .pass-card.open{background:linear-gradient(145deg,#064E3B 0%,#047857 55%,#0F766E 100%);border-color:#34D399;box-shadow:0 12px 28px rgba(4,120,87,.22)}
   .pass-bar{background:rgba(0,0,0,.26);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.1)}
   .timer{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
@@ -40,15 +44,15 @@
   .cpn-row{margin-top:10px;background:rgba(255,255,255,.08);border:1px dashed rgba(253,230,138,.5);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .cpn-btn{width:auto;margin:0;background:rgba(255,255,255,.16);color:#FDE68A;border:1px solid rgba(253,230,138,.4);border-radius:8px;padding:5.5px 11px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
 
-  /* Modern Tinted Feature Comparison Card */
-  .sec-box{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);margin:13px 13px 10px;border-radius:22px;border:1px solid #CBD5E1;padding:14px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
-  .sec-title{margin:0 0 10px;font-size:14.5px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
-  .cmp-list{display:flex;flex-direction:column;gap:7px}
-  .cmp-item{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:13px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .cmp-name{font-size:12px;font-weight:700;color:#1E293B;min-width:0;flex:1}
+  /* Luxury Sapphire-Tinted Comparison Card */
+  .sec-box{background:linear-gradient(145deg,#EFF6FF 0%,#DBEAFE 100%);margin:0 !important;width:100%;border-radius:22px;border:1.5px solid #93C5FD;padding:15px 14px;box-shadow:0 8px 22px rgba(30,58,138,.08)}
+  .sec-title{margin:0 0 11px;font-size:14.5px;font-weight:900;color:#0B192C;display:flex;justify-content:space-between;align-items:center}
+  .cmp-list{display:flex;flex-direction:column;gap:8px}
+  .cmp-item{background:rgba(255,255,255,.92);border:1px solid #BFDBFE;border-radius:13px;padding:9.5px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 6px rgba(15,23,42,.03)}
+  .cmp-name{font-size:12px;font-weight:800;color:#0F172A;min-width:0;flex:1}
   .cmp-tags{display:flex;align-items:center;gap:6px;flex-shrink:0}
-  .demo-pill{background:#F1F5F9;color:#64748B;font-size:10px;font-weight:800;padding:3.5px 8px;border-radius:8px;white-space:nowrap}
-  .batch-pill{background:linear-gradient(135deg,#0B192C,#1E3A8A);color:#7DD3FC;border:1px solid #93C5FD;font-size:10px;font-weight:900;padding:3.5px 9px;border-radius:8px;white-space:nowrap}
+  .demo-pill{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-size:10px;font-weight:800;padding:3.5px 8px;border-radius:8px;white-space:nowrap}
+  .batch-pill{background:linear-gradient(135deg,#0B192C,#1E3A8A);color:#7DD3FC;border:1px solid #3B82F6;font-size:10px;font-weight:900;padding:3.5px 9px;border-radius:8px;white-space:nowrap}
 
   .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
   .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
@@ -77,7 +81,7 @@
   <div id="courseList"></div>
 
   <section class="sec-box">
-    <h2 class="sec-title"><span>✨ Free Demo vs Full Batch</span><span style="font-size:10px;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px;font-weight:800">Comparison</span></h2>
+    <h2 class="sec-title"><span>✨ Free Demo vs Full Batch</span><span style="font-size:10px;color:#FFFFFF;background:#0B192C;padding:3.5px 9px;border-radius:999px;font-weight:800">Comparison</span></h2>
     <div class="cmp-list">
       <div class="cmp-item">
         <span class="cmp-name">📘 Unit-Wise Notes</span>
@@ -351,3 +355,4 @@ async function startCashfreePay() {
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
