@@ -5,55 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | PYQs (2023–2026) &amp; Unit-Wise Solved PYQs</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="css/app.css?v=250">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #F4F6FB; color: #0F172A; padding-bottom: 92px; -webkit-user-select: none; user-select: none; }
+  body { margin: 0; background: #F8FAFC; color: #0F172A; padding-bottom: 86px; -webkit-user-select: none; user-select: none; }
   @media print { body { display: none !important; } }
   .wrap { max-width: 540px; margin: 0 auto; }
-  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1E40AF 100%); color: #fff; padding: 16px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(10,61,145,0.18); }
-  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-  .dual-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 14px 12px; }
-  .tab-box { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 18px; padding: 13px 8px; text-align: center; cursor: pointer; transition: 0.15s; box-shadow: 0 3px 10px rgba(15,23,42,0.03); }
-  .tab-box.active { border-color: #0A3D91; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); box-shadow: 0 6px 16px rgba(10,61,145,0.12); }
+  .top-bar { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(15,23,42,0.16); }
+  .back-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; width: auto; margin: 0; }
+  .dual-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 14px 10px; }
+  .tab-box { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 18px; padding: 13px 8px; text-align: center; cursor: pointer; transition: 0.12s; box-shadow: 0 3px 10px rgba(15,23,42,0.03); }
+  .tab-box.active { border-color: #0B192C; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); box-shadow: 0 6px 16px rgba(11,25,44,0.12); }
   .tab-ico { font-size: 22px; display: block; margin-bottom: 4px; }
   .tab-lbl { font-size: 14px; font-weight: 900; color: #0F172A; display: block; line-height: 1.2; }
   .tab-pill { display: inline-block; margin-top: 5px; padding: 2.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.2px; }
   .pill-yr { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
   .pill-unit { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
-  .crumb-bar { margin: 0 14px 12px; padding: 10px 14px; background: #E2E8F0; border-radius: 12px; font-size: 12px; font-weight: 800; color: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 15px 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.04); transition: transform 0.12s, border-color 0.12s; }
-  .folder-card:active { background: #EFF6FF; border-color: #2563EB; transform: scale(0.985); }
+  .crumb-bar { margin: 0 14px 10px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 13px; font-size: 12px; font-weight: 800; color: #334155; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
+  .folder-card { background: #FFFFFF; margin: 11px 14px; border-radius: 18px; padding: 14px 15px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.04); transition: transform 0.08s ease, border-color 0.12s; }
+  .folder-card:active { transform: scale(0.985); border-color: #94A3B8; background: #F8FAFC; }
   .f-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15,23,42,0.08); }
-  .ico-sub { background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; }
-  .ico-pyq { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; }
-  .ico-sol { background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: #fff; }
-  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
-  .f-sub { margin: 3px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
-  .open-pill { background: #EFF6FF; color: #0A3D91; border: 1px solid #BFDBFE; font-size: 12px; font-weight: 900; padding: 6px 12px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
-  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
-  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 900; font-size: 15px; }
+  .f-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #0F172A; line-height: 1.32; }
+  .f-sub { margin: 4px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
+  .cta-chip { background: #0B192C; color: #FFFFFF; font-size: 11.5px; font-weight: 800; padding: 7px 13px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 3px 8px rgba(15,23,42,0.14); }
+  .cta-chip.sol-chip { background: linear-gradient(135deg, #059669 0%, #10B981 100%); box-shadow: 0 3px 8px rgba(5,150,105,0.22); }
+  .free-pill { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .paper-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
-  .btn-open { width: 100%; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 14px; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
+  .btn-open { width: 100%; background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.18); }
+  .btn-open.sol-btn { background: linear-gradient(135deg, #059669 0%, #10B981 100%); box-shadow: 0 4px 12px rgba(5,150,105,0.22); }
   .btn-lock { width: 100%; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 14px; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
   .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 200; flex-direction: column; }
   .reader-head { background: #0F172A; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1E293B; overflow: hidden; }
   .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
   .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; padding: 9px 0; z-index: 40; }
-  nav a { text-decoration: none; color: #64748B; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
- <body oncontextmenu="return false;">
+<body oncontextmenu="return false;">
 <div class="top-bar">
-  <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
+  <button type="button" class="back-btn" onclick="goBackStep(false)">← Back</button>
   <div style="min-width:0">
     <h1 id="pageHead" style="margin:0; font-size:16px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">PYQs &amp; Solved PYQs</h1>
-    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Year-Wise Papers (2023–26) &amp; Unit-Wise Solved PYQs</p>
+    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#CBD5E1;">Year-Wise Papers (2023–26) &amp; Unit-Wise Solved PYQs</p>
   </div>
 </div>
 <div class="wrap">
@@ -78,7 +75,7 @@
 <div class="reader-overlay" id="readerModal">
   <div class="reader-head">
     <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading PYQ</div>
-    <button type="button" onclick="closeReader()" style="background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+    <button type="button" onclick="closeReader()" style="width:auto; margin:0; background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
   </div>
   <div class="reader-frame-wrap">
     <div class="popout-blocker" title="Protected View"></div>
@@ -91,9 +88,10 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=250"></script>
-<script src="js/syllabus-db.js?v=1"></script>
+<script src="js/syllabus-db.js?v=4"></script>
 <script>
+const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
 
@@ -101,9 +99,17 @@ const params = new URLSearchParams(window.location.search);
 const reqSem = params.get('sem') || (session && session.sem ? session.sem : '1st Sem');
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 
-const SVG_SUB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
-const SVG_PYQ = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
-const SVG_SOL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+const PALETTE = [
+  { bg: 'linear-gradient(135deg,#EEF2FF,#E0E7FF)', fg: '#4338CA' },
+  { bg: 'linear-gradient(135deg,#ECFDF5,#D1FAE5)', fg: '#047857' },
+  { bg: 'linear-gradient(135deg,#FFFBEB,#FEF3C7)', fg: '#B45309' },
+  { bg: 'linear-gradient(135deg,#FFF1F2,#FFE4E6)', fg: '#BE123C' },
+  { bg: 'linear-gradient(135deg,#ECFEFF,#CFFAFE)', fg: '#0E7490' },
+  { bg: 'linear-gradient(135deg,#F5F3FF,#EDE9FE)', fg: '#6D28D9' }
+];
+
+const SVG_PYQ = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+const SVG_SOL = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
 
 document.getElementById('pageHead').textContent = `${reqSem} • PYQ Vault (2023–26)`;
 document.getElementById('pageSub').textContent = `${userBranch} Engineering • Board Papers & Unit-Wise Solved PYQs`;
@@ -113,13 +119,12 @@ let selectedSubject = null;
 let selectedUnit = null;
 let selectedYear = null;
 let cloudRows = [];
- const DEFAULT_SUBJECTS_DB = {
+try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (e) {}
+const DEFAULT_SUBJECTS_DB = {
   'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
-  'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
-  'Mechanical_4th Sem': ['Measurements & Metrology', 'Strength of Materials', 'Thermal Engg. - II', 'Theory of Machines & Mechanisms', 'Tool Engineering'],
-  'Mechanical_5th Sem': ['Advanced Manufacturing Processes', 'Theory of Machines & Design', 'Automobile Engineering', 'Power Plant Engineering', 'Industrial Automation & Robotics'],
-  'Mechanical_6th Sem': ['Entrepreneurship & Start-ups', 'Production & Operations Management', 'Refrigeration & Air Conditioning', 'Maintenance & Safety Engg.']
+  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics', 'ICT Tools', 'Open Educational Resources', 'Mechanical Workshop', 'Sports, Yoga and Meditation'],
+  'Mechanical_3rd Sem': ['Manufacturing Engineering', 'Material Science & Engineering', 'Strength of Materials for Mechanical Engg.', 'Basic Thermodynamics', 'Computer Aided Drafting and Modeling', 'Indian Constitution', 'Essence of Indian Knowledge System and Tradition', 'Community/ Society Development'],
+  'Mechanical_4th Sem': ['Engineering Metrology and Instrumentation', 'Fluid Mechanics & Hydraulic Machinery', 'Applied Thermodynamics and HVAC', 'Theory of Machines', 'Advance Manufacturing Engineering and Cost Estimation']
 };
 
 const YEARS = ['2026', '2025', '2024', '2023'];
@@ -143,13 +148,7 @@ function getUnitsList(sub) {
   if (window.BDH_TOPIC_TREE && (window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub])) {
     return Object.keys(window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub]);
   }
-  return [
-    'Unit-1: Core Fundamentals & Concepts',
-    'Unit-2: Theoretical Principles & Laws',
-    'Unit-3: System Analysis & Design',
-    'Unit-4: Solved Numericals & Applications',
-    'Unit-5: Advanced Engineering Practices'
-  ];
+  return ['Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Solved Numericals', 'Unit-5: Advanced Applications'];
 }
 
 function toEmbedUrl(raw) {
@@ -157,9 +156,7 @@ function toEmbedUrl(raw) {
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
   const gHost = ['drive', 'google', 'com'].join('.');
   const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if (u.includes(gHost) && gMatch) {
-    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
-  }
+  if (u.includes(gHost) && gMatch) return `https://${gHost}/file/d/${gMatch[1]}/preview`;
   return u;
 }
 
@@ -169,6 +166,7 @@ function openInAppPyq(title, rawUrl) {
   document.getElementById('readerTitle').textContent = title;
   document.getElementById('readerFrame').src = toEmbedUrl(rawUrl);
   document.getElementById('readerModal').style.display = 'flex';
+  history.pushState({ step: 'reader' }, '');
 }
 
 function closeReader() {
@@ -187,17 +185,53 @@ function switchMode(mode) {
 
 function resetAll() { selectedSubject = null; selectedUnit = null; selectedYear = null; renderView(); }
 
-function goBackStep() {
-  if (selectedYear) { selectedYear = null; renderView(); }
-  else if (selectedUnit) { selectedUnit = null; renderView(); }
-  else if (selectedSubject) { selectedSubject = null; renderView(); }
-  else { window.location.href = 'home.html'; }
+function goBackStep(fromHardwareBack) {
+  if (document.getElementById('readerModal').style.display === 'flex') {
+    closeReader();
+    return;
+  }
+  if (selectedYear) { selectedYear = null; renderView(); return; }
+  if (selectedUnit) { selectedUnit = null; renderView(); return; }
+  if (selectedSubject) { selectedSubject = null; renderView(); return; }
+  if (!fromHardwareBack) window.location.href = 'home.html';
+  else history.back();
 }
 
-function openSubject(sub) { selectedSubject = sub; selectedUnit = null; selectedYear = null; renderView(); }
-function openUnitFolder(u) { selectedUnit = u; renderView(); }
-function openYearFolder(yr) { selectedYear = yr; renderView(); }
- function renderView() {
+window.addEventListener('popstate', function () {
+  if (document.getElementById('readerModal').style.display === 'flex') {
+    closeReader();
+  } else if (selectedYear) {
+    selectedYear = null;
+    renderView();
+  } else if (selectedUnit) {
+    selectedUnit = null;
+    renderView();
+  } else if (selectedSubject) {
+    selectedSubject = null;
+    renderView();
+  }
+});
+
+function openSubject(sub) {
+  selectedSubject = sub;
+  selectedUnit = null;
+  selectedYear = null;
+  history.pushState({ step: 'subject', sub: sub }, '');
+  renderView();
+}
+
+function openUnitFolder(u) {
+  selectedUnit = u;
+  history.pushState({ step: 'unit', unit: u }, '');
+  renderView();
+}
+
+function openYearFolder(yr) {
+  selectedYear = yr;
+  history.pushState({ step: 'year', yr: yr }, '');
+  renderView();
+}
+function renderView() {
   const box = document.getElementById('contentArea');
   const crumb = document.getElementById('crumbText');
   const resetBtn = document.getElementById('resetLink');
@@ -213,9 +247,10 @@ function openYearFolder(yr) { selectedYear = yr; renderView(); }
     const subDesc = isSolMode
       ? (hasBatch ? 'Unit & Topic-Wise Solved PYQs (2023–2026)' : 'Unit-1 Free Demo • Unit-2 to 5 Batch')
       : (hasBatch ? 'All Board Papers (2023–2026)' : '2026 Free Demo • 2025–2023 Batch');
-    box.innerHTML = getSubjectsList().map(s => {
+    box.innerHTML = getSubjectsList().map((s, idx) => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico ico-sub">${SVG_SUB}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${subDesc}</p></div></div><span class="open-pill">Open →</span></div>`;
+      const col = PALETTE[idx % PALETTE.length];
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">${isSolMode ? SVG_SOL : SVG_PYQ}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${subDesc}</p></div></div><span class="cta-chip ${isSolMode ? 'sol-chip' : ''}">Explore ›</span></div>`;
     }).join('');
     return;
   }
@@ -224,12 +259,13 @@ function openYearFolder(yr) { selectedYear = yr; renderView(); }
     if (!selectedYear) {
       crumb.textContent = `${selectedSubject} → Select Year`;
       resetBtn.style.display = 'inline';
-      box.innerHTML = YEARS.map(yr => {
+      box.innerHTML = YEARS.map((yr, idx) => {
         const isFreeYr = yr === '2026';
+        const col = PALETTE[idx % PALETTE.length];
         const rightTag = hasBatch
-          ? `<span class="open-pill">Open →</span>`
+          ? `<span class="cta-chip">View ›</span>`
           : (isFreeYr ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
-        return `<div class="folder-card" onclick="openYearFolder('${yr}')"><div class="f-left"><div class="svg-ico ico-pyq">${SVG_PYQ}</div><div style="min-width:0"><h3 class="f-title">${yr} (SBTE Question Paper)</h3><p class="f-sub">${selectedSubject}</p></div></div>${rightTag}</div>`;
+        return `<div class="folder-card" onclick="openYearFolder('${yr}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">${SVG_PYQ}</div><div style="min-width:0"><h3 class="f-title">${yr} (SBTE Question Paper)</h3><p class="f-sub">${selectedSubject}</p></div></div>${rightTag}</div>`;
       }).join('');
       return;
     }
@@ -265,10 +301,11 @@ function openYearFolder(yr) { selectedYear = yr; renderView(); }
     resetBtn.style.display = 'inline';
     box.innerHTML = units.map((uName, uIdx) => {
       const safeU = uName.replace(/'/g, "\\'");
+      const col = PALETTE[uIdx % PALETTE.length];
       const rightTag = hasBatch
-        ? `<span class="open-pill">Open →</span>`
+        ? `<span class="cta-chip sol-chip">View ›</span>`
         : (uIdx === 0 ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
-      return `<div class="folder-card" onclick="openUnitFolder('${safeU}')"><div class="f-left"><div class="svg-ico ico-sol">${SVG_SOL}</div><div style="min-width:0"><h3 class="f-title">${uName}</h3><p class="f-sub">Unit &amp; Topic-Wise Solved PYQs (2023–2026)</p></div></div>${rightTag}</div>`;
+      return `<div class="folder-card" onclick="openUnitFolder('${safeU}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">U${uIdx + 1}</div><div style="min-width:0"><h3 class="f-title">${uName}</h3><p class="f-sub">Unit &amp; Topic-Wise Solved PYQs (2023–2026)</p></div></div>${rightTag}</div>`;
     }).join('');
     return;
   }
@@ -294,36 +331,27 @@ function openYearFolder(yr) { selectedYear = yr; renderView(); }
       const cleanTitle = (m.title || '').replace(/^\[(PAID|FREE)\]\s*/i, '');
       const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
       const safeTitle = cleanTitle.replace(/'/g, "\\'");
-      return `<div class="paper-card"><div class="card-top"><div class="card-title">${cleanTitle}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedSubject} • Unit &amp; Topic-Wise Solved PYQs</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read Solved PYQs Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
+      return `<div class="paper-card"><div class="card-top"><div class="card-title">${cleanTitle}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedSubject} • Unit &amp; Topic-Wise Solved PYQs</div>${isUnlocked ? `<button type="button" class="btn-open sol-btn" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read Solved PYQs Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
     }).join('');
   } else {
     const docHeading = `${shortUnit} — Unit & Topic-Wise Solved PYQs (2023–2026)`;
     const safeDoc = docHeading.replace(/'/g, "\\'");
-    box.innerHTML = `<div class="paper-card"><div class="card-top"><div class="card-title">${docHeading}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedSubject} • Complete Step-by-Step SBTE Solutions</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeDoc}', '#')">📖 Read Solved PYQs Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
+    box.innerHTML = `<div class="paper-card"><div class="card-top"><div class="card-title">${docHeading}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedSubject} • Complete Step-by-Step SBTE Solutions</div>${isUnlocked ? `<button type="button" class="btn-open sol-btn" onclick="openInAppPyq('${safeDoc}', '#')">📖 Read Solved PYQs Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
   }
 }
 
-async function fetchPyqCloud() {
-  try {
-    const sbHost = ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
-    const sbUrl = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes('farwkvotkhoahkwuqpeg')) ? SUPABASE_URL : ('https://' + sbHost);
-    const sbKey = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
-    const res = await fetch(`${sbUrl}/rest/v1/materials?select=*&order=created_at.desc`, { headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` } });
-    const data = await res.json();
-    if (Array.isArray(data)) { cloudRows = data; localStorage.setItem('bdh_materials_cache', JSON.stringify(data)); }
-  } catch (e) {
-    try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
+renderView();
+fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+  headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}` }
+}).then(r => r.json()).then(data => {
+  if (Array.isArray(data)) {
+    cloudRows = data;
+    localStorage.setItem('bdh_materials_cache', JSON.stringify(data));
+    if (selectedUnit || selectedYear) renderView();
   }
-  renderView();
-}
-
-fetchPyqCloud();
+}).catch(() => {});
 </script>
 <script src="js/cloud-sync.js?v=2"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-
-
-
-
