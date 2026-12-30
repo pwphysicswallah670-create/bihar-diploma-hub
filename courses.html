@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
-<script src="https://cashfree.com"></script>
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:96px}
@@ -165,6 +164,17 @@ const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.')
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const CF_FN_URL = SB_URL + '/functions/v1/cashfree-order';
 
+function loadCashfreeSdk() {
+  return new Promise((resolve, reject) => {
+    if (typeof window.Cashfree === 'function') return resolve();
+    const s = document.createElement('script');
+    s.src = 'https://' + ['sdk', 'cashfree', 'com'].join('.') + '/js/v3/cashfree.js';
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Cashfree SDK could not load'));
+    document.head.appendChild(s);
+  });
+}
+
 const BATCH_INFO = {
   '1st Sem': { title: '1st Semester Foundation Batch', tag: 'SBTE Odd Semester' },
   '2nd Sem': { title: '2nd Semester Foundation Batch', tag: 'SBTE Even Semester' },
@@ -315,6 +325,7 @@ async function startCashfreePay() {
   statusBox.textContent = '⏳ Opening UPI / Payment Gateway...';
 
   try {
+    await loadCashfreeSdk();
     const res = await fetch(CF_FN_URL, {
       method: 'POST',
       headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
@@ -331,11 +342,11 @@ async function startCashfreePay() {
     }
     localStorage.setItem('bdh_pending_order', JSON.stringify({ order_id: order.order_id, sem_key: semKey }));
 
-    const cashfree = Cashfree({ mode: 'production' });
+    const cashfree = window.Cashfree({ mode: 'production' });
     cashfree.checkout({
       paymentSessionId: order.payment_session_id,
       redirectTarget: '_modal'
-    }).then(async (result) => {
+    }).then(async () => {
       statusBox.textContent = '🔄 Verifying Payment...';
       await verifyCashfreeOrder(order.order_id, semKey, false);
       btn.disabled = false;
