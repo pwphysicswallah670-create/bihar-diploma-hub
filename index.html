@@ -45,7 +45,204 @@
   .legal-foot a{color:#0A3D91;font-weight:800;text-decoration:underline}
 </style>
 </head>
-    <footer class="legal-foot">
+<body>
+<div class="wrap">
+  <div class="ban">
+    <h1 style="margin:0;font-size:20px;font-weight:900">BIHAR DIPLOMA HUB</h1>
+    <p style="margin:4px 0 0;font-size:12px;opacity:.9">SBTE Semester Notes, PYQs &amp; AI Tutor</p>
+  </div>
+  <div class="tabs">
+    <button type="button" id="tLog" class="tb" onclick="setMode('log')">Student Login</button>
+    <button type="button" id="tReg" class="tb on" onclick="setMode('reg')">New Registration</button>
+  </div>
+  <form id="fReg" onsubmit="doRegister(event)">
+    <label>Full Name</label>
+    <input type="text" id="rName" required placeholder="Enter student full name">
+    <label>Email ID</label>
+    <input type="email" id="rEmail" required placeholder="Enter active email">
+    <div class="g2">
+      <div>
+        <label>Branch</label>
+        <select id="rBranch">
+          <option value="CSE">Computer Science</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Electronics">Electronics</option>
+        </select>
+      </div>
+      <div>
+        <label>Semester</label>
+        <select id="rSem">
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+          <option value="3rd Sem">3rd Semester</option>
+          <option value="4th Sem">4th Semester</option>
+          <option value="5th Sem">5th Semester</option>
+          <option value="6th Sem">6th Semester</option>
+          <option value="Job & Competition">Job &amp; Competition</option>
+        </select>
+      </div>
+    </div>
+    <label>Create Password</label>
+    <input type="password" id="rPass" required minlength="6" placeholder="Minimum 6 characters">
+    <button type="submit" id="rBtn" class="sub">Create Student Account →</button>
+    <div id="rErr" class="msg"></div>
+  </form>
+  <form id="fLog" class="hide" onsubmit="doLogin(event)">
+    <label>Email ID</label>
+    <input type="email" id="lEmail" required placeholder="Enter registered email">
+    <label>Password</label>
+    <input type="password" id="lPass" required placeholder="Enter password">
+    <span class="fp-link" onclick="setMode('fp')">Forgot Password?</span>
+    <button type="submit" id="lBtn" class="sub">Login to Dashboard →</button>
+    <div id="lErr" class="msg"></div>
+  </form>
+  <form id="fFp" class="hide" onsubmit="doResetPass(event)">
+    <div style="font-size:13px;font-weight:900;color:#0A3D91;margin-bottom:4px">Reset Your Password</div>
+    <label>Registered Email ID</label>
+    <input type="email" id="fpEmail" required placeholder="Enter registered email">
+    <div class="g2">
+      <div>
+        <label>Your Branch</label>
+        <select id="fpBranch">
+          <option value="CSE">Computer Science</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Electronics">Electronics</option>
+        </select>
+      </div>
+      <div>
+        <label>Your Semester</label>
+        <select id="fpSem">
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+          <option value="3rd Sem">3rd Semester</option>
+          <option value="4th Sem">4th Semester</option>
+          <option value="5th Sem">5th Semester</option>
+          <option value="6th Sem">6th Semester</option>
+          <option value="Job & Competition">Job &amp; Competition</option>
+        </select>
+      </div>
+    </div>
+    <label>New Password (Min 6 chars)</label>
+    <input type="password" id="fpPass" required minlength="6" placeholder="Enter new password">
+    <button type="submit" id="fpBtn" class="sub" style="background:#059669">Update Password →</button>
+    <span class="fp-link" style="text-align:center;margin-top:10px" onclick="setMode('log')">← Back to Student Login</span>
+    <div id="fpMsg" class="msg"></div>
+  </form>
+  <footer class="legal-foot">
     <div>© 2026 <strong>BIHAR DIPLOMA HUB</strong> • <a href="privacy.html">Policies, Pricing &amp; Contact</a></div>
-    </footer>
-  
+  </footer>
+</div>
+  <script>
+const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+if (localStorage.getItem('bdh_session')) location.href = 'home.html';
+function showErr(id, txt, isOk) {
+  const b = document.getElementById(id);
+  b.textContent = txt;
+  b.className = isOk ? 'msg ok' : 'msg';
+  b.style.display = 'block';
+}
+function setMode(m) {
+  document.getElementById('tLog').classList.toggle('on', m === 'log' || m === 'fp');
+  document.getElementById('tReg').classList.toggle('on', m === 'reg');
+  document.getElementById('fLog').classList.toggle('hide', m !== 'log');
+  document.getElementById('fReg').classList.toggle('hide', m !== 'reg');
+  document.getElementById('fFp').classList.toggle('hide', m !== 'fp');
+  document.getElementById('lErr').style.display = 'none';
+  document.getElementById('rErr').style.display = 'none';
+  document.getElementById('fpMsg').style.display = 'none';
+}
+async function rpc(fn, body) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  return await r.json();
+}
+async function doRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('rBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving Account...';
+  const payload = {
+    p_email: document.getElementById('rEmail').value.trim().toLowerCase(),
+    p_name: document.getElementById('rName').value.trim(),
+    p_branch: document.getElementById('rBranch').value,
+    p_sem: document.getElementById('rSem').value,
+    p_pass: document.getElementById('rPass').value.trim()
+  };
+  try {
+    const res = await rpc('bdh_register_student', payload);
+    if (res && res.ok && res.user) {
+      localStorage.setItem('bdh_session', JSON.stringify(res.user));
+      location.href = 'home.html';
+      return;
+    }
+    showErr('rErr', (res && (res.err || res.message)) || 'Registration failed.');
+  } catch (err) {
+    showErr('rErr', 'Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create Student Account →';
+  }
+}
+async function doLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('lBtn');
+  btn.disabled = true;
+  btn.textContent = 'Checking Account...';
+  const em = document.getElementById('lEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('lPass').value.trim();
+  try {
+    const res = await rpc('bdh_login_student', { p_email: em, p_pass: pw });
+    if (res && res.ok && res.user) {
+      localStorage.setItem('bdh_session', JSON.stringify(res.user));
+      if (Array.isArray(res.purchased_sems)) localStorage.setItem('bdh_purchased_sems', JSON.stringify(res.purchased_sems));
+      if (Array.isArray(res.saved_items)) localStorage.setItem('bdh_saved', JSON.stringify(res.saved_items));
+      if (res.last_read) localStorage.setItem('bdh_last_read', JSON.stringify(res.last_read));
+      location.href = 'home.html';
+      return;
+    }
+    showErr('lErr', (res && (res.err || res.message)) || 'Invalid email or password.');
+  } catch (err) {
+    showErr('lErr', 'Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Login to Dashboard →';
+  }
+}
+async function doResetPass(e) {
+  e.preventDefault();
+  const btn = document.getElementById('fpBtn');
+  btn.disabled = true;
+  btn.textContent = 'Updating Password...';
+  const payload = {
+    p_email: document.getElementById('fpEmail').value.trim().toLowerCase(),
+    p_branch: document.getElementById('fpBranch').value,
+    p_sem: document.getElementById('fpSem').value,
+    p_new_pass: document.getElementById('fpPass').value.trim()
+  };
+  try {
+    const res = await rpc('bdh_reset_password', payload);
+    if (res && res.ok) {
+      showErr('fpMsg', 'Password updated! Please login with your new password.', true);
+      setTimeout(() => { setMode('log'); }, 1500);
+    } else {
+      showErr('fpMsg', (res && (res.err || res.message)) || 'Could not reset password.');
+    }
+  } catch (err) {
+    showErr('fpMsg', 'Network error. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Update Password →';
+  }
+}
+</script>
+</body>
+</html>
+
