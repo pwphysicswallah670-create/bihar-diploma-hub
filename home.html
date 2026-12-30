@@ -10,18 +10,18 @@
 <meta name="theme-color" content="#0B192C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=270">
+<link rel="stylesheet" href="css/app.css?v=290">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: #F1F5F9; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-user-select: none; user-select: none; }
   input { -webkit-user-select: auto; user-select: auto; }
   .app-shell { max-width: 540px; margin: 0 auto; padding-bottom: 84px; }
 
-  .live-ticker { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 5px 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
-  .live-dot { background: #DC2626; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.4px; flex-shrink: 0; }
+  .live-ticker { background: #EFF6FF; border-bottom: 1px solid #DBEAFE; color: #1E3A8A; padding: 5px 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+  .live-dot { background: #2563EB; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.4px; flex-shrink: 0; }
 
-  .hero-header { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 15px 16px 18px; border-radius: 0 0 24px 24px; box-shadow: 0 10px 26px rgba(11,25,44,0.18); }
-  .hero-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .hero-header { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 14px 16px 17px; border-radius: 0 0 24px 24px; box-shadow: 0 10px 26px rgba(11,25,44,0.18); }
+  .hero-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 11px; }
   .user-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #93C5FD; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 4px; }
   .user-name { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.2px; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .quick-pills { display: flex; gap: 7px; flex-shrink: 0; }
@@ -29,15 +29,29 @@
   .q-pill:active { transform: scale(0.95); background: rgba(255,255,255,0.25); }
 
   .search-box { position: relative; }
-  .search-box input { width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 13px; border: none; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 600; outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; }
+  .search-box input { width: 100%; height: 41px; padding: 0 14px 0 38px; border-radius: 13px; border: none; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 600; outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; }
   .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748B; pointer-events: none; }
 
-  .hub-card { background: #FFFFFF; margin: 13px 14px 0; border-radius: 22px; padding: 14px; border: 1px solid #E2E8F0; box-shadow: 0 8px 22px rgba(15,23,42,0.04); }
+  /* Balanced Royal Indigo & Obsidian VIP PRO Strip */
+  .promo-strip { margin: 12px 14px 0; border-radius: 17px; padding: 12px 14px; background: linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%); color: #0F172A; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: 0 6px 18px rgba(30,58,138,0.07); border: 1.5px solid #C7D2FE; transition: transform 0.1s; }
+  .promo-strip.vip-mode { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #FFFFFF; border: 1.5px solid #38BDF8; box-shadow: 0 8px 20px rgba(15,23,42,0.2); }
+  .promo-strip:active { transform: scale(0.985); }
+  .ps-tag { font-size: 9.5px; font-weight: 900; color: #1D4ED8; letter-spacing: 0.4px; display: block; text-transform: uppercase; }
+  .promo-strip.vip-mode .ps-tag { color: #38BDF8; }
+  .ps-title { font-size: 13.5px; font-weight: 900; color: #0F172A; display: block; margin-top: 2px; }
+  .promo-strip.vip-mode .ps-title { color: #FFFFFF; }
+  .ps-sub { font-size: 10.5px; font-weight: 600; color: #475569; display: block; margin-top: 1px; }
+  .promo-strip.vip-mode .ps-sub { color: #94A3B8; }
+  .ps-btn { background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 100%); color: #FFFFFF; font-size: 11.5px; font-weight: 800; padding: 8px 13px; border-radius: 11px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 10px rgba(30,58,138,0.22); }
+  .promo-strip.vip-mode .ps-btn { background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%); color: #FFFFFF; box-shadow: 0 4px 12px rgba(2,132,199,0.32); }
+
+  /* Study Hub Card */
+  .hub-card { background: #FFFFFF; margin: 12px 14px 0; border-radius: 22px; padding: 14px; border: 1px solid #E2E8F0; box-shadow: 0 8px 22px rgba(15,23,42,0.04); }
   .hub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; padding: 0 2px; }
   .hub-title { margin: 0; font-size: 16px; font-weight: 900; color: #0F172A; }
   .hub-sub { margin: 1px 0 0; font-size: 11px; color: #64748B; font-weight: 600; }
-  .status-badge { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  .status-badge.pro { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
+  .status-badge { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .status-badge.pro { background: #0F172A; color: #38BDF8; border-color: #38BDF8; }
 
   .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .tile { border-radius: 15px; padding: 11px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.1s ease; }
@@ -54,24 +68,10 @@
   .tile-txt b { display: block; font-size: 13px; font-weight: 800; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile-txt span { display: block; font-size: 10.5px; font-weight: 600; color: #475569; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Luxury Royal Indigo-Navy Mastery / VIP PRO Card */
-  .mastery-card { margin: 13px 14px 0; border-radius: 22px; padding: 16px; background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 65%, #2563EB 100%); color: #fff; box-shadow: 0 10px 24px rgba(11,25,44,0.2); border: 1px solid rgba(147,197,253,0.28); position: relative; overflow: hidden; }
-  .mastery-card.vip-mode { background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%); box-shadow: 0 10px 24px rgba(30,27,75,0.26); border: 1.5px solid rgba(251,191,36,0.55); }
-  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .m-badge { background: linear-gradient(90deg, #F59E0B, #FBBF24); color: #0F172A; font-size: 10px; font-weight: 900; padding: 3.5px 10px; border-radius: 999px; letter-spacing: 0.3px; }
-  .mastery-card.vip-mode .m-badge { background: linear-gradient(90deg, #FDE68A, #F59E0B); color: #0F172A; }
-  .m-code { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #FDE68A; font-size: 10.5px; font-weight: 800; padding: 3.5px 10px; border-radius: 999px; }
-  .m-title { margin: 0; font-size: 16px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.2px; }
-  .m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .m-chip { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.2); color: #E2E8F0; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; }
-  .m-cta { width: 100%; margin-top: 12px; margin-bottom: 0; padding: 11px 14px; border: none; border-radius: 13px; background: linear-gradient(90deg, #F59E0B, #FBBF24); color: #0F172A; font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 14px rgba(245,158,11,0.35); display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s; }
-  .mastery-card.vip-mode .m-cta { background: linear-gradient(90deg, #FDE68A, #FBBF24); color: #0F172A; box-shadow: 0 4px 14px rgba(251,191,36,0.32); }
-  .m-cta:active { transform: scale(0.98); }
-
   /* Official SBTE Broadcast Channels Card */
-  .comm-card { background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); margin: 13px 14px 12px; border-radius: 20px; padding: 14px 15px; border: 1.5px solid #BFDBFE; box-shadow: 0 6px 18px rgba(10,61,145,0.05); }
+  .comm-card { background: #FFFFFF; margin: 12px 14px 10px; border-radius: 20px; padding: 13px 14px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
   .comm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
   .comm-btn { border: none; border-radius: 12px; padding: 10px 8px; margin: 0; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s; }
   .comm-btn:active { transform: scale(0.97); }
 
@@ -105,6 +105,15 @@
       <input type="text" id="searchInput" placeholder="Search Notes, PYQs, Subjects...">
     </form>
   </header>
+
+  <div class="promo-strip" id="promoBanner" onclick="handleStripClick()">
+    <div style="min-width:0">
+      <span class="ps-tag" id="promoTag">⚡ SBTE EXAM SPECIAL • CODE BDH50</span>
+      <b class="ps-title" id="promoHeading">Complete Semester Mastery Batch</b>
+      <span class="ps-sub" id="promoDesc">All Unit Notes, Solved PYQs &amp; VVI Sets at ₹49</span>
+    </div>
+    <span class="ps-btn" id="promoBtn">Unlock ₹49 ›</span>
+  </div>
 
   <section class="hub-card">
     <div class="hub-head">
@@ -160,31 +169,17 @@
     </div>
   </section>
 
-  <section class="mastery-card" id="promoBanner">
-    <div class="m-top">
-      <span class="m-badge" id="promoTag">⚡ SBTE EXAM SPECIAL</span>
-      <span class="m-code" id="promoPrice">Code BDH50 • ₹49 Only</span>
-    </div>
-    <h2 class="m-title" id="promoHeading">Complete Semester Mastery Batch</h2>
-    <div class="m-chips" id="promoChips">
-      <span class="m-chip">📘 All Unit Notes</span>
-      <span class="m-chip">✅ 2023–26 Solved PYQs</span>
-      <span class="m-chip">🎯 VVI Guess Sets</span>
-    </div>
-    <button type="button" class="m-cta" id="promoBtn" onclick="handleStripClick()">🔓 Unlock Full Semester Batch (₹49) →</button>
-  </section>
-
   <div class="comm-card">
     <div class="comm-top">
       <div>
         <div style="font-size:13.5px;font-weight:900;color:#0F172A">📢 Join Official SBTE Channels</div>
         <div style="font-size:10.5px;color:#475569;font-weight:600;margin-top:1px">Free Notes, SBTE Exam Updates &amp; Offer Codes</div>
       </div>
-      <span style="background:#DBEAFE;color:#1D4ED8;font-size:9.5px;font-weight:900;padding:3.5px 8px;border-radius:999px;flex-shrink:0">OFFICIAL</span>
+      <span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:999px;flex-shrink:0">OFFICIAL</span>
     </div>
     <div class="comm-grid">
-      <button type="button" class="comm-btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.22)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
-      <button type="button" class="comm-btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.22)" onclick="openTgChannel()">✈️ Telegram Channel</button>
+      <button type="button" class="comm-btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.2)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
+      <button type="button" class="comm-btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.2)" onclick="openTgChannel()">✈️ Telegram Channel</button>
     </div>
   </div>
 </div>
@@ -237,11 +232,10 @@ if(!session){location.href='index.html';}else{
     if(isProUnlocked){
       const pb=document.getElementById('promoBanner');
       if(pb)pb.classList.add('vip-mode');
-      document.getElementById('promoTag').textContent='👑 VIP PRO PASS • ACTIVE';
-      document.getElementById('promoPrice').textContent=activeSem+' • Unlocked';
+      document.getElementById('promoTag').textContent='✦ VIP PRO PASS • '+activeSem.toUpperCase();
       document.getElementById('promoHeading').textContent='AI Ask 24×7 • Personal Study Tutor';
-      document.getElementById('promoChips').innerHTML='<span class="m-chip">📸 Snap &amp; Solve</span><span class="m-chip">🎙️ Hindi / English</span><span class="m-chip">⚡ Instant Steps</span>';
-      document.getElementById('promoBtn').textContent='✨ Ask AI Tutor (Photo / Voice) →';
+      document.getElementById('promoDesc').textContent='Snap any numerical or ask doubts in Hindi/English';
+      document.getElementById('promoBtn').textContent='✨ Ask AI ›';
       const hb=document.getElementById('hubBadge');
       hb.textContent='PRO ACCESS';
       hb.classList.add('pro');
