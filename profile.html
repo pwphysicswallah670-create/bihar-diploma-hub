@@ -9,7 +9,7 @@
 <meta property="og:title" content="BIHAR DIPLOMA HUB • Official SBTE App">
 <meta property="og:description" content="1st Chapter/Paper FREE DEMO in Every Subject! Download Android App or Open Web Portal. Use Code BDH50 for ₹49 Semester Pack!">
 <meta property="og:image" content="https://dpdns.org">
-<meta property="og:url" content="https://bihardiplomahubportal.dpdns.org/">
+<meta property="og:url" content="https://dpdns.org">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -21,6 +21,9 @@
   .c-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .c-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
   .offer-strip{background:#ECFDF5;border:1.5px dashed #10B981;border-radius:12px;padding:9px 12px;margin:8px 0 12px;font-size:12px;font-weight:800;color:#065F46;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  .q-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .q-chip{background:#F8FAFC;border:1px solid #CBD5E1;color:#1E293B;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;cursor:pointer}
+  .q-chip:active{background:#EFF6FF;border-color:#2563EB;color:#1D4ED8}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .btn{border:none;border-radius:13px;padding:13px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
   .btn:active{transform:scale(.97)}
@@ -35,7 +38,7 @@
   nav a.active{color:#0A3D91;font-weight:900}
 </style>
 </head>
- <body>
+<body>
 <div class="wrap">
   <div class="hero">
     <div style="display:flex;align-items:center;gap:14px;min-width:0">
@@ -54,12 +57,12 @@
       <div class="c-ico" style="background:#EFF6FF;color:#0A3D91">🎓</div>
       <div>
         <div style="font-size:15px;font-weight:900;color:#0F172A">Academic Profile &amp; Pass</div>
-        <div style="font-size:11px;color:#64748B;font-weight:600">Your active SBTE Bihar study track</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600">Synced across all your devices</div>
       </div>
     </div>
     <div class="info-row"><span style="color:#64748B;font-weight:600">Selected Branch</span><strong id="vBranch">Mechanical</strong></div>
     <div class="info-row"><span style="color:#64748B;font-weight:600">Active Semester</span><strong id="vSem">1st Sem</strong></div>
-    <div class="info-row"><span style="color:#64748B;font-weight:600">Batch Access</span><strong id="vPass" style="color:#059669">Free Demo Active</strong></div>
+    <div class="info-row"><span style="color:#64748B;font-weight:600">Batch Access</span><strong id="vPass" style="color:#059669">🟢 Free Demo Active</strong></div>
   </div>
 
   <div class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0FDF4 100%);border:1.5px solid #86EFAC">
@@ -86,12 +89,17 @@
       <div class="c-ico" style="background:#EFF6FF;color:#1D4ED8">🎧</div>
       <div>
         <div style="font-size:15px;font-weight:900;color:#0F172A">24x7 Help &amp; Student Support</div>
-        <div style="font-size:11px;color:#64748B;font-weight:600">Instant AI Tutor or WhatsApp Chat Support (No Calls)</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600">Instant AI Tutor or 1-Tap WhatsApp Support (No Calls)</div>
       </div>
+    </div>
+    <div class="q-chips">
+      <button type="button" class="q-chip" onclick="openHelpWA('1 - Payment / Instant Auto-Unlock Help')">⚡ Auto-Unlock Help</button>
+      <button type="button" class="q-chip" onclick="openHelpWA('2 - Free Demo (Notes, PYQs & VVI)')">📚 Free Demo</button>
+      <button type="button" class="q-chip" onclick="openHelpWA('3 - ₹49 Offer Coupon (BDH50)')">🎟️ ₹49 Offer</button>
     </div>
     <div class="row2">
       <a class="btn" style="background:#0A3D91;box-shadow:0 4px 12px rgba(10,61,145,.25)" href="ai-doubt.html">✨ Instant AI Help</a>
-      <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="openHelpWA()">💬 WhatsApp Chat</button>
+      <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="openHelpWA('')">💬 WhatsApp Chat</button>
     </div>
   </div>
 
@@ -107,7 +115,7 @@
     <button type="button" class="btn" style="background:#FEF2F2;color:#DC2626;border:1.5px solid #FECACA;width:100%;padding:14px;font-size:13px" onclick="logoutApp()">🚪 Logout from Account</button>
   </div>
 </div>
-  <div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
+<div class="modal" id="editModal" onclick="if(event.target===this)closeEdit()">
   <form class="mbox" onsubmit="saveEdit(event)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <h3 style="margin:0;font-size:17px;font-weight:900">Edit Student Profile</h3>
@@ -229,7 +237,7 @@ function shareWA() {
 function shareTG() {
   window.open('https://' + ['t', 'me'].join('.') + '/share/url?url=' + encodeURIComponent(APK_URL) + '&text=' + encodeURIComponent(getPromoMessage()), '_blank', 'noopener');
 }
-function openHelpWA() {
+function openHelpWA(selectedOpt) {
   const who = (sess && sess.name) ? sess.name : 'Student';
   const em = (sess && sess.email) ? sess.email : '';
   const br = (sess && sess.branch) ? sess.branch : 'Diploma';
@@ -240,11 +248,11 @@ function openHelpWA() {
     '📧 Email: ' + em + '\n' +
     '🎓 Course: ' + br + ' (' + sm + ')\n\n' +
     '👇 Select Your Issue (Type 1, 2, 3 or 4):\n' +
-    '1️⃣ Payment / UTR Unlock\n' +
-    '2️⃣ Free Demo / Notes & PYQ\n' +
-    '3️⃣ ₹49 Coupon Code (BDH50)\n' +
-    '4️⃣ Password Reset / Other\n\n' +
-    'My Option: ';
+    '1️⃣ Payment / Instant Auto-Unlock Help\n' +
+    '2️⃣ Free Demo (Notes, PYQs & VVI Sets)\n' +
+    '3️⃣ ₹49 Offer Coupon Code (BDH50)\n' +
+    '4️⃣ Login / Password Reset / Other\n\n' +
+    'My Option: ' + (selectedOpt || '');
   window.open('https://' + ['api', 'whatsapp', 'com'].join('.') + '/send?phone=' + SUPPORT_NUM + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 function copyAppLink() {
@@ -259,5 +267,3 @@ function logoutApp() {
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-
-
