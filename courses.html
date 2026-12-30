@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
+<script src="https://cashfree.com"></script>
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:96px}
@@ -51,20 +52,22 @@
   .b-meta td:last-child{text-align:right;font-weight:800;color:#0F172A}
   .b-foot{padding:14px 16px;background:#F8FAFC;border-top:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .btn{border:none;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0A3D91 0%,#2563EB 100%);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(37,99,235,.28)}
-  .btn.ok{background:linear-gradient(135deg,#059669,#10B981)}
+  .btn:disabled{opacity:.65;cursor:not-allowed}
+  .btn.ok{background:linear-gradient(135deg,#059669,#10B981);box-shadow:0 6px 16px rgba(5,150,105,.28)}
   .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;box-shadow:none}
   .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
-  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:18px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.25);max-height:92vh;overflow-y:auto}
-  .qr-wrap{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:15px;padding:13px;text-align:center;margin:10px 0}
-  .upi-box{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#EFF6FF;border:1.5px dashed #3B82F6;border-radius:10px;padding:8px 11px;margin-top:9px;font-size:12px;font-weight:800;color:#1E3A8A}
+  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.25);max-height:92vh;overflow-y:auto}
+  .pay-summary{background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #BFDBFE;border-radius:15px;padding:14px;margin:10px 0}
+  .upi-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .u-pill{background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#1E293B}
   .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;outline:none}
-  .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
   nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.98);border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:8px 0 9px;z-index:45}
   nav a{text-decoration:none;color:#64748B;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
   nav a.active{color:#1D4ED8;font-weight:900}
 </style>
 </head>
- <body>
+<body>
 <header class="topbar">
   <div class="top-in">
     <div>
@@ -81,7 +84,7 @@
       <span class="timer" id="saleTimer">Ends 11:59 PM</span>
     </div>
     <div class="hero-body">
-      <span class="offer-tag">⚡ INSTANT ACCESS AFTER PAYMENT</span>
+      <span class="offer-tag">⚡ 1-CLICK INSTANT UNLOCK</span>
       <div style="font-size:18px;font-weight:900;color:#0F172A;margin-top:8px">Complete Semester Study Pack</div>
       <div style="font-size:12px;color:#475569;margin-top:3px;line-height:1.45">Ek baar unlock karein, poore semester har mobile aur tablet par padhein.</div>
       <div class="price-box">
@@ -119,42 +122,49 @@
 </div>
 
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
-  <form class="mbox" onsubmit="submitUtr(event)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3 id="payTitle" style="margin:0;font-size:16px;font-weight:900;color:#0F172A">Buy Batch</h3>
+  <div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3 id="payTitle" style="margin:0;font-size:17px;font-weight:900;color:#0F172A">Unlock Full Batch</h3>
       <button type="button" onclick="closePay()" style="width:30px;height:30px;border-radius:50%;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
     </div>
-    <p id="priceInfo" style="margin:0 0 8px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
-    <div style="display:flex;gap:8px;margin-bottom:8px">
+    <p id="priceInfo" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
       <input type="text" id="couponInp" placeholder="Coupon code (BDH50)">
-      <button type="button" class="btn" style="padding:9px 14px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
+      <button type="button" class="btn" style="padding:10px 15px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
     </div>
-    <div class="qr-wrap">
-      <div style="font-size:11px;font-weight:800;color:#1E3A8A;margin-bottom:6px">Step 1: Scan QR or Pay via Any UPI App</div>
-      <img id="upiQrImg" alt="UPI Payment QR" style="width:175px;height:175px;border-radius:10px;background:#fff;padding:6px;border:1px solid #DBEAFE">
-      <div class="upi-box">
-        <span id="upiIdText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-        <button type="button" class="btn" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="copyUpi()">Copy UPI</button>
+    <div class="pay-summary">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;font-weight:800;color:#334155">Total Payable Amount</span>
+        <strong id="finalAmtTxt" style="font-size:20px;font-weight:900;color:#059669">₹99</strong>
       </div>
-      <a id="upiAppLink" class="btn" style="width:100%;margin-top:8px">Pay via PhonePe / GPay / Paytm / Navi</a>
+      <div style="font-size:11px;color:#475569;margin-top:4px">🔒 100% Secure RBI-Compliant Instant Checkout</div>
+      <div class="upi-badges">
+        <span class="u-pill">📱 PhonePe</span>
+        <span class="u-pill">GPay</span>
+        <span class="u-pill">Paytm</span>
+        <span class="u-pill">Navi / BHIM</span>
+        <span class="u-pill">💳 Card / NetBanking</span>
+      </div>
     </div>
-    <label style="display:block;font-size:11px;font-weight:800;color:#1E3A8A;margin-bottom:4px">Step 2: Enter 12-Digit UPI UTR Number</label>
-    <input type="tel" id="utrInp" required maxlength="12" pattern="[0-9]{12}" placeholder="e.g. 412345678901">
+    <div id="payStatusMsg" style="display:none;margin-top:10px;padding:10px;border-radius:11px;font-size:12px;font-weight:800;background:#EFF6FF;color:#1D4ED8;text-align:center"></div>
     <div class="g2">
       <button type="button" class="btn soft" onclick="closePay()">Cancel</button>
-      <button type="submit" class="btn ok">Verify &amp; Unlock</button>
+      <button type="button" id="cfPayBtn" class="btn ok" onclick="startCashfreePay()">Pay ₹99 Now →</button>
     </div>
-  </form>
+  </div>
 </div>
+
 <nav>
   <a href="home.html"><span>🏠</span>Home</a>
   <a href="courses.html" class="active"><span>🎓</span>Courses</a>
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-  <script>
-const UPI_ID = '6202116296@nyes';
-const PAYEE_NAME = 'Md Sharib Ali';
+<script>
+const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
+const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+const CF_FN_URL = SB_URL + '/functions/v1/cashfree-order';
+
 const BATCH_INFO = {
   '1st Sem': { title: '1st Semester Foundation Batch', tag: 'SBTE Odd Semester' },
   '2nd Sem': { title: '2nd Semester Foundation Batch', tag: 'SBTE Even Semester' },
@@ -164,10 +174,12 @@ const BATCH_INFO = {
   '6th Sem': { title: '6th Semester Final Batch', tag: 'SBTE Even Semester' },
   'Job & Competition': { title: 'Job & Competition Track', tag: 'SSC JE • RRB JE • Campus' }
 };
+
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!sess) { location.href = 'index.html'; }
 const branch = (sess && sess.branch) || 'Mechanical';
 const userSem = (sess && sess.sem && BATCH_INFO[sess.sem]) ? sess.sem : '1st Sem';
+const semKey = branch + '_' + userSem;
 document.getElementById('brBadge').textContent = branch + ' • ' + userSem;
 let activeAmt = 99;
 
@@ -187,14 +199,25 @@ function copyCoupon() {
   if (navigator.clipboard) navigator.clipboard.writeText('BDH50').then(() => alert('Coupon BDH50 copied! Buy Now par Apply karein.'));
   else prompt('Copy coupon code:', 'BDH50');
 }
+
 function getBought() {
   try { const a = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]'); return Array.isArray(a) ? a : []; }
   catch (e) { return []; }
 }
+
+function unlockBatchLocally(targetKey) {
+  const bought = getBought();
+  if (!bought.includes(targetKey)) {
+    bought.push(targetKey);
+    localStorage.setItem('bdh_purchased_sems', JSON.stringify(bought));
+  }
+  localStorage.removeItem('bdh_pending_order');
+  renderMyBatch();
+}
+
 function renderMyBatch() {
   const info = BATCH_INFO[userSem];
-  const key = branch + '_' + userSem;
-  const isOpen = getBought().includes(key);
+  const isOpen = getBought().includes(semKey);
   const topBtn = document.getElementById('topCtaBtn');
   if (isOpen) {
     topBtn.textContent = '✅ Full Batch Unlocked • Open Folders →';
@@ -225,91 +248,118 @@ function renderMyBatch() {
 }
 renderMyBatch();
 
-function refreshUpi() {
-  const note = 'BDH ' + branch + ' ' + userSem;
-  const upiUri = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(PAYEE_NAME) + '&am=' + encodeURIComponent(String(activeAmt)) + '&cu=INR&tn=' + encodeURIComponent(note);
-  document.getElementById('upiIdText').textContent = UPI_ID;
-  document.getElementById('upiAppLink').href = upiUri;
-  document.getElementById('upiQrImg').src = 'https://' + ['api', 'qrserver', 'com'].join('.') + '/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(upiUri);
-}
-function copyUpi() {
-  if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID).then(() => alert('UPI ID copied: ' + UPI_ID));
-  else prompt('Copy UPI ID:', UPI_ID);
-}
 function openSem() { location.href = 'materials.html?sem=' + encodeURIComponent(userSem) + '&cat=Notes'; }
+
 function openPay() {
   activeAmt = 99;
   document.getElementById('payTitle').textContent = 'Buy ' + userSem + ' Batch';
   document.getElementById('couponInp').value = '';
-  document.getElementById('utrInp').value = '';
   document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)';
-  refreshUpi();
+  document.getElementById('finalAmtTxt').textContent = '₹99';
+  document.getElementById('cfPayBtn').textContent = 'Pay ₹99 Now →';
+  document.getElementById('cfPayBtn').disabled = false;
+  document.getElementById('payStatusMsg').style.display = 'none';
   document.getElementById('payModal').style.display = 'flex';
 }
+
 function closePay() { document.getElementById('payModal').style.display = 'none'; }
+
 function applyCoupon() {
   const code = document.getElementById('couponInp').value.trim().toUpperCase();
-  if (code === 'BDH50') { activeAmt = 49; document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> <span style="color:#94A3B8;text-decoration:line-through">₹99</span> <span style="color:#059669">BDH50 Applied: ₹49</span>'; }
-  else { activeAmt = 99; document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> Invalid code • Payable: ₹99'; }
-  refreshUpi();
+  if (code === 'BDH50') {
+    activeAmt = 49;
+    document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> <span style="color:#94A3B8;text-decoration:line-through">₹99</span> <span style="color:#059669">BDH50 Applied: ₹49</span>';
+    document.getElementById('finalAmtTxt').textContent = '₹49';
+    document.getElementById('cfPayBtn').textContent = 'Pay ₹49 Now →';
+  } else {
+    activeAmt = 99;
+    document.getElementById('priceInfo').innerHTML = '<span style="color:#94A3B8;text-decoration:line-through">₹499</span> Invalid code • Payable: ₹99';
+    document.getElementById('finalAmtTxt').textContent = '₹99';
+    document.getElementById('cfPayBtn').textContent = 'Pay ₹99 Now →';
+  }
 }
 
-function isFakeUtr(utr) {
-  if (/^(\d)\1{11}$/.test(utr)) return true;
-  if ('01234567890123456789'.includes(utr)) return true;
-  if ('98765432109876543210'.includes(utr)) return true;
+async function verifyCashfreeOrder(orderId, targetKey, silent) {
+  try {
+    const res = await fetch(CF_FN_URL, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'verify',
+        order_id: orderId,
+        email: (sess && sess.email) ? sess.email : '',
+        sem_key: targetKey || semKey
+      })
+    });
+    const data = await res.json();
+    if (data && data.order_status === 'PAID') {
+      unlockBatchLocally(targetKey || semKey);
+      closePay();
+      alert('🎉 Payment Successful! Your ' + userSem + ' Batch is now unlocked!');
+      return true;
+    } else if (!silent) {
+      alert('Payment status: ' + ((data && data.order_status) || 'Pending') + '. If money was debited, refresh page in 10 seconds.');
+    }
+  } catch (e) {
+    if (!silent) alert('Could not verify payment right now. Please refresh page.');
+  }
   return false;
 }
 
-async function submitUtr(e) {
-  e.preventDefault();
-  const utr = document.getElementById('utrInp').value.trim();
-  if (!/^\d{12}$/.test(utr) || isFakeUtr(utr)) {
-    alert('Invalid UTR! Please enter a real 12-digit UPI UTR number.');
-    return;
-  }
-  const btn = e.target.querySelector('button[type="submit"]');
-  if (btn) { btn.disabled = true; btn.textContent = 'Verifying UTR...'; }
-
-  const key = branch + '_' + userSem;
-  const bought = getBought();
-  const tempBought = bought.includes(key) ? bought : bought.concat([key]);
+async function startCashfreePay() {
+  const btn = document.getElementById('cfPayBtn');
+  const statusBox = document.getElementById('payStatusMsg');
+  btn.disabled = true;
+  btn.textContent = 'Connecting Securely...';
+  statusBox.style.display = 'block';
+  statusBox.textContent = '⏳ Opening UPI / Payment Gateway...';
 
   try {
-    const sbUrl = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
-    const sbKey = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
-    const chk = await fetch(sbUrl + '/rest/v1/student_payments?utr=eq.' + encodeURIComponent(utr) + '&select=id', {
-      headers: { apikey: sbKey, Authorization: 'Bearer ' + sbKey }
+    const res = await fetch(CF_FN_URL, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'create',
+        amount: activeAmt,
+        name: (sess && sess.name) ? sess.name : 'Student',
+        email: (sess && sess.email) ? sess.email : 'student@bihardiplomahub.in'
+      })
     });
-    const dup = await chk.json();
-    if (Array.isArray(dup) && dup.length > 0) {
-      alert('This UTR number is already used on another account!');
-      if (btn) { btn.disabled = false; btn.textContent = 'Verify & Unlock'; }
-      return;
+    const order = await res.json();
+    if (!order || !order.payment_session_id) {
+      throw new Error((order && (order.message || order.error)) || 'Order creation failed');
     }
+    localStorage.setItem('bdh_pending_order', JSON.stringify({ order_id: order.order_id, sem_key: semKey }));
 
-    localStorage.setItem('bdh_purchased_sems', JSON.stringify(tempBought));
-    if (window.bdhCloudSync) {
-      const syncRes = await window.bdhCloudSync({ courseKey: key, utr: utr, amount: activeAmt });
-      if (syncRes && syncRes.ok === false) {
-        localStorage.setItem('bdh_purchased_sems', JSON.stringify(bought));
-        alert(syncRes.err || 'Payment rejected! Duplicate or invalid UTR.');
-        if (btn) { btn.disabled = false; btn.textContent = 'Verify & Unlock'; }
-        return;
-      }
-    }
-    closePay();
-    renderMyBatch();
-    alert('Payment Submitted! ' + userSem + ' Batch unlocked on your account.');
+    const cashfree = Cashfree({ mode: 'production' });
+    cashfree.checkout({
+      paymentSessionId: order.payment_session_id,
+      redirectTarget: '_modal'
+    }).then(async (result) => {
+      statusBox.textContent = '🔄 Verifying Payment...';
+      await verifyCashfreeOrder(order.order_id, semKey, false);
+      btn.disabled = false;
+      btn.textContent = 'Pay ₹' + activeAmt + ' Now →';
+    });
   } catch (err) {
-    localStorage.setItem('bdh_purchased_sems', JSON.stringify(tempBought));
-    closePay();
-    renderMyBatch();
-    alert('Batch unlocked!');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Verify & Unlock'; }
+    statusBox.style.display = 'none';
+    alert('Payment Gateway Error: ' + err.message);
+    btn.disabled = false;
+    btn.textContent = 'Pay ₹' + activeAmt + ' Now →';
   }
 }
+
+(async function autoRecoverOrder() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlOrderId = urlParams.get('order_id');
+  const savedPending = JSON.parse(localStorage.getItem('bdh_pending_order') || 'null');
+  const checkId = urlOrderId || (savedPending && savedPending.order_id);
+  const checkKey = (savedPending && savedPending.sem_key) || semKey;
+  if (checkId) {
+    await verifyCashfreeOrder(checkId, checkKey, true);
+    if (urlOrderId) window.history.replaceState({}, document.title, 'courses.html');
+  }
+})();
 </script>
 <script src="js/cloud-sync.js?v=2"></script>
 <script src="js/ai-helper.js?v=220"></script>
