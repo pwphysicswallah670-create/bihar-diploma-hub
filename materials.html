@@ -13,19 +13,21 @@
   .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1E40AF 100%); color: #fff; padding: 16px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(10,61,145,0.18); }
   .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
   .crumb-bar { margin: 14px 14px 12px; padding: 10px 14px; background: #E2E8F0; border-radius: 12px; font-size: 12px; font-weight: 800; color: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 16px; padding: 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: transform 0.12s; }
+  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 15px 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.04); transition: transform 0.12s, border-color 0.12s; }
   .folder-card:active { background: #EFF6FF; border-color: #2563EB; transform: scale(0.985); }
   .f-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-  .f-icon { width: 44px; height: 44px; border-radius: 13px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-  .f-icon.ch-free { background: #DCFCE7; color: #15803D; }
-  .f-icon.ch-paid { background: #EFF6FF; color: #1D4ED8; }
+  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15,23,42,0.08); }
+  .ico-sub { background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; }
+  .ico-note { background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%); color: #fff; }
+  .ico-vvi { background: linear-gradient(135deg, #BE185D 0%, #F43F5E 100%); color: #fff; }
   .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
   .f-sub { margin: 3px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
+  .open-pill { background: #EFF6FF; color: #0A3D91; border: 1px solid #BFDBFE; font-size: 12px; font-weight: 900; padding: 6px 12px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .paper-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
-  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
-  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .btn-row { display: flex; gap: 10px; margin-top: 14px; }
   .btn-open { flex: 1; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
   .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
@@ -40,12 +42,12 @@
   nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
-<body oncontextmenu="return false;">
+ <body oncontextmenu="return false;">
 <div class="top-bar">
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
   <div style="min-width:0">
     <h1 id="mTitle" style="margin:0; font-size:16px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Study Vault</h1>
-    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Single-Chapter Protected Reader</p>
+    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Unit-Wise Protected Reader</p>
   </div>
 </div>
 <div class="wrap">
@@ -72,6 +74,7 @@
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 <script src="js/data.js?v=260"></script>
+<script src="js/syllabus-db.js?v=1"></script>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
@@ -86,7 +89,11 @@ const q = (params.get('q') || '').trim().toLowerCase();
 const onlySaved = params.get('saved') === '1';
 const branch = (sess && sess.branch) || 'Mechanical';
 
-const SUBJECTS_DB = {
+const SVG_SUB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
+const SVG_NOTE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+const SVG_VVI = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+
+const DEFAULT_SUBJECTS_DB = {
   'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
   'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
   'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
@@ -102,68 +109,53 @@ const SUBJECTS_DB = {
   'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
   'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
 };
- const CHAPTER_MAP = {
+
+const DEFAULT_UNIT_MAP = {
   'Basic Engg. Mathematics': [
-    'Chapter-1: Trigonometry',
-    'Chapter-2: Complex Numbers',
-    'Chapter-3: Differential Calculus',
-    'Chapter-4: Integral Calculus',
-    'Chapter-5: Coordinate Geometry (2D)',
-    'Chapter-6: Vector Algebra',
-    'Chapter-7: Determinants & Matrices'
+    'Unit-1: Algebra, Determinant, Matrices & Vectors',
+    'Unit-2: Differential Calculus',
+    'Unit-3: Application of Differential Calculus',
+    'Unit-4: Co-ordinate Geometry',
+    'Unit-5: Probability and Statistics'
   ],
   'Applied Chemistry - A': [
-    'Chapter-1: Atomic Structure',
-    'Chapter-2: Chemical Bonding',
-    'Chapter-3: Water Treatment',
-    'Chapter-4: Polymers & Plastics',
-    'Chapter-5: Engineering Alloys',
-    'Chapter-6: Chemistry of Fuels',
-    'Chapter-7: Lubricants',
-    'Chapter-8: Electrochemistry',
-    'Chapter-9: Corrosion Control'
+    'Unit-1: Atomic Structure & Chemical Bonding',
+    'Unit-2: Water Treatment & Analysis',
+    'Unit-3: Engineering Materials (Polymers & Alloys)',
+    'Unit-4: Chemistry of Fuels & Lubricants',
+    'Unit-5: Electrochemistry & Corrosion Control'
   ],
   'Introduction to Artificial Intelligence': [
-    'Chapter-1: Fundamentals of AI',
-    'Chapter-2: Intelligent Agents',
-    'Chapter-3: Problem Solving & Search',
-    'Chapter-4: Knowledge Representation',
-    'Chapter-5: Machine Learning Basics',
-    'Chapter-6: Real-World AI Applications',
-    'Chapter-7: AI Ethics & Safety'
+    'Unit-1: Fundamentals of Artificial Intelligence',
+    'Unit-2: Intelligent Agents & Problem Solving',
+    'Unit-3: Knowledge Representation & Reasoning',
+    'Unit-4: Machine Learning Basics',
+    'Unit-5: AI Applications & Ethics'
   ],
   'Communication Skills (English)': [
-    'Chapter-1: Technical Communication',
-    'Chapter-2: Reading Comprehension',
-    'Chapter-3: Vocabulary & Grammar',
-    'Chapter-4: Formal Letter Writing',
-    'Chapter-5: Email & Report Writing',
-    'Chapter-6: Listening & Speaking Skills',
-    'Chapter-7: Soft Skills Development'
+    'Unit-1: Technical Communication & Barriers',
+    'Unit-2: Reading Comprehension & Vocabulary',
+    'Unit-3: Functional Grammar & Usage',
+    'Unit-4: Business Letter, Email & Report Writing',
+    'Unit-5: Presentation & Soft Skills'
   ],
   'Engineering Drawing': [
-    'Chapter-1: Drawing Instruments',
-    'Chapter-2: Lines & Lettering',
-    'Chapter-3: Engineering Curves',
-    'Chapter-4: Engineering Scales',
-    'Chapter-5: Orthographic Projections',
-    'Chapter-6: Isometric Projections',
-    'Chapter-7: Freehand Sketching',
-    'Chapter-8: AutoCAD Basics'
+    'Unit-1: Drawing Instruments, Lines & Lettering',
+    'Unit-2: Engineering Curves & Scales',
+    'Unit-3: Orthographic Projections',
+    'Unit-4: Isometric Projections',
+    'Unit-5: Freehand Sketching & CAD Basics'
   ],
   'Environmental Education & Sustainable Dev.': [
-    'Chapter-1: Ecosystem',
-    'Chapter-2: Biodiversity',
-    'Chapter-3: Air Pollution Control',
-    'Chapter-4: Water & Soil Pollution',
-    'Chapter-5: Renewable Energy',
-    'Chapter-6: Solid Waste Management',
-    'Chapter-7: Sustainable Development'
+    'Unit-1: Ecosystem & Biodiversity',
+    'Unit-2: Air & Noise Pollution Control',
+    'Unit-3: Water & Soil Pollution Control',
+    'Unit-4: Renewable Energy Sources',
+    'Unit-5: Solid Waste Management & Sustainable Dev.'
   ]
 };
-
-let selectedSubject = null;
-let selectedChapter = null;
+ let selectedSubject = null;
+let selectedUnit = null;
 let cloudRows = [];
 let currentItems = [];
 
@@ -176,18 +168,24 @@ const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 function getSubjectsList() {
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
   const key = `${branch}_${cleanSem}`;
-  if (SUBJECTS_DB[key]) return SUBJECTS_DB[key];
-  if (SUBJECTS_DB[`Mechanical_${cleanSem}`]) return SUBJECTS_DB[`Mechanical_${cleanSem}`];
-  return SUBJECTS_DB['Mechanical_1st Sem'];
+  const extSub = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
+  if (extSub && extSub.length) return extSub;
+  if (DEFAULT_SUBJECTS_DB[key]) return DEFAULT_SUBJECTS_DB[key];
+  if (DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`]) return DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`];
+  return DEFAULT_SUBJECTS_DB['Mechanical_1st Sem'];
 }
 
-function getChaptersList(sub) {
-  return CHAPTER_MAP[sub] || [
-    'Chapter-1: Core Fundamentals',
-    'Chapter-2: Basic Principles',
-    'Chapter-3: System Analysis',
-    'Chapter-4: Solved Numericals',
-    'Chapter-5: Advanced Applications'
+function getUnitsList(sub) {
+  const cleanSem = sem === 'All' ? '1st Sem' : sem;
+  const fullKey = `${branch}_${cleanSem}_${sub}`;
+  const extUnit = (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) || null;
+  if (extUnit && extUnit.length) return extUnit;
+  return DEFAULT_UNIT_MAP[sub] || [
+    'Unit-1: Core Fundamentals & Concepts',
+    'Unit-2: Theoretical Principles & Laws',
+    'Unit-3: System Analysis & Design',
+    'Unit-4: Solved Numericals & Applications',
+    'Unit-5: Advanced Engineering Practices'
   ];
 }
 
@@ -216,7 +214,7 @@ function openInAppDoc(idx) {
     return;
   }
   if (!item.url || item.url === '#') {
-    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is chapter ko padh sakte hain.');
+    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is unit ko padh sakte hain.');
     return;
   }
   localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: cleanSem }));
@@ -241,22 +239,23 @@ function toggleSave(idx) {
   renderFilesList(currentItems);
 }
 
-function resetAll() { selectedSubject = null; selectedChapter = null; renderView(); }
+function resetAll() { selectedSubject = null; selectedUnit = null; renderView(); }
 
 function goBackStep() {
-  if (selectedChapter) { selectedChapter = null; renderView(); }
+  if (selectedUnit) { selectedUnit = null; renderView(); }
   else if (selectedSubject && !onlySaved && !q) { selectedSubject = null; renderView(); }
   else { window.location.href = 'home.html'; }
 }
 
-function openSubject(sub) { selectedSubject = sub; selectedChapter = null; renderView(); }
-function openChapter(ch) { selectedChapter = ch; renderView(); }
+function openSubject(sub) { selectedSubject = sub; selectedUnit = null; renderView(); }
+function openUnit(unit) { selectedUnit = unit; renderView(); }
  function renderFilesList(items) {
   currentItems = items;
   const box = document.getElementById('mList');
   const saved = getArr('bdh_saved');
   const bought = getArr('bdh_purchased_sems');
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
+  const hasBatch = bought.includes(`${branch}_${cleanSem}`);
 
   if (!items.length) {
     box.innerHTML = `<div class="paper-card" style="text-align:center; padding:24px 16px;"><div style="font-size:28px; margin-bottom:6px;">📂</div><div style="font-size:15px; font-weight:800;">No Files Found</div><p style="font-size:12px; color:#64748B; margin:4px 0 0;">Admin se upload karte hi yahan show hone lagega.</p></div>`;
@@ -265,12 +264,13 @@ function openChapter(ch) { selectedChapter = ch; renderView(); }
 
   box.innerHTML = items.map((m, i) => {
     const isSv = saved.some(x => x.title === m.title);
-    const isUnlocked = !m.isPaid || bought.includes(`${branch}_${cleanSem}`);
+    const isUnlocked = !m.isPaid || hasBatch;
+    const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
     return `
       <div class="paper-card">
         <div class="card-top">
           <div class="card-title">${esc(m.title)}</div>
-          ${isUnlocked ? '<span class="free-pill">UNLOCKED</span>' : '<span class="paid-pill">🔒</span>'}
+          ${statusPill}
         </div>
         <div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${esc(m.subInfo || (cat + ' • In-App Protected Reader'))}</div>
         <div class="btn-row">
@@ -319,72 +319,74 @@ function renderView() {
   }
 
   document.getElementById('mTitle').textContent = `${cleanSem} • ${isVviMode ? 'VVI Questions' : 'Notes'} Vault`;
-  document.getElementById('mSub').textContent = `${branch} Engineering • Chapter-1 Free Demo`;
+  document.getElementById('mSub').textContent = hasBatch ? `${branch} Engineering • All Units Unlocked` : `${branch} Engineering • Unit-1 Free Demo`;
 
   if (!selectedSubject) {
     crumb.textContent = `${isVviMode ? 'VVI Questions' : 'Notes'} → Select Subject`;
     resetBtn.style.display = 'none';
-    const fSub = isVviMode ? 'Single-Chapter VVI Guess Sets (20 Qs/Set)' : 'Single-Chapter Handwritten Notes';
+    const fSub = hasBatch
+      ? (isVviMode ? 'All Unit-Wise VVI Guess Sets (20 Qs/Set)' : 'Complete Unit-Wise Handwritten Notes')
+      : (isVviMode ? 'Unit-Wise VVI Guess Sets • Unit-1 Free' : 'Unit-Wise Handwritten Notes • Unit-1 Free');
     box.innerHTML = getSubjectsList().map(s => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${fSub} • Ch-1 Free</p></div></div><span style="font-weight:900; color:#0A3D91; font-size:13px; white-space:nowrap;">Open →</span></div>`;
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico ico-sub">${SVG_SUB}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${fSub}</p></div></div><span class="open-pill">Open →</span></div>`;
     }).join('');
     return;
   }
 
-  const chapters = getChaptersList(selectedSubject);
+  const units = getUnitsList(selectedSubject);
 
-  if (!selectedChapter) {
-    crumb.textContent = `${selectedSubject} → Select Chapter`;
+  if (!selectedUnit) {
+    crumb.textContent = `${selectedSubject} → Select Unit`;
     resetBtn.style.display = 'inline';
-    box.innerHTML = chapters.map((ch, idx) => {
-      const safeCh = ch.replace(/'/g, "\\'");
-      const isFreeCh = idx === 0;
-      const badge = (isFreeCh || hasBatch)
-        ? `<span class="free-pill">${hasBatch && !isFreeCh ? 'UNLOCKED' : 'FREE DEMO'}</span>`
-        : `<span class="paid-pill">🔒</span>`;
+    box.innerHTML = units.map((u, idx) => {
+      const safeU = u.replace(/'/g, "\\'");
+      const isFreeUnit = idx === 0;
+      const rightTag = hasBatch
+        ? `<span class="open-pill">Open →</span>`
+        : (isFreeUnit ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
       const subDesc = isVviMode
-        ? (isFreeCh ? 'Set-1 Free Demo • Set-2 & 3 (20 Qs/Set)' : '3 VVI Practice Sets (20 Qs Each)')
-        : (isFreeCh ? 'Complete Handwritten Notes (Free Demo)' : 'Complete Handwritten Notes (Batch Only)');
-      return `<div class="folder-card" onclick="openChapter('${safeCh}')"><div class="f-left"><div class="f-icon ${isFreeCh ? 'ch-free' : 'ch-paid'}">${isFreeCh ? '🆓' : (isVviMode ? '⭐' : '📑')}</div><div style="min-width:0"><h3 class="f-title">${ch}</h3><p class="f-sub">${subDesc}</p></div></div>${badge}</div>`;
+        ? (hasBatch ? '3 VVI Guess Sets (20 Qs Each)' : (isFreeUnit ? 'Set-1 Free Demo • Set-2 & 3 (20 Qs/Set)' : '3 VVI Practice Sets (20 Qs Each)'))
+        : (hasBatch ? 'Complete Unit Handwritten Notes' : (isFreeUnit ? 'Complete Unit Notes (Free Demo)' : 'Complete Unit Handwritten Notes'));
+      return `<div class="folder-card" onclick="openUnit('${safeU}')"><div class="f-left"><div class="svg-ico ${isVviMode ? 'ico-vvi' : 'ico-note'}">${isVviMode ? SVG_VVI : SVG_NOTE}</div><div style="min-width:0"><h3 class="f-title">${u}</h3><p class="f-sub">${subDesc}</p></div></div>${rightTag}</div>`;
     }).join('');
     return;
   }
 
-  const chIndex = chapters.indexOf(selectedChapter);
-  const isFirstChapter = chIndex === 0;
+  const unitIndex = units.indexOf(selectedUnit);
+  const isFirstUnit = unitIndex === 0;
   const subKey = selectedSubject.toLowerCase().split(' ')[0];
-  const shortCh = selectedChapter.replace(/^Chapter-\d+:\s*/i, '');
-  const chKey = shortCh.toLowerCase().split(' ')[0];
+  const shortUnit = selectedUnit.replace(/^Unit-\d+:\s*/i, '');
+  const unitKey = shortUnit.toLowerCase().split(/[\s,]+/)[0];
 
-  crumb.textContent = selectedChapter;
+  crumb.textContent = selectedUnit;
   resetBtn.style.display = 'inline';
 
   const matchedCloud = cloudRows.filter(r => {
     const t = (r.title || '').toLowerCase();
     const c = (r.category || '').toLowerCase();
     const matchCat = isVviMode ? (c === 'vvi' || c.includes('imp')) : (c === 'notes');
-    return matchCat && (t.includes(chKey) || (t.includes(subKey) && t.includes(shortCh.toLowerCase().slice(0, 6))));
+    return matchCat && (t.includes(unitKey) || (t.includes(subKey) && t.includes(`unit-${unitIndex + 1}`)));
   });
 
   if (matchedCloud.length > 0) {
     const listToShow = isVviMode ? matchedCloud : [matchedCloud[0]];
     const items = listToShow.map((m, idx) => {
       const rawT = m.title || '';
-      const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstChapter || idx > 0);
-      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedChapter}` };
+      const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstUnit || idx > 0);
+      return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedUnit}` };
     });
     renderFilesList(items);
   } else {
     if (isVviMode) {
       renderFilesList([
-        { title: `${shortCh} — VVI Practice Set-1 (Top 20 Questions)`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo Set' : 'Batch Special Set'}` },
-        { title: `${shortCh} — VVI Practice Set-2 (Top 20 Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Exam Special Set` },
-        { title: `${shortCh} — VVI Practice Set-3 (Expected SBTE Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Final Revision Set` }
+        { title: `${shortUnit} — VVI Practice Set-1 (Top 20 Questions)`, url: '#', isPaid: !isFirstUnit, subInfo: `${selectedSubject} • VVI Guess Paper` },
+        { title: `${shortUnit} — VVI Practice Set-2 (Top 20 Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Exam Special Set` },
+        { title: `${shortUnit} — VVI Practice Set-3 (Expected SBTE Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Final Revision Set` }
       ]);
     } else {
       renderFilesList([
-        { title: `${shortCh} — Complete Handwritten Notes`, url: '#', isPaid: !isFirstChapter, subInfo: `${selectedSubject} • ${isFirstChapter ? 'Free Demo PDF' : 'Batch Special PDF'}` }
+        { title: `${shortUnit} — Complete Unit Handwritten Notes`, url: '#', isPaid: !isFirstUnit, subInfo: `${selectedSubject} • Handwritten Notes PDF` }
       ]);
     }
   }
@@ -412,3 +414,7 @@ fetchMaterialsCloud();
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
+
+
+ 
