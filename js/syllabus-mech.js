@@ -360,6 +360,72 @@ Object.assign(window.BDH_TOPIC_TREE, {
     ]
   }
 });
+window.BDH_SUBJECTS_DB['Mechanical_2nd Sem'] = [
+  'Applied Mathematics - A',
+  'Applied Physics - A',
+  'Fundamentals of Electrical and Electronic Engg.',
+  'Engg. Mechanics',
+  'ICT Tools',
+  'Open Educational Resources',
+  'Mechanical Workshop',
+  'Sports, Yoga and Meditation'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Applied Mathematics - A': [
+    'Unit-1: Integral Calculus and its Applications',
+    'Unit-2: Differential Equations',
+    'Unit-3: Numerical Solution of Nonlinear Equations',
+    'Unit-4: Numerical Integration',
+    'Unit-5: Probability Distribution'
+  ],
+  'Applied Physics - A': [
+    'Unit-1: Unit and Measurements',
+    'Unit-2: Circular and Rotational Motion',
+    'Unit-3: Physical Properties of Matter and Heat',
+    'Unit-4: Simple Harmonic Motion and Wave Motion',
+    'Unit-5: Modern Physics'
+  ],
+  'Fundamentals of Electrical and Electronic Engg.': [
+    'Unit-1: Basic Electrical Parameters and Concepts',
+    'Unit-2: Fundamentals of D.C. and A.C. Circuits',
+    'Unit-3: Magnetic Circuits and Electromagnetic Induction',
+    'Unit-4: Basic Electronic Components',
+    'Unit-5: Overview of Digital Electronics'
+  ],
+  'Engg. Mechanics': [
+    'Unit-1: Mechanics and Force System',
+    'Unit-2: Static Equilibrium',
+    'Unit-3: Friction',
+    'Unit-4: Centroid, Centre of Gravity and Moment of Inertia',
+    'Unit-5: Simple Lifting Machine'
+  ],
+  'ICT Tools': [
+    'Unit-1: Word Processing',
+    'Unit-2: Spreadsheets',
+    'Unit-3: Presentation Tool',
+    'Unit-4: Basics of Internet'
+  ],
+  'Open Educational Resources': [
+    'Unit-1: Open Educational Resources',
+    'Unit-2: Copyright and Open Licensing',
+    'Unit-3: Creative Common Licenses'
+  ],
+  'Mechanical Workshop': [
+    'Unit-1: Carpentry & Pattern Making Shop',
+    'Unit-2: Fitting & Bench Work Shop',
+    'Unit-3: Sheet Metal & Soldering Shop',
+    'Unit-4: Welding & Joining Shop',
+    'Unit-5: Smithy & Forging Shop'
+  ],
+  'Sports, Yoga and Meditation': [
+    'Unit-1: Sports and Exercises',
+    'Unit-2: Yoga and Meditation',
+    'Unit-3: Fitness and Wellness'
+  ]
+});
+
+
 
   
 
