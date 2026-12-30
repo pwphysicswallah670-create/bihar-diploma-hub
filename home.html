@@ -7,58 +7,58 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#0B192C">
+<meta name="theme-color" content="#060D1A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=320">
+<link rel="stylesheet" href="css/app.css?v=340">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #F1F5F9; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-user-select: none; user-select: none; }
+  body { margin: 0; background: #EEF2F6; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-user-select: none; user-select: none; padding-bottom: 66px !important; }
   input { -webkit-user-select: auto; user-select: auto; }
-  .app-shell { max-width: 540px; margin: 0 auto; min-height: calc(100vh - 66px); min-height: calc(100dvh - 66px); padding: 0 0 12px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
 
-  /* Sleek Midnight-Navy LIVE Ticker */
-  .live-ticker { background: #091322 !important; border-bottom: 1px solid rgba(148,163,184,0.2) !important; color: #F8FAFC !important; padding: 6px 12px !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
-  .live-dot { background: linear-gradient(135deg, #EF4444, #DC2626); color: #fff; font-size: 9px; font-weight: 900; padding: 2.5px 7px; border-radius: 999px; letter-spacing: 0.5px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(239,68,68,0.4); }
+  /* Top Midnight-Navy LIVE Bar */
+  .live-ticker { background: linear-gradient(90deg, #060D1A 0%, #0F172A 100%) !important; border-bottom: 1px solid rgba(56,189,248,0.22) !important; color: #E0F2FE !important; padding: 6px 12px !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; width: 100%; max-width: 100% !important; }
+  .live-dot { background: linear-gradient(135deg, #F43F5E, #E11D48); color: #fff; font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.5px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(225,29,72,0.45); }
 
-  /* Hero Header */
-  .hero-header { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%) !important; color: #fff; padding: 13px 16px 16px !important; border-radius: 0 0 24px 24px !important; margin: 0 !important; box-shadow: 0 10px 26px rgba(11,25,44,0.18) !important; }
+  /* Full-Screen Balanced Container (Zero Scroll & Zero Empty Bottom Space) */
+  .app-shell { max-width: 540px; margin: 0 auto; min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); padding: 9px 12px 10px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+
+  .hero-header { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%) !important; color: #fff; padding: 13px 14px !important; border-radius: 20px !important; margin: 0 !important; box-shadow: 0 8px 20px rgba(11,25,44,0.16) !important; border: 1px solid rgba(147,197,253,0.18); }
   .hero-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .user-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #93C5FD; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 3px; }
+  .user-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.32); color: #7DD3FC; font-size: 10px; font-weight: 800; padding: 2.5px 9px; border-radius: 999px; margin-bottom: 3px; }
   .user-name { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.2px; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .quick-pills { display: flex; gap: 7px; flex-shrink: 0; }
-  .q-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 6px 11px; border-radius: 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); transition: transform 0.1s; margin: 0; width: auto; }
+  .quick-pills { display: flex; gap: 6px; flex-shrink: 0; }
+  .q-pill { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.26); color: #fff; padding: 6px 10px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); transition: transform 0.1s; margin: 0; width: auto; }
   .q-pill:active { transform: scale(0.95); background: rgba(255,255,255,0.25); }
 
   .search-box { position: relative; }
-  .search-box input { width: 100%; height: 40px; padding: 0 14px 0 38px; border-radius: 13px; border: none; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 600; outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; }
-  .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748B; pointer-events: none; }
+  .search-box input { width: 100%; height: 39px; padding: 0 14px 0 36px; border-radius: 12px; border: none; background: #FFFFFF; color: #0F172A; font-size: 12.5px; font-weight: 600; outline: none; box-shadow: 0 3px 10px rgba(0,0,0,0.1); margin: 0; }
+  .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748B; pointer-events: none; }
 
-  /* Luxury Carbon-Slate + Champagne Gold Mastery Card & Emerald-Teal VIP PRO Card */
-  .mastery-card { margin: 0 14px; border-radius: 20px; padding: 13px 15px; background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #334155 100%); color: #fff; box-shadow: 0 10px 24px rgba(15,23,42,0.18); border: 1.5px solid rgba(245,158,11,0.45); cursor: pointer; transition: transform 0.1s; }
-  .mastery-card.vip-mode { background: linear-gradient(135deg, #0F172A 0%, #134E4A 65%, #0F766E 100%); border: 1.5px solid #2DD4BF; box-shadow: 0 10px 24px rgba(15,118,110,0.22); }
+  /* Sapphire-Cyan Mastery Card & Emerald-Teal VIP PRO Card */
+  .mastery-card { margin: 0; border-radius: 19px; padding: 12px 14px; background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #0284C7 100%); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.2); border: 1px solid rgba(191,219,254,0.45); cursor: pointer; transition: transform 0.1s; }
+  .mastery-card.vip-mode { background: linear-gradient(135deg, #064E3B 0%, #047857 60%, #0F766E 100%); border: 1.5px solid #34D399; box-shadow: 0 8px 20px rgba(4,120,87,0.22); }
   .mastery-card:active { transform: scale(0.985); }
-  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
-  .m-badge { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D; font-size: 9.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.3px; }
-  .mastery-card.vip-mode .m-badge { background: rgba(45,212,191,0.18); border-color: rgba(45,212,191,0.45); color: #99F6E4; }
-  .m-code { background: #FEF3C7; color: #92400E; font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
-  .mastery-card.vip-mode .m-code { background: #CCFBF1; color: #115E59; }
-  .m-title { margin: 0; font-size: 15px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.2px; }
-  .m-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-  .m-chip { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); color: #E2E8F0; font-size: 10px; font-weight: 700; padding: 2.5px 7px; border-radius: 6px; }
-  .m-cta { width: 100%; margin-top: 9px; margin-bottom: 0; padding: 9.5px 12px; border: none; border-radius: 11px; background: linear-gradient(90deg, #F59E0B, #FBBF24); color: #0F172A; font-size: 12.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(245,158,11,0.32); display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .mastery-card.vip-mode .m-cta { background: #2DD4BF; color: #042F2E; box-shadow: 0 4px 12px rgba(45,212,191,0.3); }
+  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .m-badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); color: #FFFFFF; font-size: 9px; font-weight: 900; padding: 2.5px 8px; border-radius: 999px; letter-spacing: 0.3px; }
+  .m-code { background: #FEF3C7; color: #92400E; font-size: 9.5px; font-weight: 900; padding: 2.5px 8px; border-radius: 999px; }
+  .mastery-card.vip-mode .m-code { background: #D1FAE5; color: #065F46; }
+  .m-title { margin: 0; font-size: 14.5px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.2px; }
+  .m-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .m-chip { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #F8FAFC; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .m-cta { width: 100%; margin-top: 8px; margin-bottom: 0; padding: 8.5px 12px; border: none; border-radius: 10px; background: #FFFFFF; color: #1E3A8A; font-size: 12px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mastery-card.vip-mode .m-cta { background: #ECFDF5; color: #065F46; }
 
-  /* Study Hub Card */
-  .hub-card { background: #FFFFFF; margin: 0 14px; border-radius: 22px; padding: 14px; border: 1px solid #E2E8F0; box-shadow: 0 8px 22px rgba(15,23,42,0.04); }
-  .hub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; padding: 0 2px; }
-  .hub-title { margin: 0; font-size: 16.5px; font-weight: 900; color: #0F172A; }
-  .hub-sub { margin: 1px 0 0; font-size: 11px; color: #64748B; font-weight: 600; }
-  .status-badge { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  .status-badge.pro { background: #0F172A; color: #2DD4BF; border-color: #2DD4BF; }
+  /* Semester Study Hub Card */
+  .hub-card { background: #FFFFFF; margin: 0; border-radius: 20px; padding: 12px 13px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+  .hub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; padding: 0 2px; }
+  .hub-title { margin: 0; font-size: 16px; font-weight: 900; color: #0F172A; }
+  .hub-sub { margin: 1px 0 0; font-size: 10.5px; color: #64748B; font-weight: 600; }
+  .status-badge { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 9.5px; font-weight: 900; padding: 3.5px 9px; border-radius: 999px; white-space: nowrap; }
+  .status-badge.pro { background: #064E3B; color: #6EE7B7; border-color: #34D399; }
 
-  .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .tile { border-radius: 15px; padding: 11px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.1s ease; }
+  .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { border-radius: 14px; padding: 10px 9px; display: flex; align-items: center; gap: 9px; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.1s ease; }
   .tile:active { transform: scale(0.97); }
   .t-blue { background: #F0F7FF; border-color: #DBEAFE; }
   .t-amber { background: #FFFBEB; border-color: #FEF3C7; }
@@ -67,16 +67,16 @@
   .t-indigo { background: #EEF2FF; border-color: #E0E7FF; }
   .t-slate { background: #F8FAFC; border-color: #E2E8F0; }
 
-  .tile-ico { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 4px 10px rgba(15,23,42,0.1); }
+  .tile-ico { width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 3px 8px rgba(15,23,42,0.1); }
   .tile-txt { min-width: 0; flex: 1; }
-  .tile-txt b { display: block; font-size: 13px; font-weight: 800; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile-txt span { display: block; font-size: 10.5px; font-weight: 600; color: #475569; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-txt b { display: block; font-size: 12.5px; font-weight: 800; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-txt span { display: block; font-size: 10px; font-weight: 600; color: #475569; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Official SBTE Broadcast Channels Card */
-  .comm-card { background: #FFFFFF; margin: 0 14px; border-radius: 20px; padding: 13px 14px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
-  .comm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
-  .comm-btn { border: none; border-radius: 12px; padding: 10px 8px; margin: 0; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s; }
+  .comm-card { background: #FFFFFF; margin: 0; border-radius: 18px; padding: 11px 13px; border: 1px solid #E2E8F0; box-shadow: 0 6px 16px rgba(15,23,42,0.04); }
+  .comm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 48px; }
+  .comm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding-right: 48px; }
+  .comm-btn { border: none; border-radius: 11px; padding: 9px 6px; margin: 0; font-size: 11px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.1s; white-space: nowrap; }
   .comm-btn:active { transform: scale(0.97); }
 
   #cgpaModal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72) !important; backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
@@ -87,30 +87,28 @@
 </script>
 </head>
 <body oncontextmenu="return false;">
-<div class="app-shell">
-  <div>
-    <div class="live-ticker">
-      <span class="live-dot">LIVE</span>
-      <marquee scrollamount="4" id="liveNoticeText">📢 SBTE Bihar Odd/Even Semester Notes, Solved PYQs (2023–26) &amp; VVI Guess Papers Updated! Use Code <b>BDH50</b> for ₹49 Batch Offer.</marquee>
-    </div>
+<div class="live-ticker">
+  <span class="live-dot">LIVE</span>
+  <marquee scrollamount="4" id="liveNoticeText">📢 SBTE Bihar Odd/Even Semester Notes, Solved PYQs (2023–26) &amp; VVI Guess Papers Updated! Use Code <b>BDH50</b> for ₹49 Batch Offer.</marquee>
+</div>
 
-    <header class="hero-header">
-      <div class="hero-row">
-        <div style="min-width:0">
-          <span class="user-tag" id="greetMeta">MECH • 1ST SEM</span>
-          <h1 class="user-name" id="greetName">Student</h1>
-        </div>
-        <div class="quick-pills">
-          <button type="button" class="q-pill" onclick="location.href='materials.html?saved=1'">🔖 Saved</button>
-          <button type="button" class="q-pill" onclick="openCgpaCalc()">🧮 CGPA</button>
-        </div>
+<div class="app-shell">
+  <header class="hero-header">
+    <div class="hero-row">
+      <div style="min-width:0">
+        <span class="user-tag" id="greetMeta">MECH • 1ST SEM</span>
+        <h1 class="user-name" id="greetName">Student</h1>
       </div>
-      <form class="search-box" onsubmit="searchRedirect(event)">
-        <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Search Notes, PYQs, Subjects...">
-      </form>
-    </header>
-  </div>
+      <div class="quick-pills">
+        <button type="button" class="q-pill" onclick="location.href='materials.html?saved=1'">🔖 Saved</button>
+        <button type="button" class="q-pill" onclick="openCgpaCalc()">🧮 CGPA</button>
+      </div>
+    </div>
+    <form class="search-box" onsubmit="searchRedirect(event)">
+      <svg class="search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search Notes, PYQs, Subjects...">
+    </form>
+  </header>
 
   <section class="mastery-card" id="promoBanner" onclick="handleStripClick()">
     <div class="m-top">
@@ -138,42 +136,42 @@
     <div class="grid-6">
       <div class="tile t-blue" onclick="goFolder(activeSem,'Notes')">
         <div class="tile-ico" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </div>
         <div class="tile-txt"><b>Notes</b><span id="subNotes">Unit-1 Free PDF</span></div>
       </div>
 
       <div class="tile t-amber" onclick="goPyq(activeSem)">
         <div class="tile-ico" style="background:linear-gradient(135deg,#D97706,#F59E0B)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
         <div class="tile-txt"><b>PYQs</b><span id="subPyq">2023–2026 Papers</span></div>
       </div>
 
       <div class="tile t-rose" onclick="goFolder(activeSem,'Imp. Qs')">
         <div class="tile-ico" style="background:linear-gradient(135deg,#BE123C,#F43F5E)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <div class="tile-txt"><b>VVI Ques</b><span id="subVvi">20 Qs Guess Sets</span></div>
       </div>
 
       <div class="tile t-emerald" onclick="location.href='test.html'">
         <div class="tile-ico" style="background:linear-gradient(135deg,#059669,#10B981)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div class="tile-txt"><b>Mock Test</b><span>Live CBT + Rank</span></div>
       </div>
 
       <div class="tile t-indigo" onclick="goFolder(activeSem,'Videos')">
         <div class="tile-ico" style="background:linear-gradient(135deg,#4338CA,#6366F1)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
         <div class="tile-txt"><b>Lectures</b><span>Topic Videos</span></div>
       </div>
 
       <div class="tile t-slate" onclick="openCurriculum()">
         <div class="tile-ico" style="background:linear-gradient(135deg,#334155,#64748B)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
         <div class="tile-txt"><b>Syllabus</b><span>SBTE Curriculum</span></div>
       </div>
@@ -182,15 +180,15 @@
 
   <div class="comm-card">
     <div class="comm-top">
-      <div>
-        <div style="font-size:13.5px;font-weight:900;color:#0F172A">📢 Join Official SBTE Channels</div>
-        <div style="font-size:10.5px;color:#475569;font-weight:600;margin-top:1px">Free Notes, SBTE Exam Updates &amp; Offer Codes</div>
+      <div style="min-width:0">
+        <div style="font-size:13px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📢 Join Official SBTE Channels</div>
+        <div style="font-size:10px;color:#475569;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Free Notes, Exam Updates &amp; Offer Codes</div>
       </div>
-      <span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:999px;flex-shrink:0">OFFICIAL</span>
+      <span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;flex-shrink:0">OFFICIAL</span>
     </div>
     <div class="comm-grid">
-      <button type="button" class="comm-btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.2)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
-      <button type="button" class="comm-btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.2)" onclick="openTgChannel()">✈️ Telegram Channel</button>
+      <button type="button" class="comm-btn" style="background:#16A34A;box-shadow:0 3px 10px rgba(22,163,74,.2)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
+      <button type="button" class="comm-btn" style="background:#0284C7;box-shadow:0 3px 10px rgba(2,132,199,.2)" onclick="openTgChannel()">✈️ Telegram Channel</button>
     </div>
   </div>
 </div>
