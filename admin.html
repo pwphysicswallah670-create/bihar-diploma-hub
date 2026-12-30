@@ -49,7 +49,7 @@
     <p id="lockMsg" style="color:#dc2626; font-size:12px; font-weight:700; margin:10px 0 0;"></p>
   </div>
 </div>
- <div id="adminBody" class="hidden">
+<div id="adminBody" class="hidden">
   <div class="admin-top">
     <div class="top-flex">
       <div>
@@ -136,7 +136,7 @@
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; font-size:15px; font-weight:800;">📚 Manage Live Materials</h3>
-        <button type="button" onclick="loadCloudItems()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+        <button type="button" onclick="syncAdminDashboard()" style="background:#eff6ff; color:#0A3D91; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
       </div>
       <input type="text" id="adminSearch" class="inp" oninput="renderFiltered()" placeholder="🔍 Search uploaded PDF by title or branch..." style="margin-bottom:6px;">
       <div id="materialList"></div>
@@ -219,20 +219,20 @@
     </div>
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="margin:0; font-size:15px; font-weight:800;">💰 Live Payments &amp; 12-Digit UTR</h3>
-        <button type="button" onclick="loadPayments()" style="background:#dcfce7; color:#15803d; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
+        <h3 style="margin:0; font-size:15px; font-weight:800;">💰 Cashfree Verified Payments</h3>
+        <button type="button" onclick="syncAdminDashboard()" style="background:#dcfce7; color:#15803d; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:800; cursor:pointer;">↻ Refresh</button>
       </div>
-      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Apne PhonePe / Paytm history ke UTR se milan karein. Fake UTR dikhe toh Block dabayein:</p>
+      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Sabhi Cashfree auto-verified batch purchases yahan live dikhte hain:</p>
       <div id="paymentList"></div>
     </div>
   </div>
- </div>
- <script src="js/data.js?v=200"></script>
+</div>
+<script src="js/data.js?v=200"></script>
 <script>
 const SECRET_ADMIN_PIN = 'BDH@8242';
-const SB_PROJECT_ID = "farwkvotkhoahkwuqpeg";
-const ADMIN_SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_PROJECT_ID)) ? SUPABASE_URL : ("https://" + SB_PROJECT_ID + ".supabase.co");
-const ADMIN_SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : "sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego";
+const SB_PROJECT_ID = 'farwkvotkhoahkwuqpeg';
+const ADMIN_SB_URL = 'https://' + SB_PROJECT_ID + '.supabase.co';
+const ADMIN_SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 let allCloudRows = [];
 
 const SBTE_SUBJECTS = {
@@ -261,7 +261,7 @@ function switchAdminTab(tab) {
   document.getElementById('secMaterials').classList.toggle('hidden', tab !== 'mat');
   document.getElementById('secMock').classList.toggle('hidden', tab !== 'mock');
   document.getElementById('secPayments').classList.toggle('hidden', tab !== 'pay');
-  if (tab === 'pay') loadPayments();
+  if (tab === 'pay' || tab === 'mat') syncAdminDashboard();
   if (tab === 'mock') loadMockQuestions();
 }
 
@@ -276,8 +276,7 @@ function unlockAdmin() {
     localStorage.removeItem('bdh_admin_tries');
     document.getElementById('adminLock').classList.add('hidden');
     document.getElementById('adminBody').classList.remove('hidden');
-    loadCloudItems();
-    loadPayments();
+    syncAdminDashboard();
   } else {
     const tries = Number(localStorage.getItem('bdh_admin_tries') || 0) + 1;
     localStorage.setItem('bdh_admin_tries', tries);
@@ -290,19 +289,53 @@ function unlockAdmin() {
   }
 }
 
+async function syncAdminDashboard() {
+  try {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/rpc/bdh_admin_dashboard', {
+      method: 'POST',
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_pin: SECRET_ADMIN_PIN })
+    });
+    const data = await res.json();
+    if (data && Array.isArray(data.materials)) {
+      allCloudRows = data.materials;
+      document.getElementById('totalUploads').textContent = allCloudRows.length + ' Items';
+      renderFiltered();
+    }
+    if (data && Array.isArray(data.payments)) {
+      renderPaymentsList(data.payments);
+    }
+  } catch (e) {}
+}
+
+function renderPaymentsList(rows) {
+  const box = document.getElementById('paymentList');
+  document.getElementById('totalPayments').textContent = rows.length + ' Sales';
+  box.innerHTML = rows.length ? rows.map(p =>
+    '<div class="item-row">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+        '<span class="pay-badge">₹' + (p.amount || '49') + ' • ' + (p.course_key || p.sem_key || '') + '</span>' +
+        '<button type="button" class="btn-del" onclick="revokePayment(' + p.id + ',\'' + p.email + '\',\'' + (p.course_key || p.sem_key || '') + '\')">Revoke</button>' +
+      '</div>' +
+      '<div style="font-size:13px;font-weight:900;color:#0A3D91;margin:6px 0 2px;">Cashfree Ref: ' + (p.utr || 'PAID') + '</div>' +
+      '<div style="font-size:11px;color:#64748b;">' + p.email + '</div>' +
+    '</div>'
+  ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:14px 0;">No batch purchases recorded yet.</p>';
+}
+
 async function publishNotice() {
   const txt = (document.getElementById('noticeInput').value || '').trim();
   if (!txt) { alert('Please type a notice message first!'); return; }
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: window.location.origin + '/' })
     });
     if (res.ok) {
       document.getElementById('noticeInput').value = '';
       alert('📢 Live Notice Updated on Student Home Page!');
-      loadCloudItems();
+      syncAdminDashboard();
     }
   } catch (e) { alert('Error updating notice.'); }
 }
@@ -324,10 +357,10 @@ async function addMaterial(e) {
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(payload)
     });
-    if (res.ok) { e.target.reset(); alert('✅ Published Live!'); loadCloudItems(); }
+    if (res.ok) { e.target.reset(); alert('✅ Published Live!'); syncAdminDashboard(); }
     else { alert('Error: ' + await res.text()); }
   } catch (err) { alert('Network Error: ' + err.message); }
   btn.disabled = false; btn.textContent = '🚀 Publish Live Now';
@@ -337,9 +370,9 @@ async function deleteItem(id) {
   if (!confirm('Delete this item permanently?')) return;
   await fetch(ADMIN_SB_URL + '/rest/v1/materials?id=eq.' + id, {
     method: 'DELETE',
-    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
   });
-  loadCloudItems();
+  syncAdminDashboard();
 }
 
 function renderFiltered() {
@@ -361,20 +394,6 @@ function renderFiltered() {
     '</div>'
   ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
 }
-
-async function loadCloudItems() {
-  const box = document.getElementById('materialList');
-  box.innerHTML = '<p style="text-align:center; color:#64748b; font-size:12px;">Loading cloud vault...</p>';
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials?select=*&order=created_at.desc', {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
-    });
-    const list = await res.json();
-    allCloudRows = Array.isArray(list) ? list : [];
-    document.getElementById('totalUploads').textContent = allCloudRows.length + ' Items';
-    renderFiltered();
-  } catch (e) { box.innerHTML = '<p style="text-align:center; color:#dc2626; font-size:12px;">Could not load items.</p>'; }
-}
  async function addSingleMockQ(e) {
   e.preventDefault();
   const btn = document.getElementById('mqAddBtn');
@@ -394,7 +413,7 @@ async function loadCloudItems() {
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(payload)
     });
     if (res.ok) {
@@ -439,7 +458,7 @@ async function bulkUploadMockQ() {
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
       method: 'POST',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify(rows)
     });
     if (res.ok) {
@@ -455,7 +474,7 @@ async function deleteMockQ(id) {
   if (!confirm('Delete this question?')) return;
   await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?id=eq.' + id, {
     method: 'DELETE',
-    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
   });
   loadMockQuestions();
 }
@@ -465,7 +484,7 @@ async function loadMockQuestions() {
   box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:12px;">Loading questions...</p>';
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?select=*&order=id.desc&limit=50', {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
     });
     const list = await res.json();
     const arr = Array.isArray(list) ? list : [];
@@ -483,14 +502,15 @@ async function loadMockQuestions() {
     ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:12px 0;">No questions added yet.</p>';
   } catch (e) { box.innerHTML = '<p style="text-align:center;color:#dc2626;font-size:12px;">Error loading questions.</p>'; }
 }
- async function findStudentAccount() {
+
+async function findStudentAccount() {
   const em = (document.getElementById('stuSearchEmail').value || '').trim().toLowerCase();
   const box = document.getElementById('stuResetBox');
   if (!em) return;
   box.innerHTML = '<div style="font-size:12px;color:#64748b;">Searching...</div>';
   try {
     const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(em) + '&select=*', {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
     });
     const rows = await r.json();
     if (Array.isArray(rows) && rows.length > 0) {
@@ -514,22 +534,22 @@ async function resetStudentPass(email) {
   if (np.length < 4) { alert('Enter at least 4 characters.'); return; }
   const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email), {
     method: 'PATCH',
-    headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ pass: np })
   });
   if (r.ok) alert('Password updated! New password: ' + np);
   else alert('Could not update password.');
 }
 
-async function revokeFakePayment(payId, email, courseKey) {
-  if (!confirm('Block this Fake UTR and lock student batch?')) return;
+async function revokePayment(payId, email, courseKey) {
+  if (!confirm('Revoke this payment and lock student batch?')) return;
   try {
     await fetch(ADMIN_SB_URL + '/rest/v1/student_payments?id=eq.' + payId, {
       method: 'DELETE',
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
     });
     const accRes = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email) + '&select=purchased_sems', {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
     });
     const accRows = await accRes.json();
     if (Array.isArray(accRows) && accRows.length > 0) {
@@ -537,37 +557,13 @@ async function revokeFakePayment(payId, email, courseKey) {
       const updated = oldList.filter(k => k !== courseKey);
       await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email), {
         method: 'PATCH',
-        headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+        headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ purchased_sems: updated })
       });
     }
-    alert('Fake UTR Blocked & Student Batch Locked!');
-    loadPayments();
-  } catch (e) { alert('Error blocking payment.'); }
-}
-
-async function loadPayments() {
-  const box = document.getElementById('paymentList');
-  box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:12px;">Loading payment records...</p>';
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/student_payments?select=*&order=id.desc', {
-      headers: { 'apikey': ADMIN_SB_KEY, 'Authorization': 'Bearer ' + ADMIN_SB_KEY }
-    });
-    const rows = await res.json();
-    if (Array.isArray(rows)) {
-      document.getElementById('totalPayments').textContent = rows.length + ' Sales';
-      box.innerHTML = rows.length ? rows.map(p =>
-        '<div class="item-row">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<span class="pay-badge">Rs.' + (p.amount || '49') + ' • ' + (p.course_key || '') + '</span>' +
-            '<button type="button" class="btn-del" onclick="revokeFakePayment(' + p.id + ',\'' + p.email + '\',\'' + (p.course_key || '') + '\')">Block Fake</button>' +
-          '</div>' +
-          '<div style="font-size:13px;font-weight:900;color:#0A3D91;margin:6px 0 2px;">UTR: ' + p.utr + '</div>' +
-          '<div style="font-size:11px;color:#64748b;">' + p.email + '</div>' +
-        '</div>'
-      ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:14px 0;">No batch purchases recorded yet.</p>';
-    }
-  } catch (e) { box.innerHTML = '<p style="text-align:center;color:#dc2626;font-size:12px;">Could not load payments.</p>'; }
+    alert('Payment Revoked & Student Batch Locked!');
+    syncAdminDashboard();
+  } catch (e) { alert('Error revoking payment.'); }
 }
 </script>
 </body>
