@@ -5,73 +5,80 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="css/app.css?v=350">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:#F4F6FB;color:#0F172A;padding-bottom:96px}
-  .wrap{max-width:560px;margin:0 auto}
-  .topbar{background:linear-gradient(135deg,#0A3D91 0%,#1D4ED8 100%);color:#fff;padding:15px 16px;position:sticky;top:0;z-index:45;box-shadow:0 6px 20px rgba(10,61,145,.22)}
-  .top-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .br-pill{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap}
-  .hero{background:#fff;margin:14px 12px;border-radius:22px;border:1.5px solid #BFDBFE;overflow:hidden;box-shadow:0 12px 30px rgba(10,61,145,.09)}
-  .hero-bar{background:linear-gradient(90deg,#D97706 0%,#F59E0B 100%);color:#fff;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.3px}
-  .timer{background:#FFFBEB;color:#B45309;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
-  .hero-body{padding:16px}
-  .offer-tag{display:inline-flex;align-items:center;gap:4px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px}
-  .price-box{margin-top:12px;background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #DBEAFE;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  body{margin:0;background:#EEF2F6;color:#0F172A;padding-bottom:84px;-webkit-user-select:none;user-select:none}
+  input{-webkit-user-select:auto;user-select:auto}
+  .wrap{max-width:540px;margin:0 auto;padding:0 !important}
+
+  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:15px 16px !important;border-radius:0 0 24px 24px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 8px 22px rgba(11,25,44,.2) !important}
+  .top-in{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+  /* Luxury Exam Pass Hero Card */
+  .hero{background:#FFFFFF;margin:13px 13px 0;border-radius:22px;border:1px solid #CBD5E1;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+  .hero-bar{background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 100%);color:#F8FAFC;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.3px}
+  .timer{background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#FCD34D;padding:3.5px 10px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+  .hero-body{padding:15px}
+  .offer-tag{display:inline-flex;align-items:center;gap:4px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:10px;font-weight:900;padding:3.5px 10px;border-radius:999px}
+  .price-box{margin-top:11px;background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #DBEAFE;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .p-old{font-size:13px;color:#94A3B8;text-decoration:line-through;font-weight:700}
-  .p-mid{font-size:28px;font-weight:900;color:#0F172A;line-height:1}
-  .p-final{background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-size:11px;font-weight:900;padding:7px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(5,150,105,.25)}
-  .hero-cta{width:100%;margin-top:13px;padding:14px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#0A3D91 0%,#2563EB 100%);color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.32);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+  .p-mid{font-size:27px;font-weight:900;color:#0F172A;line-height:1}
+  .p-final{background:linear-gradient(135deg,#064E3B 0%,#0F766E 100%);color:#ECFDF5;border:1px solid #34D399;font-size:11px;font-weight:900;padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(6,78,59,.18)}
+  .hero-cta{width:100%;margin-top:12px;margin-bottom:0;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(11,25,44,.24);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s}
   .hero-cta:active{transform:scale(.98)}
-  .hero-cta.ok{background:linear-gradient(135deg,#059669,#10B981);box-shadow:0 8px 20px rgba(5,150,105,.28)}
-  .cpn-row{margin-top:11px;background:#FFFBEB;border:1.5px dashed #F59E0B;border-radius:14px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cpn-btn{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:9px;padding:7px 13px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
-  .sec-box{background:#fff;margin:14px 12px;border-radius:22px;border:1px solid #E2E8F0;padding:16px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-  .sec-title{margin:0 0 12px;font-size:14px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
+  .hero-cta.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%);box-shadow:0 8px 20px rgba(4,120,87,.24)}
+  .cpn-row{margin-top:10px;background:#F8FAFC;border:1.5px dashed #93C5FD;border-radius:13px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cpn-btn{width:auto;margin:0;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:9px;padding:6px 12px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
+
+  /* Modern EdTech Feature Comparison Card */
+  .sec-box{background:#FFFFFF;margin:13px 13px 0;border-radius:22px;border:1px solid #E2E8F0;padding:15px 14px;box-shadow:0 8px 22px rgba(15,23,42,.04)}
+  .sec-title{margin:0 0 11px;font-size:14.5px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
   table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
-  table.cmp th,table.cmp td{padding:10px 8px;border-bottom:1px solid #F1F5F9;text-align:left}
+  table.cmp th,table.cmp td{padding:9.5px 7px;border-bottom:1px solid #F1F5F9;text-align:left}
   table.cmp th{font-size:10px;text-transform:uppercase;color:#64748B;font-weight:800;background:#F8FAFC}
-  table.cmp th.c,table.cmp td.c{text-align:center;width:82px}
-  table.cmp th:nth-child(3){background:#EFF6FF;color:#1D4ED8;font-weight:900;border-top:2px solid #2563EB;border-left:1.5px solid #BFDBFE;border-right:1.5px solid #BFDBFE;border-top-right-radius:10px}
-  table.cmp td:nth-child(3){background:#F5F9FF;border-left:1.5px solid #DBEAFE;border-right:1.5px solid #DBEAFE}
+  table.cmp th.c,table.cmp td.c{text-align:center;width:86px}
+  table.cmp th:nth-child(3){background:#0B192C;color:#7DD3FC;font-weight:900;border-top-left-radius:10px;border-top-right-radius:10px}
+  table.cmp td:nth-child(3){background:#F8FAFC;border-left:1.5px solid #DBEAFE;border-right:1.5px solid #DBEAFE}
   table.cmp tr:last-child td{border-bottom:none}
-  table.cmp tr:last-child td:nth-child(3){border-bottom:2px solid #2563EB;border-bottom-left-radius:10px;border-bottom-right-radius:10px}
-  .demo-pill{display:inline-block;background:#ECFDF5;color:#059669;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .batch-pill{display:inline-block;background:#2563EB;color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .yes{color:#1D4ED8;font-weight:900}
+  table.cmp tr:last-child td:nth-child(3){border-bottom:2px solid #1E3A8A;border-bottom-left-radius:10px;border-bottom-right-radius:10px}
+  .demo-pill{display:inline-block;background:#F1F5F9;color:#475569;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .batch-pill{display:inline-block;background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .yes{color:#059669;font-weight:900;font-size:14px}
   .no{display:inline-block;background:#F1F5F9;color:#64748B;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px}
-  .batch{background:#fff;margin:14px 12px;border-radius:22px;border:1.5px solid #93C5FD;overflow:hidden;box-shadow:0 12px 28px rgba(29,78,216,.10)}
-  .batch.open{border-color:#10B981}
-  .b-head{background:linear-gradient(135deg,#EFF6FF 0%,#E0E7FF 100%);padding:15px 16px;border-bottom:1px solid #DBEAFE}
-  .batch.open .b-head{background:linear-gradient(135deg,#ECFDF5 0%,#D1FAE5 100%);border-bottom-color:#A7F3D0}
-  .b-tag{display:inline-block;font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px;background:#2563EB;color:#fff}
-  .b-tag.ok{background:#059669}
+
+  /* Selected Foundation Batch Card */
+  .batch{background:#FFFFFF;margin:13px 13px 10px;border-radius:22px;border:1.5px solid #BFDBFE;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+  .batch.open{border-color:#34D399}
+  .b-head{background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);color:#fff;padding:14px 16px}
+  .batch.open .b-head{background:linear-gradient(135deg,#064E3B 0%,#0F766E 100%)}
+  .b-tag{display:inline-block;font-size:10px;font-weight:900;padding:3.5px 10px;border-radius:999px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#7DD3FC}
+  .batch.open .b-tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#ECFDF5}
   .b-meta{width:100%;border-collapse:collapse;font-size:12px;color:#475569}
-  .b-meta td{padding:11px 16px;border-bottom:1px solid #F1F5F9}
+  .b-meta td{padding:10px 16px;border-bottom:1px solid #F1F5F9}
   .b-meta td:last-child{text-align:right;font-weight:800;color:#0F172A}
-  .b-foot{padding:14px 16px;background:#F8FAFC;border-top:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .btn{border:none;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0A3D91 0%,#2563EB 100%);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(37,99,235,.28)}
+  .b-foot{padding:13px 16px;background:#F8FAFC;border-top:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{width:auto;margin:0;border:none;border-radius:12px;padding:11px 17px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(11,25,44,.22)}
   .btn:disabled{opacity:.65;cursor:not-allowed}
-  .btn.ok{background:linear-gradient(135deg,#059669,#10B981);box-shadow:0 6px 16px rgba(5,150,105,.28)}
+  .btn.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%);box-shadow:0 6px 16px rgba(4,120,87,.24)}
   .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;box-shadow:none}
-  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
-  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.25);max-height:92vh;overflow-y:auto}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
+  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
   .pay-summary{background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #BFDBFE;border-radius:15px;padding:14px;margin:10px 0}
   .upi-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .u-pill{background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#1E293B}
-  .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;outline:none}
+  .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;outline:none;margin:0}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-  nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.98);border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:8px 0 9px;z-index:45}
-  nav a{text-decoration:none;color:#64748B;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
-  nav a.active{color:#1D4ED8;font-weight:900}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="top-in">
     <div>
-      <h1 style="margin:0;font-size:17px;font-weight:900">My Semester Batch</h1>
-      <div style="font-size:11px;color:#DBEAFE;font-weight:600;margin-top:1px">BIHAR DIPLOMA HUB Exam Store</div>
+      <h1 style="margin:0;font-size:17px;font-weight:900;color:#fff">My Semester Batch</h1>
+      <div style="font-size:11px;color:#93C5FD;font-weight:600;margin-top:1px">BIHAR DIPLOMA HUB Exam Store</div>
     </div>
     <span class="br-pill" id="brBadge">Mechanical • 1st Sem</span>
   </div>
@@ -79,12 +86,12 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-bar">
-      <span>🔥 SEMESTER EXAM SALE • 80% OFF</span>
+      <span>⚡ SEMESTER EXAM SALE • 80% OFF</span>
       <span class="timer" id="saleTimer">Ends 11:59 PM</span>
     </div>
     <div class="hero-body">
-      <span class="offer-tag">⚡ 1-CLICK INSTANT UNLOCK</span>
-      <div style="font-size:18px;font-weight:900;color:#0F172A;margin-top:8px">Complete Semester Study Pack</div>
+      <span class="offer-tag">✦ 1-CLICK INSTANT UNLOCK</span>
+      <div style="font-size:18px;font-weight:900;color:#0F172A;margin-top:8px">Complete Semester Mastery Pack</div>
       <div style="font-size:12px;color:#475569;margin-top:3px;line-height:1.45">Ek baar unlock karein, poore semester har mobile aur tablet par padhein.</div>
       <div class="price-box">
         <div style="display:flex;align-items:baseline;gap:8px">
@@ -95,24 +102,24 @@
       </div>
       <button type="button" id="topCtaBtn" class="hero-cta" onclick="openPay()">🔓 Unlock Full Semester Batch (₹49) →</button>
       <div class="cpn-row">
-        <div style="font-size:11px;line-height:1.4">🎟️ Coupon Code: <b style="font-size:13px;color:#92400E">BDH50</b><br><span style="color:#78350F;font-weight:600">₹99 par seedha ₹50 ki extra chhoot</span></div>
+        <div style="font-size:11px;line-height:1.4">🎟️ Coupon Code: <b style="font-size:13px;color:#1D4ED8">BDH50</b><br><span style="color:#475569;font-weight:600">₹99 par seedha ₹50 ki extra chhoot</span></div>
         <button type="button" class="cpn-btn" onclick="copyCoupon()">Copy Code</button>
       </div>
     </div>
   </section>
 
   <section class="sec-box">
-    <h2 class="sec-title"><span>📊 Free Demo vs Full Batch</span><span style="font-size:10px;color:#2563EB;background:#EFF6FF;padding:3px 8px;border-radius:999px;font-weight:800">Comparison</span></h2>
+    <h2 class="sec-title"><span>📊 Free Demo vs Full Batch</span><span style="font-size:10px;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px;font-weight:800">Comparison</span></h2>
     <table class="cmp">
       <thead>
-        <tr><th>Folder / Resource</th><th class="c">Demo</th><th class="c">⭐ Batch</th></tr>
+        <tr><th>Folder / Resource</th><th class="c">Demo</th><th class="c">★ Batch</th></tr>
       </thead>
       <tbody>
-        <tr><td style="font-weight:600;color:#1E293B">Single-Chapter Notes</td><td class="c"><span class="demo-pill">Ch-1 Free</span></td><td class="c"><span class="batch-pill">All Chapters</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">10-Year Solved PYQs</td><td class="c"><span class="demo-pill">2026 Free</span></td><td class="c"><span class="batch-pill">2017–2026</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">VVI Guess &amp; Model Sets</td><td class="c"><span class="demo-pill">Ch-1 Free</span></td><td class="c"><span class="batch-pill">All Sets</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">Curriculum &amp; Syllabus</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">CBT Mock Tests &amp; AI Tutor</td><td class="c"><span class="no">Limited</span></td><td class="c"><span class="batch-pill">Full</span></td></tr>
+        <tr><td style="font-weight:600;color:#1E293B">Unit-Wise Notes</td><td class="c"><span class="demo-pill">Unit-1 Free</span></td><td class="c"><span class="batch-pill">All Units</span></td></tr>
+        <tr><td style="font-weight:600;color:#1E293B">Solved PYQs (2023–26)</td><td class="c"><span class="demo-pill">2026 Free</span></td><td class="c"><span class="batch-pill">All Years</span></td></tr>
+        <tr><td style="font-weight:600;color:#1E293B">VVI Guess Sets (20 Qs)</td><td class="c"><span class="demo-pill">Unit-1 Free</span></td><td class="c"><span class="batch-pill">All Sets</span></td></tr>
+        <tr><td style="font-weight:600;color:#1E293B">SBTE Curriculum &amp; Syllabus</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+        <tr><td style="font-weight:600;color:#1E293B">CBT Mock Tests &amp; AI Tutor</td><td class="c"><span class="no">Limited</span></td><td class="c"><span class="batch-pill">Full Access</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -124,7 +131,7 @@
   <div class="mbox">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <h3 id="payTitle" style="margin:0;font-size:17px;font-weight:900;color:#0F172A">Unlock Full Batch</h3>
-      <button type="button" onclick="closePay()" style="width:30px;height:30px;border-radius:50%;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
+      <button type="button" onclick="closePay()" style="width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
     </div>
     <p id="priceInfo" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
     <div style="display:flex;gap:8px;margin-bottom:10px">
@@ -241,17 +248,17 @@ function renderMyBatch() {
   document.getElementById('courseList').innerHTML =
     '<article class="batch ' + (isOpen ? 'open' : '') + '">' +
       '<div class="b-head"><div>' +
-        '<span class="b-tag ' + (isOpen ? 'ok' : '') + '">' + (isOpen ? '✅ UNLOCKED PASS' : info.tag) + '</span>' +
-        '<h3 style="margin:7px 0 2px;font-size:17px;font-weight:900;color:#0F172A">' + info.title + '</h3>' +
-        '<div style="font-size:11px;font-weight:700;color:#1E3A8A">' + branch + ' Branch • Aapke Account ka Selected Batch</div>' +
+        '<span class="b-tag">' + (isOpen ? '✦ UNLOCKED PASS' : info.tag) + '</span>' +
+        '<h3 style="margin:7px 0 2px;font-size:17px;font-weight:900;color:#FFFFFF">' + info.title + '</h3>' +
+        '<div style="font-size:11px;font-weight:600;color:#CBD5E1">' + branch + ' Branch • Aapke Account ka Selected Batch</div>' +
       '</div></div>' +
       '<table class="b-meta">' +
-        '<tr><td>📁 Included Folders</td><td>Notes, 10-Yr PYQ, VVI Sets</td></tr>' +
+        '<tr><td>📁 Included Folders</td><td>Notes, 2023–26 PYQ, VVI Sets</td></tr>' +
         '<tr><td>📱 Validity &amp; Access</td><td>Full Semester • All Devices</td></tr>' +
-        '<tr><td>🤖 Extra Support</td><td>Mock Tests + AI Doubt Solver</td></tr>' +
+        '<tr><td>🤖 Extra Support</td><td>Mock Tests + 24×7 AI Tutor</td></tr>' +
       '</table>' +
       '<div class="b-foot">' + (isOpen
-        ? '<span style="font-size:13px;font-weight:900;color:#047857">Active on Your Account</span><button type="button" class="btn ok" onclick="openSem()">Open Folders →</button>'
+        ? '<span style="font-size:13px;font-weight:900;color:#065F46">Active on Your Account</span><button type="button" class="btn ok" onclick="openSem()">Open Folders →</button>'
         : '<div><div><span class="p-old">₹499</span> <strong style="font-size:22px;color:#0F172A">₹99</strong></div><div style="font-size:11px;font-weight:800;color:#059669">Apply BDH50 → Sirf ₹49</div></div><button type="button" class="btn" onclick="openPay()">Buy Now →</button>') +
       '</div>' +
     '</article>';
@@ -288,7 +295,6 @@ function applyCoupon() {
     document.getElementById('cfPayBtn').textContent = 'Pay ₹99 Now →';
   }
 }
-
 async function verifyCashfreeOrder(orderId, targetKey, silent) {
   try {
     const res = await fetch(CF_FN_URL, {
@@ -372,7 +378,7 @@ async function startCashfreePay() {
   }
 })();
 </script>
-<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/cloud-sync.js?v=3"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
