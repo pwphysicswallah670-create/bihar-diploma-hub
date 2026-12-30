@@ -139,8 +139,8 @@ function startMic() {
 function quickReply(raw) {
   const q = raw.toLowerCase().trim(), nm = esc(sess && sess.name ? sess.name : 'Student');
   if (/^(hi|hello|hlo|hey|namaste|salam|hii|how are you)\b/.test(q) && q.length < 18) return 'Namaste <b>' + nm + '</b>! Main bilkul theek hoon. Bataiye aaj kya help karun?';
-  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon')) return '<b>Payment &amp; Batch Unlock:</b><br>1. <b>Courses</b> tab mein Semester chunein.<br>2. Coupon <b>BDH50</b> lagayein (price <b>₹49</b>).<br>3. UPI se pay karke <b>12-digit UTR</b> dalein.';
-  if (q.includes('pdf') || q.includes('pyq')) return '<b>PDF &amp; PYQ Guide:</b><br>Sabhi Notes aur PYQs seedha app ke andar khulte hain. Upar FREE DEMO files sabke liye khuli hain.';
+  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon') || q.includes('utr')) return '<b>Payment &amp; Instant Auto-Unlock:</b><br>1. <b>Courses</b> tab mein apna Semester chunein.<br>2. Coupon <b>BDH50</b> lagayein (price <b>₹49</b>).<br>3. <b>PhonePe, GPay, Paytm ya Card</b> se pay karte hi aapka batch <b>1 second mein apne आप unlock</b> ho jayega!';
+  if (q.includes('pdf') || q.includes('pyq')) return '<b>PDF &amp; PYQ Guide:</b><br>Sabhi Notes aur 10-Yr PYQs seedha app ke andar khulte hain. Upar FREE DEMO files sabke liye khuli hain.';
   return null;
 }
 async function timedFetch(url, opt, ms) {
