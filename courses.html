@@ -5,64 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=350">
+<link rel="stylesheet" href="css/app.css?v=360">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:#EEF2F6;color:#0F172A;padding-bottom:84px;-webkit-user-select:none;user-select:none}
   input{-webkit-user-select:auto;user-select:auto}
   .wrap{max-width:540px;margin:0 auto;padding:0 !important}
 
-  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:15px 16px !important;border-radius:0 0 24px 24px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 8px 22px rgba(11,25,44,.2) !important}
+  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:14px 16px !important;border-radius:0 0 24px 24px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 8px 22px rgba(11,25,44,.2) !important}
   .top-in{max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:5.5px 12px;border-radius:999px;white-space:nowrap}
 
-  /* Luxury Exam Pass Hero Card */
-  .hero{background:#FFFFFF;margin:13px 13px 0;border-radius:22px;border:1px solid #CBD5E1;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.06)}
-  .hero-bar{background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 100%);color:#F8FAFC;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.3px}
-  .timer{background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#FCD34D;padding:3.5px 10px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
-  .hero-body{padding:15px}
-  .offer-tag{display:inline-flex;align-items:center;gap:4px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:10px;font-weight:900;padding:3.5px 10px;border-radius:999px}
-  .price-box{margin-top:11px;background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #DBEAFE;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Unified Luxury Batch Pass Card */
+  .pass-card{margin:13px 13px 0;border-radius:22px;background:linear-gradient(145deg,#0F172A 0%,#1E1B4B 52%,#1E3A8A 100%);color:#fff;box-shadow:0 12px 28px rgba(15,23,42,.22);border:1.5px solid rgba(147,197,253,.32);overflow:hidden}
+  .pass-card.open{background:linear-gradient(145deg,#064E3B 0%,#047857 55%,#0F766E 100%);border-color:#34D399;box-shadow:0 12px 28px rgba(4,120,87,.22)}
+  .pass-bar{background:rgba(0,0,0,.26);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .timer{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+  .pass-card.open .timer{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#ECFDF5}
+  .pass-body{padding:15px}
+  .b-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:3.5px 10px;border-radius:999px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#7DD3FC}
+  .pass-card.open .b-tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#ECFDF5}
+  .perk-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .perk-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E2E8F0;font-size:10.5px;font-weight:700;padding:3.5px 9px;border-radius:8px}
+
+  .price-strip{margin-top:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:15px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .p-old{font-size:13px;color:#94A3B8;text-decoration:line-through;font-weight:700}
-  .p-mid{font-size:27px;font-weight:900;color:#0F172A;line-height:1}
-  .p-final{background:linear-gradient(135deg,#064E3B 0%,#0F766E 100%);color:#ECFDF5;border:1px solid #34D399;font-size:11px;font-weight:900;padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(6,78,59,.18)}
-  .hero-cta{width:100%;margin-top:12px;margin-bottom:0;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(11,25,44,.24);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s}
+  .p-mid{font-size:26px;font-weight:900;color:#FFFFFF;line-height:1}
+  .p-final{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:11px;font-weight:900;padding:5.5px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.3)}
+
+  .hero-cta{width:100%;margin-top:12px;margin-bottom:0;padding:13px 16px;border:none;border-radius:14px;background:#FFFFFF;color:#0B192C;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s}
   .hero-cta:active{transform:scale(.98)}
-  .hero-cta.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%);box-shadow:0 8px 20px rgba(4,120,87,.24)}
-  .cpn-row{margin-top:10px;background:#F8FAFC;border:1.5px dashed #93C5FD;border-radius:13px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cpn-btn{width:auto;margin:0;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:9px;padding:6px 12px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
+  .hero-cta.ok{background:#ECFDF5;color:#065F46}
 
-  /* Modern EdTech Feature Comparison Card */
-  .sec-box{background:#FFFFFF;margin:13px 13px 0;border-radius:22px;border:1px solid #E2E8F0;padding:15px 14px;box-shadow:0 8px 22px rgba(15,23,42,.04)}
-  .sec-title{margin:0 0 11px;font-size:14.5px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
-  table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
-  table.cmp th,table.cmp td{padding:9.5px 7px;border-bottom:1px solid #F1F5F9;text-align:left}
-  table.cmp th{font-size:10px;text-transform:uppercase;color:#64748B;font-weight:800;background:#F8FAFC}
-  table.cmp th.c,table.cmp td.c{text-align:center;width:86px}
-  table.cmp th:nth-child(3){background:#0B192C;color:#7DD3FC;font-weight:900;border-top-left-radius:10px;border-top-right-radius:10px}
-  table.cmp td:nth-child(3){background:#F8FAFC;border-left:1.5px solid #DBEAFE;border-right:1.5px solid #DBEAFE}
-  table.cmp tr:last-child td{border-bottom:none}
-  table.cmp tr:last-child td:nth-child(3){border-bottom:2px solid #1E3A8A;border-bottom-left-radius:10px;border-bottom-right-radius:10px}
-  .demo-pill{display:inline-block;background:#F1F5F9;color:#475569;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .batch-pill{display:inline-block;background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
-  .yes{color:#059669;font-weight:900;font-size:14px}
-  .no{display:inline-block;background:#F1F5F9;color:#64748B;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px}
+  .cpn-row{margin-top:10px;background:rgba(255,255,255,.08);border:1px dashed rgba(253,230,138,.5);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cpn-btn{width:auto;margin:0;background:rgba(255,255,255,.16);color:#FDE68A;border:1px solid rgba(253,230,138,.4);border-radius:8px;padding:5.5px 11px;font-size:11px;font-weight:900;cursor:pointer;flex-shrink:0}
 
-  /* Selected Foundation Batch Card */
-  .batch{background:#FFFFFF;margin:13px 13px 10px;border-radius:22px;border:1.5px solid #BFDBFE;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.06)}
-  .batch.open{border-color:#34D399}
-  .b-head{background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);color:#fff;padding:14px 16px}
-  .batch.open .b-head{background:linear-gradient(135deg,#064E3B 0%,#0F766E 100%)}
-  .b-tag{display:inline-block;font-size:10px;font-weight:900;padding:3.5px 10px;border-radius:999px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#7DD3FC}
-  .batch.open .b-tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#ECFDF5}
-  .b-meta{width:100%;border-collapse:collapse;font-size:12px;color:#475569}
-  .b-meta td{padding:10px 16px;border-bottom:1px solid #F1F5F9}
-  .b-meta td:last-child{text-align:right;font-weight:800;color:#0F172A}
-  .b-foot{padding:13px 16px;background:#F8FAFC;border-top:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .btn{width:auto;margin:0;border:none;border-radius:12px;padding:11px 17px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(11,25,44,.22)}
-  .btn:disabled{opacity:.65;cursor:not-allowed}
-  .btn.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%);box-shadow:0 6px 16px rgba(4,120,87,.24)}
-  .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;box-shadow:none}
+  /* Modern Tinted Feature Comparison Card */
+  .sec-box{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);margin:13px 13px 10px;border-radius:22px;border:1px solid #CBD5E1;padding:14px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+  .sec-title{margin:0 0 10px;font-size:14.5px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;align-items:center}
+  .cmp-list{display:flex;flex-direction:column;gap:7px}
+  .cmp-item{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:13px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cmp-name{font-size:12px;font-weight:700;color:#1E293B;min-width:0;flex:1}
+  .cmp-tags{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .demo-pill{background:#F1F5F9;color:#64748B;font-size:10px;font-weight:800;padding:3.5px 8px;border-radius:8px;white-space:nowrap}
+  .batch-pill{background:linear-gradient(135deg,#0B192C,#1E3A8A);color:#7DD3FC;border:1px solid #93C5FD;font-size:10px;font-weight:900;padding:3.5px 9px;border-radius:8px;white-space:nowrap}
 
   .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
   .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
@@ -71,6 +57,10 @@
   .u-pill{background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#1E293B}
   .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;outline:none;margin:0}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .btn{width:100%;margin:0;border:none;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);text-align:center}
+  .btn:disabled{opacity:.65;cursor:not-allowed}
+  .btn.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%)}
+  .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
 </style>
 </head>
 <body>
@@ -84,47 +74,29 @@
   </div>
 </header>
 <div class="wrap">
-  <section class="hero">
-    <div class="hero-bar">
-      <span>⚡ SEMESTER EXAM SALE • 80% OFF</span>
-      <span class="timer" id="saleTimer">Ends 11:59 PM</span>
-    </div>
-    <div class="hero-body">
-      <span class="offer-tag">✦ 1-CLICK INSTANT UNLOCK</span>
-      <div style="font-size:18px;font-weight:900;color:#0F172A;margin-top:8px">Complete Semester Mastery Pack</div>
-      <div style="font-size:12px;color:#475569;margin-top:3px;line-height:1.45">Ek baar unlock karein, poore semester har mobile aur tablet par padhein.</div>
-      <div class="price-box">
-        <div style="display:flex;align-items:baseline;gap:8px">
-          <span class="p-old">₹499</span>
-          <span class="p-mid">₹99</span>
-        </div>
-        <span class="p-final">Code BDH50 → Sirf ₹49</span>
-      </div>
-      <button type="button" id="topCtaBtn" class="hero-cta" onclick="openPay()">🔓 Unlock Full Semester Batch (₹49) →</button>
-      <div class="cpn-row">
-        <div style="font-size:11px;line-height:1.4">🎟️ Coupon Code: <b style="font-size:13px;color:#1D4ED8">BDH50</b><br><span style="color:#475569;font-weight:600">₹99 par seedha ₹50 ki extra chhoot</span></div>
-        <button type="button" class="cpn-btn" onclick="copyCoupon()">Copy Code</button>
-      </div>
-    </div>
-  </section>
+  <div id="courseList"></div>
 
   <section class="sec-box">
-    <h2 class="sec-title"><span>📊 Free Demo vs Full Batch</span><span style="font-size:10px;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px;font-weight:800">Comparison</span></h2>
-    <table class="cmp">
-      <thead>
-        <tr><th>Folder / Resource</th><th class="c">Demo</th><th class="c">★ Batch</th></tr>
-      </thead>
-      <tbody>
-        <tr><td style="font-weight:600;color:#1E293B">Unit-Wise Notes</td><td class="c"><span class="demo-pill">Unit-1 Free</span></td><td class="c"><span class="batch-pill">All Units</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">Solved PYQs (2023–26)</td><td class="c"><span class="demo-pill">2026 Free</span></td><td class="c"><span class="batch-pill">All Years</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">VVI Guess Sets (20 Qs)</td><td class="c"><span class="demo-pill">Unit-1 Free</span></td><td class="c"><span class="batch-pill">All Sets</span></td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">SBTE Curriculum &amp; Syllabus</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-        <tr><td style="font-weight:600;color:#1E293B">CBT Mock Tests &amp; AI Tutor</td><td class="c"><span class="no">Limited</span></td><td class="c"><span class="batch-pill">Full Access</span></td></tr>
-      </tbody>
-    </table>
+    <h2 class="sec-title"><span>✨ Free Demo vs Full Batch</span><span style="font-size:10px;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:999px;font-weight:800">Comparison</span></h2>
+    <div class="cmp-list">
+      <div class="cmp-item">
+        <span class="cmp-name">📘 Unit-Wise Notes</span>
+        <div class="cmp-tags"><span class="demo-pill">Unit-1 Free</span><span class="batch-pill">All Units</span></div>
+      </div>
+      <div class="cmp-item">
+        <span class="cmp-name">📄 Solved PYQs (2023–26)</span>
+        <div class="cmp-tags"><span class="demo-pill">2026 Free</span><span class="batch-pill">All Years</span></div>
+      </div>
+      <div class="cmp-item">
+        <span class="cmp-name">🎯 VVI Guess Sets (20 Qs)</span>
+        <div class="cmp-tags"><span class="demo-pill">Unit-1 Free</span><span class="batch-pill">All Sets</span></div>
+      </div>
+      <div class="cmp-item">
+        <span class="cmp-name">🤖 CBT Mock Tests &amp; AI Tutor</span>
+        <div class="cmp-tags"><span class="demo-pill">Limited</span><span class="batch-pill">24×7 Full</span></div>
+      </div>
+    </div>
   </section>
-
-  <div id="courseList"></div>
 </div>
 
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
@@ -136,7 +108,7 @@
     <p id="priceInfo" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
     <div style="display:flex;gap:8px;margin-bottom:10px">
       <input type="text" id="couponInp" placeholder="Coupon code (BDH50)">
-      <button type="button" class="btn" style="padding:10px 15px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
+      <button type="button" class="btn" style="width:auto;padding:10px 15px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
     </div>
     <div class="pay-summary">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -207,13 +179,13 @@ function tickTimer() {
   const h = String(Math.floor(diff / 3600)).padStart(2, '0');
   const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
   const s = String(diff % 60).padStart(2, '0');
-  document.getElementById('saleTimer').textContent = 'Ends in ' + h + ':' + m + ':' + s;
+  const el = document.getElementById('saleTimer');
+  if (el) el.textContent = 'Ends in ' + h + ':' + m + ':' + s;
 }
-tickTimer();
 setInterval(tickTimer, 1000);
 
 function copyCoupon() {
-  if (navigator.clipboard) navigator.clipboard.writeText('BDH50').then(() => alert('Coupon BDH50 copied! Buy Now par Apply karein.'));
+  if (navigator.clipboard) navigator.clipboard.writeText('BDH50').then(() => alert('Coupon BDH50 copied! Unlock par Apply karein.'));
   else prompt('Copy coupon code:', 'BDH50');
 }
 
@@ -235,33 +207,29 @@ function unlockBatchLocally(targetKey) {
 function renderMyBatch() {
   const info = BATCH_INFO[userSem];
   const isOpen = getBought().includes(semKey);
-  const topBtn = document.getElementById('topCtaBtn');
-  if (isOpen) {
-    topBtn.textContent = '✅ Full Batch Unlocked • Open Folders →';
-    topBtn.className = 'hero-cta ok';
-    topBtn.onclick = openSem;
-  } else {
-    topBtn.textContent = '🔓 Unlock ' + userSem + ' Batch (Sirf ₹49) →';
-    topBtn.className = 'hero-cta';
-    topBtn.onclick = openPay;
-  }
   document.getElementById('courseList').innerHTML =
-    '<article class="batch ' + (isOpen ? 'open' : '') + '">' +
-      '<div class="b-head"><div>' +
-        '<span class="b-tag">' + (isOpen ? '✦ UNLOCKED PASS' : info.tag) + '</span>' +
-        '<h3 style="margin:7px 0 2px;font-size:17px;font-weight:900;color:#FFFFFF">' + info.title + '</h3>' +
-        '<div style="font-size:11px;font-weight:600;color:#CBD5E1">' + branch + ' Branch • Aapke Account ka Selected Batch</div>' +
-      '</div></div>' +
-      '<table class="b-meta">' +
-        '<tr><td>📁 Included Folders</td><td>Notes, 2023–26 PYQ, VVI Sets</td></tr>' +
-        '<tr><td>📱 Validity &amp; Access</td><td>Full Semester • All Devices</td></tr>' +
-        '<tr><td>🤖 Extra Support</td><td>Mock Tests + 24×7 AI Tutor</td></tr>' +
-      '</table>' +
-      '<div class="b-foot">' + (isOpen
-        ? '<span style="font-size:13px;font-weight:900;color:#065F46">Active on Your Account</span><button type="button" class="btn ok" onclick="openSem()">Open Folders →</button>'
-        : '<div><div><span class="p-old">₹499</span> <strong style="font-size:22px;color:#0F172A">₹99</strong></div><div style="font-size:11px;font-weight:800;color:#059669">Apply BDH50 → Sirf ₹49</div></div><button type="button" class="btn" onclick="openPay()">Buy Now →</button>') +
+    '<section class="pass-card ' + (isOpen ? 'open' : '') + '">' +
+      '<div class="pass-bar">' +
+        '<span>' + (isOpen ? '👑 VIP PRO PASS • ACTIVE' : '⚡ SEMESTER EXAM SALE • 80% OFF') + '</span>' +
+        '<span class="timer" id="saleTimer">' + (isOpen ? 'All Devices Unlocked' : 'Ends 11:59 PM') + '</span>' +
       '</div>' +
-    '</article>';
+      '<div class="pass-body">' +
+        '<span class="b-tag">' + (isOpen ? '✦ UNLOCKED PASS' : info.tag) + '</span>' +
+        '<h2 style="margin:7px 0 2px;font-size:18px;font-weight:900;color:#FFFFFF">' + info.title + '</h2>' +
+        '<div style="font-size:11.5px;color:#CBD5E1;font-weight:600">' + branch + ' Engineering • Full Semester Access</div>' +
+        '<div class="perk-row">' +
+          '<span class="perk-pill">📘 All Unit Notes</span>' +
+          '<span class="perk-pill">✅ 2023–26 Solved PYQs</span>' +
+          '<span class="perk-pill">🤖 24×7 AI Tutor</span>' +
+        '</div>' +
+        (isOpen
+          ? '<button type="button" class="hero-cta ok" onclick="openSem()">✅ Full Batch Unlocked • Open Folders →</button>'
+          : '<div class="price-strip"><div style="display:flex;align-items:baseline;gap:8px"><span class="p-old">₹499</span><span class="p-mid">₹99</span></div><span class="p-final">Code BDH50 → Sirf ₹49</span></div>' +
+            '<button type="button" class="hero-cta" onclick="openPay()">🔓 Unlock ' + userSem + ' Batch (Sirf ₹49) →</button>' +
+            '<div class="cpn-row"><div style="font-size:11px;color:#E2E8F0">🎟️ Coupon: <b style="color:#FDE68A;font-size:12.5px">BDH50</b> (₹50 Extra Off)</div><button type="button" class="cpn-btn" onclick="copyCoupon()">Copy Code</button></div>') +
+      '</div>' +
+    '</section>';
+  if (!isOpen) tickTimer();
 }
 renderMyBatch();
 
@@ -295,6 +263,7 @@ function applyCoupon() {
     document.getElementById('cfPayBtn').textContent = 'Pay ₹99 Now →';
   }
 }
+
 async function verifyCashfreeOrder(orderId, targetKey, silent) {
   try {
     const res = await fetch(CF_FN_URL, {
