@@ -1,4 +1,10 @@
 (function () {
+  (function lockBottomNav() {
+    var st = document.createElement('style');
+    st.textContent = 'nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;height:66px!important;background:rgba(255,255,255,0.98)!important;backdrop-filter:blur(12px)!important;display:flex!important;justify-content:space-around!important;align-items:center!important;padding:6px 0!important;margin:0!important;border-top:1px solid #E2E8F0!important;box-shadow:0 -4px 18px rgba(15,23,42,0.06)!important;z-index:999!important;}nav a{text-decoration:none!important;color:#64748B!important;font-size:11.5px!important;font-weight:700!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;flex:1!important;max-width:130px!important;padding:0!important;margin:0!important;}nav a.active{color:#0A3D91!important;font-weight:900!important;}nav a span{display:block!important;font-size:20px!important;line-height:1!important;margin:0!important;}';
+    document.head.appendChild(st);
+  })();
+
   const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
   const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
   const SYNC_KEYS = ['bdh_purchased_sems', 'bdh_saved', 'bdh_last_read'];
@@ -16,16 +22,7 @@
     } catch (e) { return fallback; }
   }
 
-  function findUtrOnPage() {
-    const inputs = document.querySelectorAll('input[type="text"],input[type="number"],input[type="tel"],input:not([type])');
-    for (const el of inputs) {
-      const val = String(el.value || '').trim();
-      if (/^\d{12}$/.test(val)) return val;
-    }
-    return '';
-  }
-
-  async function pushState(extra) {
+  async function pushState() {
     const sess = getSession();
     if (!sess || !sess.email) return null;
     const bought = safeJson('bdh_purchased_sems', []);
@@ -35,14 +32,6 @@
       p_saved_items: safeJson('bdh_saved', []),
       p_last_read: safeJson('bdh_last_read', null)
     };
-    const courseKey = (extra && extra.courseKey) || (Array.isArray(bought) && bought.length ? bought[bought.length - 1] : '');
-    const utr = (extra && extra.utr) || sessionStorage.getItem('bdh_pending_utr') || findUtrOnPage();
-    if (courseKey && /^\d{12}$/.test(String(utr || ''))) {
-      body.p_course_key = String(courseKey);
-      body.p_utr = String(utr);
-      body.p_amount = (extra && extra.amount !== undefined) ? extra.amount : 49;
-      sessionStorage.removeItem('bdh_pending_utr');
-    }
     try {
       const r = await fetch(SB_URL + '/rest/v1/rpc/bdh_sync_student_state', {
         method: 'POST',
@@ -65,11 +54,6 @@
     } catch (e) { return null; }
   }
 
-  document.addEventListener('input', function (ev) {
-    const v = String((ev.target && ev.target.value) || '').trim();
-    if (/^\d{12}$/.test(v)) sessionStorage.setItem('bdh_pending_utr', v);
-  }, true);
-
   localStorage.setItem = function (k, v) {
     origSet.call(localStorage, k, v);
     if (SYNC_KEYS.includes(k)) {
@@ -79,4 +63,5 @@
 
   window.bdhCloudSync = pushState;
   window.addEventListener('load', () => { pushState(); });
-})(); 
+})();
+
