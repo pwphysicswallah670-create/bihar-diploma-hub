@@ -489,6 +489,53 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Community Development Schemes'
   ]
 });
+window.BDH_SUBJECTS_DB['Mechanical_4th Sem'] = [
+  'Engineering Metrology and Instrumentation',
+  'Fluid Mechanics & Hydraulic Machinery',
+  'Applied Thermodynamics and HVAC',
+  'Theory of Machines',
+  'Advance Manufacturing Engineering and Cost Estimation'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Engineering Metrology and Instrumentation': [
+    'Unit-1: Linear and Angular Measurements',
+    'Unit-2: Limits, Fits, Tolerance, Measurements of Geometric Tolerances and Surface Roughness',
+    'Unit-3: Screw Thread and Gear Measurements',
+    'Unit-4: Displacement, Speed and Temperature Measurements',
+    'Unit-5: Transducers, Strain Gauges, Pressure, Flow, Force and Torque Measurements'
+  ],
+  'Fluid Mechanics & Hydraulic Machinery': [
+    'Unit-1: Properties of Fluid and Fluid Pressure',
+    'Unit-2: Fluid Flow',
+    'Unit-3: Flow through Pipes',
+    'Unit-4: Impact of Jets & Hydraulic Turbines',
+    'Unit-5: PUMPS'
+  ],
+  'Applied Thermodynamics and HVAC': [
+    'Unit-1: Thermal Systems',
+    'Unit-2: Power Generation',
+    'Unit-3: Refrigeration Systems',
+    'Unit-4: Air Conditioning & Ventilation System',
+    'Unit-5: Heat Transfer'
+  ],
+  'Theory of Machines': [
+    'Unit-1: Introduction to Planar Mechanisms and Cams-Followers',
+    'Unit-2: Power Transmission Elements',
+    'Unit-3: Flywheel and Governors',
+    'Unit-4: Brakes and Clutches',
+    'Unit-5: Balancing of Rotating Masses'
+  ],
+  'Advance Manufacturing Engineering and Cost Estimation': [
+    'Unit-1: Advance Casting, Welding and Forming Manufacturing Processes',
+    'Unit-2: Non Traditional Machining Processes',
+    'Unit-3: Broaching, Finishing Processes & Gear Manufacturing',
+    'Unit-4: CNC Machine Tools and Cost Estimation',
+    'Unit-5: Industrial Automation, CIM and Additive Manufacturing'
+  ]
+});
+
+
 
 
 
