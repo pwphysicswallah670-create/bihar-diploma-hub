@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BIHAR DIPLOMA HUB | 10-Year PYQs &amp; Solutions</title>
+<title>BIHAR DIPLOMA HUB | PYQs (2023–2026) &amp; Topic-Wise Solutions</title>
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -19,19 +19,22 @@
   .tab-lbl { font-size: 14px; font-weight: 900; color: #0F172A; }
   .tab-sub { font-size: 11px; color: #64748B; font-weight: 600; margin-top: 2px; }
   .crumb-bar { margin: 0 14px 12px; padding: 10px 14px; background: #E2E8F0; border-radius: 12px; font-size: 12px; font-weight: 800; color: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 16px; padding: 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: transform 0.12s; }
+  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 15px 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.04); transition: transform 0.12s, border-color 0.12s; }
   .folder-card:active { background: #EFF6FF; border-color: #2563EB; transform: scale(0.985); }
   .f-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-  .f-icon { width: 44px; height: 44px; border-radius: 13px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-  .f-icon.yr-free { background: #DCFCE7; color: #15803D; }
-  .f-icon.yr-paid { background: #FEF3C7; color: #B45309; }
+  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15,23,42,0.08); }
+  .ico-sub { background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; }
+  .ico-pyq { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; }
+  .ico-unit { background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); color: #fff; }
+  .ico-sol { background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: #fff; }
   .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
   .f-sub { margin: 3px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
+  .open-pill { background: #EFF6FF; color: #0A3D91; border: 1px solid #BFDBFE; font-size: 12px; font-weight: 900; padding: 6px 12px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .paper-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
-  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
-  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .btn-open { width: 100%; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 14px; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
   .btn-lock { width: 100%; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 14px; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
   .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 200; flex-direction: column; }
@@ -49,7 +52,7 @@
   <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
   <div style="min-width:0">
     <h1 id="pageHead" style="margin:0; font-size:16px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">PYQs &amp; Solutions</h1>
-    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">10-Year In-App Protected Vault</p>
+    <p id="pageSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Year-Wise Papers (2023–26) &amp; Topic-Wise Solutions</p>
   </div>
 </div>
 <div class="wrap">
@@ -57,12 +60,12 @@
     <div class="tab-box active" id="modePaper" onclick="switchMode('PYQs')">
       <span class="tab-ico">📑</span>
       <span class="tab-lbl">PYQs</span>
-      <span class="tab-sub">10-Year Question Papers</span>
+      <span class="tab-sub">2023–2026 Papers</span>
     </div>
     <div class="tab-box" id="modeSol" onclick="switchMode('PYQs Solution')">
       <span class="tab-ico">✅</span>
       <span class="tab-lbl">PYQs Solution</span>
-      <span class="tab-sub">Solved Answers</span>
+      <span class="tab-sub">Unit &amp; Topic-Wise</span>
     </div>
   </div>
   <div class="crumb-bar">
@@ -88,6 +91,7 @@
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 <script src="js/data.js?v=250"></script>
+<script src="js/syllabus-db.js?v=1"></script>
 <script>
 const session = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!session) window.location.href = 'index.html';
@@ -96,15 +100,21 @@ const params = new URLSearchParams(window.location.search);
 const reqSem = params.get('sem') || (session && session.sem ? session.sem : '1st Sem');
 const userBranch = (session && session.branch ? session.branch : 'Mechanical');
 
-document.getElementById('pageHead').textContent = `${reqSem} • 10-Year PYQ Vault`;
-document.getElementById('pageSub').textContent = `${userBranch} Engineering • 2026 Free Demo`;
+const SVG_SUB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
+const SVG_PYQ = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+const SVG_UNIT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+const SVG_SOL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+
+document.getElementById('pageHead').textContent = `${reqSem} • PYQ Vault (2023–26)`;
+document.getElementById('pageSub').textContent = `${userBranch} Engineering • Board Papers & Topic Solutions`;
 
 let activeMode = 'PYQs';
 let selectedSubject = null;
-let selectedYear = null;
+let selectedUnit = null;
+let selectedTopic = null;
 let cloudRows = [];
 
-const SUBJECTS_DB = {
+const DEFAULT_SUBJECTS_DB = {
   'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
   'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
   'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
@@ -120,14 +130,64 @@ const SUBJECTS_DB = {
   'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
   'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
 };
+
+const DEFAULT_UNIT_TOPICS = {
+  'Basic Engg. Mathematics': {
+    'Unit-1: Algebra': [
+      'Topic 1.1: Determinant & Cramer\'s Rule',
+      'Topic 1.2: Matrices (Addition, Multiplication, Transpose & Inverse)',
+      'Topic 1.3: Vectors (Position, Scalar & Vector Product)',
+      'Topic 1.4: Algebra in Indian Knowledge System (IKS)'
+    ],
+    'Unit-2: Differential Calculus': [
+      'Topic 2.1: Function, Domain, Range & Limits',
+      'Topic 2.2: Continuity of Functions',
+      'Topic 2.3: Differentiation by First Principle & Rules',
+      'Topic 2.4: Chain Rule, Logarithmic, Implicit & Parametric Diff.'
+    ],
+    'Unit-3: Application of Differential Calculus': [
+      'Topic 3.1: Successive Differentiation & Rolle\'s / Mean Value Theorem',
+      'Topic 3.2: Rate of Change & Tangent / Normal Equations',
+      'Topic 3.3: Maxima, Minima & Radius of Curvature'
+    ],
+    'Unit-4: Co-ordinate Geometry': [
+      'Topic 4.1: Straight Lines (Slope, Angle & Forms of Line)',
+      'Topic 4.2: Circle (General & Standard Equations)',
+      'Topic 4.3: Conic Section (Parabola, Ellipse & Hyperbola)'
+    ],
+    'Unit-5: Probability and Statistics': [
+      'Topic 5.1: Probability (Addition & Multiplication Theorems)',
+      'Topic 5.2: Measures of Central Tendency (Mean, Median & Mode)',
+      'Topic 5.3: Dispersion (Range, Variance & Standard Deviation)'
+    ]
+  }
+};
  const YEARS = ['2026', '2025', '2024', '2023'];
 
 function getSubjectsList() {
   const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
   const key = `${userBranch}_${cleanSem}`;
-  if (SUBJECTS_DB[key]) return SUBJECTS_DB[key];
-  if (SUBJECTS_DB[`Mechanical_${cleanSem}`]) return SUBJECTS_DB[`Mechanical_${cleanSem}`];
-  return SUBJECTS_DB['Mechanical_1st Sem'];
+  const extSub = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
+  if (extSub && extSub.length) return extSub;
+  if (DEFAULT_SUBJECTS_DB[key]) return DEFAULT_SUBJECTS_DB[key];
+  if (DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`]) return DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`];
+  return DEFAULT_SUBJECTS_DB['Mechanical_1st Sem'];
+}
+
+function getUnitTopicTree(sub) {
+  const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
+  const fullKey = `${userBranch}_${cleanSem}_${sub}`;
+  if (window.BDH_TOPIC_TREE && (window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub])) {
+    return window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub];
+  }
+  if (DEFAULT_UNIT_TOPICS[sub]) return DEFAULT_UNIT_TOPICS[sub];
+  return {
+    'Unit-1: Core Fundamentals': ['Topic 1.1: Basic Definitions & Laws', 'Topic 1.2: Standard Derivations & Numericals'],
+    'Unit-2: Theoretical Principles': ['Topic 2.1: Core Concepts & Formulas', 'Topic 2.2: Board Exam Short & Long Questions'],
+    'Unit-3: System Analysis': ['Topic 3.1: Working Principles & Diagrams', 'Topic 3.2: Analytical Numerical Problems'],
+    'Unit-4: Applied Engineering': ['Topic 4.1: Practical Applications', 'Topic 4.2: Repeated SBTE Questions'],
+    'Unit-5: Advanced Concepts': ['Topic 5.1: Modern Methods & Case Studies', 'Topic 5.2: Full Unit Solved Question Bank']
+  };
 }
 
 function toEmbedUrl(raw) {
@@ -156,100 +216,143 @@ function closeReader() {
 
 function switchMode(mode) {
   activeMode = mode;
+  selectedUnit = null;
+  selectedTopic = null;
   document.getElementById('modePaper').classList.toggle('active', mode === 'PYQs');
   document.getElementById('modeSol').classList.toggle('active', mode === 'PYQs Solution');
   renderView();
 }
 
-function resetAll() { selectedSubject = null; selectedYear = null; renderView(); }
+function resetAll() { selectedSubject = null; selectedUnit = null; selectedTopic = null; renderView(); }
 
 function goBackStep() {
-  if (selectedYear) { selectedYear = null; renderView(); }
+  if (selectedTopic) { selectedTopic = null; renderView(); }
+  else if (selectedUnit) { selectedUnit = null; renderView(); }
   else if (selectedSubject) { selectedSubject = null; renderView(); }
   else { window.location.href = 'home.html'; }
 }
 
-function openSubject(sub) { selectedSubject = sub; selectedYear = null; renderView(); }
-function openYear(yr) { selectedYear = yr; renderView(); }
-
-function renderView() {
+function openSubject(sub) { selectedSubject = sub; selectedUnit = null; selectedTopic = null; renderView(); }
+function openUnitFolder(u) { selectedUnit = u; selectedTopic = null; renderView(); }
+function openTopicFolder(t) { selectedTopic = t; renderView(); }
+ function renderView() {
   const box = document.getElementById('contentArea');
   const crumb = document.getElementById('crumbText');
   const resetBtn = document.getElementById('resetLink');
   const bought = JSON.parse(localStorage.getItem('bdh_purchased_sems') || '[]');
   const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
   const hasBatch = bought.includes(`${userBranch}_${cleanSem}`);
+  const isSolMode = activeMode === 'PYQs Solution';
 
   if (!selectedSubject) {
     crumb.textContent = `${activeMode} → Select Subject`;
     resetBtn.style.display = 'none';
+    const subDesc = isSolMode
+      ? (hasBatch ? 'Unit-Wise & Topic-Wise Solved PYQs' : 'Unit-1 Topic-1 Free • Full Unit Access in Batch')
+      : (hasBatch ? 'All Board Papers (2023–2026)' : '2026 Free Demo • 2025–2023 Batch');
     box.innerHTML = getSubjectsList().map(s => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="f-icon">📁</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">2026 Free Demo • 2025–2023 Batch</p></div></div><span style="font-weight:900; color:#0A3D91; font-size:13px; white-space:nowrap;">Open →</span></div>`;
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico ico-sub">${SVG_SUB}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${subDesc}</p></div></div><span class="open-pill">Open →</span></div>`;
     }).join('');
     return;
   }
 
-  if (!selectedYear) {
-    crumb.textContent = `${selectedSubject} → Select Year`;
+  if (!isSolMode) {
+    if (!selectedTopic) {
+      crumb.textContent = `${selectedSubject} → Select Year`;
+      resetBtn.style.display = 'inline';
+      box.innerHTML = YEARS.map(yr => {
+        const isFreeYr = yr === '2026';
+        const rightTag = hasBatch
+          ? `<span class="open-pill">Open →</span>`
+          : (isFreeYr ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
+        return `<div class="folder-card" onclick="openTopicFolder('${yr}')"><div class="f-left"><div class="svg-ico ico-pyq">${SVG_PYQ}</div><div style="min-width:0"><h3 class="f-title">${yr} (SBTE Question Paper)</h3><p class="f-sub">${selectedSubject}</p></div></div>${rightTag}</div>`;
+      }).join('');
+      return;
+    }
+    crumb.textContent = `${selectedSubject} • ${selectedTopic}`;
     resetBtn.style.display = 'inline';
-    box.innerHTML = YEARS.map(yr => {
-      const isFreeYr = yr === '2026';
-      const badge = (isFreeYr || hasBatch)
-        ? `<span class="free-pill">${hasBatch && !isFreeYr ? 'UNLOCKED' : 'FREE DEMO'}</span>`
-        : `<span class="paid-pill">🔒</span>`;
-      return `<div class="folder-card" onclick="openYear('${yr}')"><div class="f-left"><div class="f-icon ${isFreeYr ? 'yr-free' : 'yr-paid'}">${isFreeYr ? '🆓' : '📅'}</div><div style="min-width:0"><h3 class="f-title">${yr} (${activeMode})</h3><p class="f-sub">${selectedSubject}</p></div></div>${badge}</div>`;
+    const isUnlocked = selectedTopic === '2026' || hasBatch;
+    const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
+    const subKey = selectedSubject.toLowerCase().split(' ')[0];
+    const matched = cloudRows.filter(r => {
+      const t = (r.title || '').toLowerCase();
+      const c = (r.category || '').toLowerCase();
+      const isSol = t.includes('solution') || t.includes('solved') || c.includes('solution');
+      return !isSol && t.includes(selectedTopic) && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(userBranch.toLowerCase()));
+    });
+    if (matched.length > 0) {
+      box.innerHTML = matched.map(m => {
+        const cleanTitle = (m.title || '').replace(/^\[(PAID|FREE)\]\s*/i, '');
+        const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
+        const safeTitle = cleanTitle.replace(/'/g, "\\'");
+        return `<div class="paper-card"><div class="card-top"><div class="card-title">${cleanTitle}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">SBTE Question Paper • ${selectedTopic}</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read Question Paper Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
+      }).join('');
+    } else {
+      box.innerHTML = `<div class="paper-card"><div class="card-top"><div class="card-title">${selectedSubject} — ${selectedTopic} SBTE Question Paper</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">Official SBTE Bihar Board Exam Paper • ${selectedTopic}</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${selectedSubject.replace(/'/g, "\\'")} ${selectedTopic} PYQ', '#')">📖 Read Question Paper Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
+    }
+    return;
+  }
+
+  const tree = getUnitTopicTree(selectedSubject);
+  const unitKeys = Object.keys(tree);
+
+  if (!selectedUnit) {
+    crumb.textContent = `${selectedSubject} → Select Unit`;
+    resetBtn.style.display = 'inline';
+    box.innerHTML = unitKeys.map((uName, uIdx) => {
+      const safeU = uName.replace(/'/g, "\\'");
+      const topicsCount = tree[uName].length;
+      const rightTag = hasBatch
+        ? `<span class="open-pill">Open →</span>`
+        : (uIdx === 0 ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
+      return `<div class="folder-card" onclick="openUnitFolder('${safeU}')"><div class="f-left"><div class="svg-ico ico-unit">${SVG_UNIT}</div><div style="min-width:0"><h3 class="f-title">${uName}</h3><p class="f-sub">${topicsCount} Topic-Wise Solved Folders</p></div></div>${rightTag}</div>`;
     }).join('');
     return;
   }
 
-  crumb.textContent = `${selectedSubject} (${selectedYear})`;
-  resetBtn.style.display = 'inline';
+  const topicsList = tree[selectedUnit] || [];
+  const isFirstUnit = unitKeys.indexOf(selectedUnit) === 0;
 
+  if (!selectedTopic) {
+    crumb.textContent = `${selectedUnit} → Select Topic`;
+    resetBtn.style.display = 'inline';
+    box.innerHTML = topicsList.map((tName, tIdx) => {
+      const safeT = tName.replace(/'/g, "\\'");
+      const isFreeTopic = isFirstUnit && tIdx === 0;
+      const rightTag = hasBatch
+        ? `<span class="open-pill">Open →</span>`
+        : (isFreeTopic ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
+      return `<div class="folder-card" onclick="openTopicFolder('${safeT}')"><div class="f-left"><div class="svg-ico ico-sol">${SVG_SOL}</div><div style="min-width:0"><h3 class="f-title">${tName}</h3><p class="f-sub">Topic-Wise Solved PYQs (2023–2026)</p></div></div>${rightTag}</div>`;
+    }).join('');
+    return;
+  }
+
+  crumb.textContent = selectedTopic;
+  resetBtn.style.display = 'inline';
+  const tIdx = topicsList.indexOf(selectedTopic);
+  const isUnlocked = (isFirstUnit && tIdx === 0) || hasBatch;
+  const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
+  const shortTopic = selectedTopic.replace(/^Topic\s*[\d.]+:\s*/i, '');
+  const topicKey = shortTopic.toLowerCase().split(/[\s,(]+/)[0];
   const subKey = selectedSubject.toLowerCase().split(' ')[0];
-  const wantSol = activeMode === 'PYQs Solution';
 
   const matched = cloudRows.filter(r => {
     const t = (r.title || '').toLowerCase();
     const c = (r.category || '').toLowerCase();
     const isSol = t.includes('solution') || t.includes('solved') || c.includes('solution');
-    const matchMode = wantSol ? isSol : !isSol;
-    return matchMode && t.includes(selectedYear) && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(userBranch.toLowerCase()));
+    return isSol && t.includes(topicKey) && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(userBranch.toLowerCase()));
   });
 
   if (matched.length > 0) {
-    box.innerHTML = matched.map((m, idx) => {
-      const rawTitle = m.title || '';
-      const isPaid = !rawTitle.startsWith('[FREE]') && (rawTitle.startsWith('[PAID]') || selectedYear !== '2026' || idx > 0);
-      const cleanTitle = rawTitle.replace(/^\[(PAID|FREE)\]\s*/i, '');
-      const isUnlocked = !isPaid || hasBatch;
+    box.innerHTML = matched.map(m => {
+      const cleanTitle = (m.title || '').replace(/^\[(PAID|FREE)\]\s*/i, '');
       const safeLink = (m.link || m.url || '').replace(/'/g, "\\'");
       const safeTitle = cleanTitle.replace(/'/g, "\\'");
-      return `
-        <div class="paper-card">
-          <div class="card-top">
-            <div class="card-title">${cleanTitle}</div>
-            ${isUnlocked ? '<span class="free-pill">UNLOCKED</span>' : '<span class="paid-pill">🔒</span>'}
-          </div>
-          <div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${activeMode} • ${selectedSubject} • ${selectedYear}</div>
-          ${isUnlocked
-            ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read ${activeMode} Inside App</button>`
-            : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}
-        </div>`;
+      return `<div class="paper-card"><div class="card-top"><div class="card-title">${cleanTitle}</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedUnit} • ${selectedSubject}</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${safeTitle}', '${safeLink}')">📖 Read Topic Solutions Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
     }).join('');
   } else {
-    const isUnlocked = selectedYear === '2026' || hasBatch;
-    box.innerHTML = `
-      <div class="paper-card">
-        <div class="card-top">
-          <div class="card-title">${selectedSubject} — ${selectedYear} SBTE ${activeMode}</div>
-          ${isUnlocked ? '<span class="free-pill">UNLOCKED</span>' : '<span class="paid-pill">🔒</span>'}
-        </div>
-        <div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">Official SBTE Bihar Board Paper • ${selectedYear}</div>
-        ${isUnlocked
-          ? `<button type="button" class="btn-open" onclick="openInAppPyq('${selectedSubject.replace(/'/g, "\\'")} ${selectedYear}', '#')">📖 Read ${activeMode} Inside App</button>`
-          : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}
-      </div>`;
+    box.innerHTML = `<div class="paper-card"><div class="card-top"><div class="card-title">${shortTopic} — Topic-Wise Solved PYQs (2023–2026)</div>${statusPill}</div><div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${selectedUnit} • Step-by-Step SBTE Solutions</div>${isUnlocked ? `<button type="button" class="btn-open" onclick="openInAppPyq('${shortTopic.replace(/'/g, "\\'")} Solved PYQs', '#')">📖 Read Topic Solutions Inside App</button>` : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}</div>`;
   }
 }
 
@@ -269,5 +372,11 @@ async function fetchPyqCloud() {
 
 fetchPyqCloud();
 </script>
+<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
+
+ 
+
