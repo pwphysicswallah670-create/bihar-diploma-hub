@@ -5,49 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BIHAR DIPLOMA HUB | Study Vault</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="css/app.css?v=250">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #F4F6FB; color: #0F172A; padding-bottom: 92px; -webkit-user-select: none; user-select: none; }
+  body { margin: 0; background: #F8FAFC; color: #0F172A; padding-bottom: 86px; -webkit-user-select: none; user-select: none; }
   @media print { body { display: none !important; } }
   .wrap { max-width: 540px; margin: 0 auto; }
-  .top-bar { background: linear-gradient(135deg, #0A3D91 0%, #1E40AF 100%); color: #fff; padding: 16px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(10,61,145,0.18); }
-  .back-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-  .crumb-bar { margin: 14px 14px 12px; padding: 10px 14px; background: #E2E8F0; border-radius: 12px; font-size: 12px; font-weight: 800; color: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .folder-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 15px 16px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.04); transition: transform 0.12s, border-color 0.12s; }
-  .folder-card:active { background: #EFF6FF; border-color: #2563EB; transform: scale(0.985); }
+  .top-bar { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 15px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(15,23,42,0.16); }
+  .top-bar.vvi-theme { background: linear-gradient(145deg, #881337 0%, #BE123C 100%); }
+  .back-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; width: auto; margin: 0; }
+  .crumb-bar { margin: 14px 14px 10px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 13px; font-size: 12px; font-weight: 800; color: #334155; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
+  .folder-card { background: #FFFFFF; margin: 11px 14px; border-radius: 18px; padding: 14px 15px; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.04); transition: transform 0.08s ease, border-color 0.12s; }
+  .folder-card:active { transform: scale(0.985); border-color: #94A3B8; background: #F8FAFC; }
   .f-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15,23,42,0.08); }
-  .ico-sub { background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; }
-  .ico-note { background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%); color: #fff; }
-  .ico-vvi { background: linear-gradient(135deg, #BE185D 0%, #F43F5E 100%); color: #fff; }
-  .f-title { margin: 0; font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.35; }
-  .f-sub { margin: 3px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; }
-  .open-pill { background: #EFF6FF; color: #0A3D91; border: 1px solid #BFDBFE; font-size: 12px; font-weight: 900; padding: 6px 12px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
-  .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
-  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .svg-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 900; font-size: 15px; }
+  .f-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #0F172A; line-height: 1.32; }
+  .f-sub { margin: 4px 0 0; font-size: 11.5px; color: #64748B; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .unit-chip { background: #F1F5F9; color: #475569; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; }
+  .cta-chip { background: #0B192C; color: #FFFFFF; font-size: 11.5px; font-weight: 800; padding: 7px 13px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 3px 8px rgba(15,23,42,0.14); }
+  .cta-chip.vvi-chip { background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%); box-shadow: 0 3px 8px rgba(225,29,72,0.22); }
+  .free-pill { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .paper-card { background: #FFFFFF; margin: 12px 14px; border-radius: 18px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
   .btn-row { display: flex; gap: 10px; margin-top: 14px; }
-  .btn-open { flex: 1; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
-  .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
-  .btn-sv { background: #EFF6FF; color: #0A3D91; border: 1.5px solid #BFDBFE; padding: 0 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .btn-open { flex: 1; background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.18); margin: 0; }
+  .btn-open.vvi-btn { background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%); box-shadow: 0 4px 12px rgba(225,29,72,0.22); }
+  .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); margin: 0; }
+  .btn-sv { width: auto; background: #F1F5F9; color: #0F172A; border: 1.5px solid #CBD5E1; padding: 0 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; margin: 0; }
   .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 200; flex-direction: column; }
   .reader-head { background: #0F172A; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1E293B; overflow: hidden; }
   .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
   .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; padding: 9px 0; z-index: 40; }
-  nav a { text-decoration: none; color: #64748B; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
  <body oncontextmenu="return false;">
-<div class="top-bar">
-  <button type="button" class="back-btn" onclick="goBackStep()">← Back</button>
+<div class="top-bar" id="topBar">
+  <button type="button" class="back-btn" onclick="goBackStep(false)">← Back</button>
   <div style="min-width:0">
     <h1 id="mTitle" style="margin:0; font-size:16px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Study Vault</h1>
-    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#DBEAFE;">Unit-Wise Protected Reader</p>
+    <p id="mSub" style="margin:2px 0 0; font-size:11px; color:#CBD5E1;">Unit-Wise Protected Reader</p>
   </div>
 </div>
 <div class="wrap">
@@ -60,7 +59,7 @@
 <div class="reader-overlay" id="readerModal">
   <div class="reader-head">
     <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading Document</div>
-    <button type="button" onclick="closeReader()" style="background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+    <button type="button" onclick="closeReader()" style="width:auto; margin:0; background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
   </div>
   <div class="reader-frame-wrap">
     <div class="popout-blocker" title="Protected View"></div>
@@ -73,8 +72,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
-<script src="js/data.js?v=260"></script>
-<script src="js/syllabus-db.js?v=1"></script>
+<script src="js/syllabus-db.js?v=4"></script>
 <script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
@@ -85,78 +83,34 @@ const params = new URLSearchParams(window.location.search);
 const sem = params.get('sem') || (sess && sess.sem) || '1st Sem';
 const cat = params.get('cat') || 'Notes';
 const isVviMode = /vvi|imp/i.test(cat);
+if (isVviMode) document.getElementById('topBar').classList.add('vvi-theme');
+
 const q = (params.get('q') || '').trim().toLowerCase();
 const onlySaved = params.get('saved') === '1';
 const branch = (sess && sess.branch) || 'Mechanical';
 
-const SVG_SUB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
-const SVG_NOTE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
-const SVG_VVI = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+const PALETTE = [
+  { bg: 'linear-gradient(135deg,#EEF2FF,#E0E7FF)', fg: '#4338CA' },
+  { bg: 'linear-gradient(135deg,#ECFDF5,#D1FAE5)', fg: '#047857' },
+  { bg: 'linear-gradient(135deg,#FFFBEB,#FEF3C7)', fg: '#B45309' },
+  { bg: 'linear-gradient(135deg,#FFF1F2,#FFE4E6)', fg: '#BE123C' },
+  { bg: 'linear-gradient(135deg,#ECFEFF,#CFFAFE)', fg: '#0E7490' },
+  { bg: 'linear-gradient(135deg,#F5F3FF,#EDE9FE)', fg: '#6D28D9' }
+];
+
+const SVG_NOTE = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+const SVG_VVI = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
 const DEFAULT_SUBJECTS_DB = {
   'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'Mechanical_2nd Sem': ['Applied Mathematics - II', 'Applied Physics - II', 'Engineering Mechanics', 'Fundamentals of Electrical & Electronics', 'Workshop Practice & Manufacturing'],
-  'Mechanical_3rd Sem': ['Basic Mechanical Engg.', 'Material Science & Engg.', 'Fluid Mechanics & Hydraulic Machinery', 'Manufacturing Engg. - I', 'Thermal Engg. - I'],
-  'Mechanical_4th Sem': ['Measurements & Metrology', 'Strength of Materials', 'Thermal Engg. - II', 'Theory of Machines & Mechanisms', 'Tool Engineering'],
-  'Mechanical_5th Sem': ['Advanced Manufacturing Processes', 'Theory of Machines & Design', 'Automobile Engineering', 'Power Plant Engineering', 'Industrial Automation & Robotics'],
-  'Mechanical_6th Sem': ['Entrepreneurship & Start-ups', 'Production & Operations Management', 'Refrigeration & Air Conditioning', 'Maintenance & Safety Engg.'],
-  'Civil_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'Civil_3rd Sem': ['Building Construction & Materials', 'Basic Surveying', 'Mechanics of Materials', 'Concrete Technology', 'Geotechnical Engineering'],
-  'CSE_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of IT & Computer System', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
-  'CSE_3rd Sem': ['Discrete Mathematics', 'Computer Programming through C', 'Digital Electronics & Microprocessor', 'Computer Organization & Architecture', 'Web Technology'],
-  'Electrical_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
-  'Electrical_3rd Sem': ['Introduction to Electric Power Generation', 'Electrical Circuits', 'Electrical & Electronic Measurements', 'Electric Motors & Transformers', 'Fundamentals of Basic Electronics'],
-  'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
-  'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
-};
-
-const DEFAULT_UNIT_MAP = {
-  'Basic Engg. Mathematics': [
-    'Unit-1: Algebra, Determinant, Matrices & Vectors',
-    'Unit-2: Differential Calculus',
-    'Unit-3: Application of Differential Calculus',
-    'Unit-4: Co-ordinate Geometry',
-    'Unit-5: Probability and Statistics'
-  ],
-  'Applied Chemistry - A': [
-    'Unit-1: Atomic Structure & Chemical Bonding',
-    'Unit-2: Water Treatment & Analysis',
-    'Unit-3: Engineering Materials (Polymers & Alloys)',
-    'Unit-4: Chemistry of Fuels & Lubricants',
-    'Unit-5: Electrochemistry & Corrosion Control'
-  ],
-  'Introduction to Artificial Intelligence': [
-    'Unit-1: Fundamentals of Artificial Intelligence',
-    'Unit-2: Intelligent Agents & Problem Solving',
-    'Unit-3: Knowledge Representation & Reasoning',
-    'Unit-4: Machine Learning Basics',
-    'Unit-5: AI Applications & Ethics'
-  ],
-  'Communication Skills (English)': [
-    'Unit-1: Technical Communication & Barriers',
-    'Unit-2: Reading Comprehension & Vocabulary',
-    'Unit-3: Functional Grammar & Usage',
-    'Unit-4: Business Letter, Email & Report Writing',
-    'Unit-5: Presentation & Soft Skills'
-  ],
-  'Engineering Drawing': [
-    'Unit-1: Drawing Instruments, Lines & Lettering',
-    'Unit-2: Engineering Curves & Scales',
-    'Unit-3: Orthographic Projections',
-    'Unit-4: Isometric Projections',
-    'Unit-5: Freehand Sketching & CAD Basics'
-  ],
-  'Environmental Education & Sustainable Dev.': [
-    'Unit-1: Ecosystem & Biodiversity',
-    'Unit-2: Air & Noise Pollution Control',
-    'Unit-3: Water & Soil Pollution Control',
-    'Unit-4: Renewable Energy Sources',
-    'Unit-5: Solid Waste Management & Sustainable Dev.'
-  ]
+  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics', 'ICT Tools', 'Open Educational Resources', 'Mechanical Workshop', 'Sports, Yoga and Meditation'],
+  'Mechanical_3rd Sem': ['Manufacturing Engineering', 'Material Science & Engineering', 'Strength of Materials for Mechanical Engg.', 'Basic Thermodynamics', 'Computer Aided Drafting and Modeling', 'Indian Constitution', 'Essence of Indian Knowledge System and Tradition', 'Community/ Society Development'],
+  'Mechanical_4th Sem': ['Engineering Metrology and Instrumentation', 'Fluid Mechanics & Hydraulic Machinery', 'Applied Thermodynamics and HVAC', 'Theory of Machines', 'Advance Manufacturing Engineering and Cost Estimation']
 };
  let selectedSubject = null;
 let selectedUnit = null;
 let cloudRows = [];
+try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (e) {}
 let currentItems = [];
 
 function getArr(k) {
@@ -178,15 +132,10 @@ function getSubjectsList() {
 function getUnitsList(sub) {
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
   const fullKey = `${branch}_${cleanSem}_${sub}`;
-  const extUnit = (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) || null;
-  if (extUnit && extUnit.length) return extUnit;
-  return DEFAULT_UNIT_MAP[sub] || [
-    'Unit-1: Core Fundamentals & Concepts',
-    'Unit-2: Theoretical Principles & Laws',
-    'Unit-3: System Analysis & Design',
-    'Unit-4: Solved Numericals & Applications',
-    'Unit-5: Advanced Engineering Practices'
-  ];
+  if (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) {
+    return window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub];
+  }
+  return ['Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Solved Numericals', 'Unit-5: Advanced Applications'];
 }
 
 function toEmbedUrl(raw) {
@@ -195,9 +144,7 @@ function toEmbedUrl(raw) {
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
   const gHost = ['drive', 'google', 'com'].join('.');
   const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  if (u.includes(gHost) && gMatch) {
-    return `https://${gHost}/file/d/${gMatch[1]}/preview`;
-  }
+  if (u.includes(gHost) && gMatch) return `https://${gHost}/file/d/${gMatch[1]}/preview`;
   return u;
 }
 
@@ -207,7 +154,6 @@ function openInAppDoc(idx) {
   const cleanSem = sem === 'All' ? '1st Sem' : sem;
   const bought = getArr('bdh_purchased_sems');
   const isUnlocked = !item.isPaid || bought.includes(`${branch}_${cleanSem}`);
-
   if (!isUnlocked) {
     alert(`Yeh Batch content hai. Courses tab mein BDH50 code se ₹49 mein poora ${cleanSem} batch unlock karein.`);
     window.location.href = 'courses.html';
@@ -221,6 +167,7 @@ function openInAppDoc(idx) {
   document.getElementById('readerTitle').textContent = item.title;
   document.getElementById('readerFrame').src = toEmbedUrl(item.url);
   document.getElementById('readerModal').style.display = 'flex';
+  history.pushState({ step: 'reader' }, '');
 }
 
 function closeReader() {
@@ -241,14 +188,49 @@ function toggleSave(idx) {
 
 function resetAll() { selectedSubject = null; selectedUnit = null; renderView(); }
 
-function goBackStep() {
-  if (selectedUnit) { selectedUnit = null; renderView(); }
-  else if (selectedSubject && !onlySaved && !q) { selectedSubject = null; renderView(); }
-  else { window.location.href = 'home.html'; }
+function goBackStep(fromHardwareBack) {
+  if (document.getElementById('readerModal').style.display === 'flex') {
+    closeReader();
+    return;
+  }
+  if (selectedUnit) {
+    selectedUnit = null;
+    renderView();
+    return;
+  }
+  if (selectedSubject && !onlySaved && !q) {
+    selectedSubject = null;
+    renderView();
+    return;
+  }
+  if (!fromHardwareBack) window.location.href = 'home.html';
+  else history.back();
 }
 
-function openSubject(sub) { selectedSubject = sub; selectedUnit = null; renderView(); }
-function openUnit(unit) { selectedUnit = unit; renderView(); }
+window.addEventListener('popstate', function () {
+  if (document.getElementById('readerModal').style.display === 'flex') {
+    closeReader();
+  } else if (selectedUnit) {
+    selectedUnit = null;
+    renderView();
+  } else if (selectedSubject && !onlySaved && !q) {
+    selectedSubject = null;
+    renderView();
+  }
+});
+
+function openSubject(sub) {
+  selectedSubject = sub;
+  selectedUnit = null;
+  history.pushState({ step: 'subject', sub: sub }, '');
+  renderView();
+}
+
+function openUnit(unit) {
+  selectedUnit = unit;
+  history.pushState({ step: 'unit', unit: unit }, '');
+  renderView();
+}
  function renderFilesList(items) {
   currentItems = items;
   const box = document.getElementById('mList');
@@ -276,7 +258,7 @@ function openUnit(unit) { selectedUnit = unit; renderView(); }
         <div class="btn-row">
           <button type="button" class="btn-sv" onclick="toggleSave(${i})">${isSv ? '🔖' : '☆'}</button>
           ${isUnlocked
-            ? `<button type="button" class="btn-open" onclick="openInAppDoc(${i})">📖 Read ${isVviMode ? 'VVI Set' : 'Notes'} Inside App</button>`
+            ? `<button type="button" class="btn-open ${isVviMode ? 'vvi-btn' : ''}" onclick="openInAppDoc(${i})">📖 Read ${isVviMode ? 'VVI Set' : 'Notes'} Inside App</button>`
             : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}
         </div>
       </div>`;
@@ -296,8 +278,7 @@ function renderView() {
     document.getElementById('mSub').textContent = `${branch} • Bookmarked Vault`;
     crumb.textContent = 'Saved Study Materials';
     resetBtn.style.display = 'none';
-    const sv = getArr('bdh_saved').map(x => ({ title: x.title, url: x.file_url || x.link || '', isPaid: false, subInfo: x.semester || cleanSem }));
-    renderFilesList(sv);
+    renderFilesList(getArr('bdh_saved').map(x => ({ title: x.title, url: x.file_url || x.link || '', isPaid: false, subInfo: x.semester || cleanSem })));
     return;
   }
 
@@ -306,10 +287,7 @@ function renderView() {
     document.getElementById('mSub').textContent = `${branch} • All Subjects`;
     crumb.textContent = `Search Results for "${q}"`;
     resetBtn.style.display = 'none';
-    const matched = cloudRows.filter(r => {
-      const t = (r.title || '').toLowerCase();
-      return String(r.category || '').toUpperCase() !== 'NOTICE' && t.includes(q);
-    }).map((r, idx) => {
+    const matched = cloudRows.filter(r => String(r.category || '').toUpperCase() !== 'NOTICE' && (r.title || '').toLowerCase().includes(q)).map((r, idx) => {
       const rawT = r.title || '';
       const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
       return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: r.link || r.file_url || '', isPaid: isPaid, subInfo: `${r.category || 'Notes'} • ${r.sem || cleanSem}` };
@@ -318,18 +296,18 @@ function renderView() {
     return;
   }
 
-  document.getElementById('mTitle').textContent = `${cleanSem} • ${isVviMode ? 'VVI Questions' : 'Notes'} Vault`;
-  document.getElementById('mSub').textContent = hasBatch ? `${branch} Engineering • All Units Unlocked` : `${branch} Engineering • Unit-1 Free Demo`;
+  document.getElementById('mTitle').textContent = `${cleanSem} • ${isVviMode ? 'VVI Guess Bank' : 'Handwritten Notes'}`;
+  document.getElementById('mSub').textContent = hasBatch ? `${branch} Engineering • Complete Syllabus Unlocked` : `${branch} Engineering • Unit-1 Free Demo`;
 
   if (!selectedSubject) {
     crumb.textContent = `${isVviMode ? 'VVI Questions' : 'Notes'} → Select Subject`;
     resetBtn.style.display = 'none';
-    const fSub = hasBatch
-      ? (isVviMode ? 'All Unit-Wise VVI Guess Sets (20 Qs/Set)' : 'Complete Unit-Wise Handwritten Notes')
-      : (isVviMode ? 'Unit-Wise VVI Guess Sets • Unit-1 Free' : 'Unit-Wise Handwritten Notes • Unit-1 Free');
-    box.innerHTML = getSubjectsList().map(s => {
+    box.innerHTML = getSubjectsList().map((s, idx) => {
       const safeS = s.replace(/'/g, "\\'");
-      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico ico-sub">${SVG_SUB}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub">${fSub}</p></div></div><span class="open-pill">Open →</span></div>`;
+      const col = PALETTE[idx % PALETTE.length];
+      const uCount = getUnitsList(s).length;
+      const chipTxt = isVviMode ? `${uCount} Units • Guess Sets` : `${uCount} Units • Notes`;
+      return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">${isVviMode ? SVG_VVI : SVG_NOTE}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub"><span class="unit-chip">${chipTxt}</span></p></div></div><span class="cta-chip ${isVviMode ? 'vvi-chip' : ''}">Explore ›</span></div>`;
     }).join('');
     return;
   }
@@ -341,14 +319,13 @@ function renderView() {
     resetBtn.style.display = 'inline';
     box.innerHTML = units.map((u, idx) => {
       const safeU = u.replace(/'/g, "\\'");
+      const col = PALETTE[idx % PALETTE.length];
       const isFreeUnit = idx === 0;
       const rightTag = hasBatch
-        ? `<span class="open-pill">Open →</span>`
+        ? `<span class="cta-chip ${isVviMode ? 'vvi-chip' : ''}">View ›</span>`
         : (isFreeUnit ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
-      const subDesc = isVviMode
-        ? (hasBatch ? '3 VVI Guess Sets (20 Qs Each)' : (isFreeUnit ? 'Set-1 Free Demo • Set-2 & 3 (20 Qs/Set)' : '3 VVI Practice Sets (20 Qs Each)'))
-        : (hasBatch ? 'Complete Unit Handwritten Notes' : (isFreeUnit ? 'Complete Unit Notes (Free Demo)' : 'Complete Unit Handwritten Notes'));
-      return `<div class="folder-card" onclick="openUnit('${safeU}')"><div class="f-left"><div class="svg-ico ${isVviMode ? 'ico-vvi' : 'ico-note'}">${isVviMode ? SVG_VVI : SVG_NOTE}</div><div style="min-width:0"><h3 class="f-title">${u}</h3><p class="f-sub">${subDesc}</p></div></div>${rightTag}</div>`;
+      const subDesc = isVviMode ? '3 VVI Practice Sets (20 Qs Each)' : 'Complete Unit Handwritten Notes';
+      return `<div class="folder-card" onclick="openUnit('${safeU}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">U${idx + 1}</div><div style="min-width:0"><h3 class="f-title">${u}</h3><p class="f-sub">${subDesc}</p></div></div>${rightTag}</div>`;
     }).join('');
     return;
   }
@@ -371,12 +348,11 @@ function renderView() {
 
   if (matchedCloud.length > 0) {
     const listToShow = isVviMode ? matchedCloud : [matchedCloud[0]];
-    const items = listToShow.map((m, idx) => {
+    renderFilesList(listToShow.map((m, idx) => {
       const rawT = m.title || '';
       const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstUnit || idx > 0);
       return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: m.link || m.file_url || '', isPaid: isPaid, subInfo: `${selectedSubject} • ${selectedUnit}` };
-    });
-    renderFilesList(items);
+    }));
   } else {
     if (isVviMode) {
       renderFilesList([
@@ -392,29 +368,23 @@ function renderView() {
   }
 }
 
-async function fetchMaterialsCloud() {
-  try {
-    const res = await fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
-    });
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      cloudRows = data;
-      localStorage.setItem('bdh_materials_cache', JSON.stringify(data));
-    }
-  } catch (e) {
-    try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (err) {}
+renderView();
+fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
+  headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+}).then(r => r.json()).then(data => {
+  if (Array.isArray(data)) {
+    cloudRows = data;
+    localStorage.setItem('bdh_materials_cache', JSON.stringify(data));
+    if (selectedUnit || q) renderView();
   }
-  renderView();
-}
-
-fetchMaterialsCloud();
+}).catch(() => {});
 </script>
 <script src="js/cloud-sync.js?v=2"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
 
-
+ 
 
  
+
