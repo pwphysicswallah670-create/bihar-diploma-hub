@@ -7,187 +7,169 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#0A3D91">
+<meta name="theme-color" content="#0B192C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=220">
+<link rel="stylesheet" href="css/app.css?v=250">
 <style>
-  body{-webkit-user-select:none;user-select:none;background:#F4F6FB}
-  input,select,textarea{-webkit-user-select:auto;user-select:auto}
-  .notice-bar{background:#fef3c7;border-bottom:1px solid #fde68a;color:#92400e;padding:7px 12px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
-  .notice-tag{background:#dc2626;color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;flex-shrink:0}
-  .quick-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 12px 0}
-  .tool-pill{background:#fff;border:1px solid #DBEAFE;color:#0F172A;padding:11px 12px;border-radius:14px;font-size:12px;font-weight:800;cursor:pointer;text-align:center;box-shadow:0 4px 12px rgba(15,23,42,.03);transition:transform .12s}
-  .tool-pill:active{transform:scale(.97);background:#EFF6FF}
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #F1F5F9; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; -webkit-user-select: none; user-select: none; }
+  input { -webkit-user-select: auto; user-select: auto; }
+  .app-shell { max-width: 540px; margin: 0 auto; padding-bottom: 84px; }
 
-  .edtech-tracker{background:#fff;margin:12px 12px 0;padding:13px 14px;border-radius:18px;border:1px solid #DBEAFE;box-shadow:0 6px 18px rgba(10,61,145,.05);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-  .streak-pill{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #FCD34D;border-radius:14px;padding:8px 11px;text-align:center;min-width:84px}
-  .streak-num{font-size:18px;font-weight:900;color:#B45309;line-height:1.1;display:block}
-  .streak-lbl{font-size:9px;font-weight:800;color:#92400E;text-transform:uppercase;letter-spacing:.3px;margin-top:2px;display:block}
-  .prog-wrap{overflow:hidden}
-  .prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px}
-  .prog-title{font-size:12.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prog-pct{background:#EFF6FF;color:#0A3D91;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;flex-shrink:0}
-  .prog-track{width:100%;height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden}
-  .prog-fill{height:100%;width:15%;background:linear-gradient(90deg,#0A3D91,#2563EB);border-radius:999px;transition:width .5s ease}
-  .prog-sub{font-size:10.5px;color:#64748B;font-weight:600;margin-top:5px;display:flex;justify-content:space-between}
+  .live-ticker { background: #FFFBEB; border-bottom: 1px solid #FDE68A; color: #92400E; padding: 5px 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+  .live-dot { background: #DC2626; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.4px; flex-shrink: 0; }
 
-  .continue-bar{display:none;background:#ECFDF5;border:1.5px solid #6EE7B7;margin:12px 12px 0;padding:11px 14px;border-radius:16px;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+  .hero-header { background: linear-gradient(145deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 16px 16px 20px; border-radius: 0 0 26px 26px; box-shadow: 0 10px 26px rgba(11,25,44,0.18); }
+  .hero-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+  .user-tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #93C5FD; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 4px; }
+  .user-name { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.2px; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quick-pills { display: flex; gap: 7px; flex-shrink: 0; }
+  .q-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 7px 11px; border-radius: 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); transition: transform 0.1s; }
+  .q-pill:active { transform: scale(0.95); background: rgba(255,255,255,0.25); }
 
-  .promo-banner{background:linear-gradient(135deg,#0A3D91 0%,#1E3A8A 55%,#1E1B4B 100%);margin:12px 12px 0;padding:16px;border-radius:20px;color:#fff;box-shadow:0 10px 24px rgba(10,61,145,.22);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
-  .promo-banner.pro-active{background:linear-gradient(135deg,#064E3B 0%,#047857 55%,#065F46 100%);box-shadow:0 10px 24px rgba(5,150,105,.24);border:1px solid rgba(52,211,153,.4)}
-  .promo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-  .promo-tag{background:#F59E0B;color:#0F172A;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
-  .promo-banner.pro-active .promo-tag{background:linear-gradient(90deg,#FDE68A,#F59E0B);color:#0F172A}
-  .promo-price{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#FDE68A;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px}
-  .promo-banner.pro-active .promo-price{color:#ECFDF5;border-color:rgba(255,255,255,.35)}
-  .promo-cta{width:100%;margin-top:11px;padding:11px 14px;border:none;border-radius:12px;background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,.35);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
-  .promo-banner.pro-active .promo-cta{background:#FFFFFF;color:#065F46;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-  .promo-cta:active{transform:scale(.98)}
+  .search-box { position: relative; }
+  .search-box input { width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 13px; border: none; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 600; outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0; }
+  .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748B; pointer-events: none; }
 
-  .single-sem-card{background:#fff;margin:12px 12px 0;border-radius:22px;padding:16px;border:1px solid #E2E8F0;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-  .sem-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}
-  .sem-badge{display:inline-flex;align-items:center;gap:5px;background:#EFF6FF;color:#0A3D91;border:1px solid #BFDBFE;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:5px}
-  .grid-6{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .mat-btn{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:16px;padding:13px 11px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;transition:all .14s}
-  .mat-btn:active{transform:scale(.97);background:#EFF6FF;border-color:#2563EB}
-  .ico-box{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .mat-info{min-width:0;flex:1}
-  .mat-btn .txt{font-size:13px;font-weight:800;color:#0F172A;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mat-btn .sub{font-size:10.5px;font-weight:600;color:#64748B;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hub-card { background: #FFFFFF; margin: 14px 14px 0; border-radius: 22px; padding: 15px 14px; border: 1px solid #E2E8F0; box-shadow: 0 8px 22px rgba(15,23,42,0.04); }
+  .hub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; padding: 0 2px; }
+  .hub-title { margin: 0; font-size: 16.5px; font-weight: 900; color: #0F172A; }
+  .hub-sub { margin: 1px 0 0; font-size: 11px; color: #64748B; font-weight: 600; }
+  .status-badge { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .status-badge.pro { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
 
-  .comm-card{background:linear-gradient(135deg,#FFFFFF 0%,#EFF6FF 100%);margin:12px 12px 14px;border-radius:20px;padding:15px;border:1.5px solid #BFDBFE;box-shadow:0 6px 18px rgba(10,61,145,.05)}
-  .comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-  .comm-btn{border:none;border-radius:12px;padding:11px 10px;font-size:12px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
-  .comm-btn:active{transform:scale(.97)}
+  .grid-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { border-radius: 16px; padding: 12px 11px; display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.1s ease; }
+  .tile:active { transform: scale(0.97); }
+  .t-blue { background: #F0F7FF; border-color: #DBEAFE; }
+  .t-amber { background: #FFFBEB; border-color: #FEF3C7; }
+  .t-rose { background: #FFF1F2; border-color: #FFE4E6; }
+  .t-emerald { background: #ECFDF5; border-color: #D1FAE5; }
+  .t-indigo { background: #EEF2FF; border-color: #E0E7FF; }
+  .t-slate { background: #F8FAFC; border-color: #E2E8F0; }
 
-  #cgpaModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.72)!important;backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:16px}
-  #cgpaModal .cgpa-panel{background:#fff!important;color:#0f172a!important;width:100%;max-width:390px;border-radius:20px;padding:22px 20px;border:1px solid #e2e8f0;box-shadow:0 24px 50px rgba(15,23,42,.35)}
+  .tile-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: 0 4px 10px rgba(15,23,42,0.1); }
+  .tile-txt { min-width: 0; flex: 1; }
+  .tile-txt b { display: block; font-size: 13.5px; font-weight: 800; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-txt span { display: block; font-size: 10.5px; font-weight: 600; color: #475569; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .smart-strip { margin: 12px 14px 0; border-radius: 18px; padding: 13px 14px; background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: 0 8px 20px rgba(30,27,75,0.18); border: 1px solid rgba(255,255,255,0.14); transition: transform 0.1s; }
+  .smart-strip.vip-mode { background: linear-gradient(135deg, #064E3B 0%, #047857 100%); box-shadow: 0 8px 20px rgba(4,120,87,0.2); border-color: rgba(52,211,153,0.35); }
+  .smart-strip:active { transform: scale(0.985); }
+  .strip-kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px; color: #FDE68A; text-transform: uppercase; display: block; }
+  .smart-strip.vip-mode .strip-kicker { color: #A7F3D0; }
+  .strip-title { font-size: 13.5px; font-weight: 900; color: #fff; margin: 2px 0 0; display: block; }
+  .strip-sub { font-size: 10.5px; color: #CBD5E1; font-weight: 600; display: block; margin-top: 1px; }
+  .strip-btn { background: #F59E0B; color: #0F172A; font-size: 11.5px; font-weight: 900; padding: 8px 12px; border-radius: 11px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.16); }
+  .smart-strip.vip-mode .strip-btn { background: #FFFFFF; color: #065F46; }
+
+  .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 14px 10px; }
+  .soc-btn { border: none; border-radius: 14px; padding: 11px 10px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 12px rgba(15,23,42,0.08); transition: transform 0.1s; margin: 0; }
+  .soc-btn:active { transform: scale(0.97); }
+  .soc-wa { background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); }
+  .soc-tg { background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); }
+
+  #cgpaModal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72) !important; backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  #cgpaModal .cgpa-panel { background: #fff !important; color: #0f172a !important; width: 100%; max-width: 390px; border-radius: 20px; padding: 22px 20px; border: 1px solid #e2e8f0; box-shadow: 0 24px 50px rgba(15,23,42,0.35); }
 </style>
 <script>
   if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 </head>
-<body oncontextmenu="return false;">
-<div style="padding-bottom:92px">
-  <div class="notice-bar">
-    <span class="notice-tag">LIVE</span>
+  <body oncontextmenu="return false;">
+<div class="app-shell">
+  <div class="live-ticker">
+    <span class="live-dot">LIVE</span>
     <marquee scrollamount="4" id="liveNoticeText">📢 SBTE Bihar Odd/Even Semester Notes, Solved PYQs (2023–26) &amp; VVI Guess Papers Updated! Use Code <b>BDH50</b> for ₹49 Batch Offer.</marquee>
   </div>
-  <div class="top-header">
-    <p id="greetMeta" style="font-size:12px;opacity:.9;margin:0">Hello, SBTE Student</p>
-    <h1 id="greetName" style="margin:2px 0 12px;font-size:20px">Student</h1>
-    <form onsubmit="searchRedirect(event)" style="margin:0">
-      <input type="text" id="searchInput" placeholder="🔍 Search Notes, PYQs, Subjects..." style="margin:0;border:none">
+
+  <header class="hero-header">
+    <div class="hero-row">
+      <div style="min-width:0">
+        <span class="user-tag" id="greetMeta">MECH • 1ST SEM</span>
+        <h1 class="user-name" id="greetName">Student</h1>
+      </div>
+      <div class="quick-pills">
+        <button type="button" class="q-pill" onclick="location.href='materials.html?saved=1'">🔖 Saved</button>
+        <button type="button" class="q-pill" onclick="openCgpaCalc()">🧮 CGPA</button>
+      </div>
+    </div>
+    <form class="search-box" onsubmit="searchRedirect(event)">
+      <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search Notes, PYQs, Subjects...">
     </form>
-  </div>
-  <div class="quick-tools">
-    <div class="tool-pill" onclick="location.href='materials.html?saved=1'">🔖 Saved Notes</div>
-    <div class="tool-pill" onclick="openCgpaCalc()">🧮 SBTE CGPA Calc</div>
-  </div>
+  </header>
 
-  <div class="edtech-tracker">
-    <div class="streak-pill">
-      <span class="streak-num" id="streakCount">🔥 1</span>
-      <span class="streak-lbl" id="streakLabel">Day Streak</span>
-    </div>
-    <div class="prog-wrap">
-      <div class="prog-top">
-        <span class="prog-title" id="progSemTitle">📊 Syllabus Progress</span>
-        <span class="prog-pct" id="progPct">15%</span>
-      </div>
-      <div class="prog-track">
-        <div class="prog-fill" id="progFill"></div>
-      </div>
-      <div class="prog-sub">
-        <span id="progStatusText">Keep studying daily!</span>
-        <span style="color:#0A3D91;font-weight:800;cursor:pointer" onclick="goFolder(activeSem,'Notes')">Study →</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="continue-bar" id="continueCard" onclick="resumeLastRead()">
-    <div style="overflow:hidden">
-      <div style="font-size:10px;font-weight:800;color:#047857;text-transform:uppercase">📖 Continue Reading</div>
-      <div id="lastReadTitle" style="font-size:13px;font-weight:800;color:#064e3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">Last Opened PDF</div>
-    </div>
-    <span style="background:#059669;color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:8px;flex-shrink:0">Resume →</span>
-  </div>
-
-  <section class="promo-banner" id="promoBanner">
-    <div class="promo-top">
-      <span class="promo-tag" id="promoTag">⚡ SBTE EXAM SPECIAL</span>
-      <span class="promo-price" id="promoPrice">Code BDH50 • ₹49 Only</span>
-    </div>
-    <h2 id="promoHeading" style="color:#fff;margin:0;font-size:16px;font-weight:900">All Semester Mastery Batch</h2>
-    <p id="promoDesc" style="color:#DBEAFE;font-size:11.5px;margin:4px 0 0;line-height:1.4">Single-Chapter Notes, Solved PYQs (2023–26) &amp; VVI Guess Sets.</p>
-    <button type="button" class="promo-cta" id="promoBtn" onclick="location.href='courses.html'">🔓 Unlock Full Batch (₹49) →</button>
-  </section>
-
-  <div class="single-sem-card">
-    <div class="sem-top">
+  <section class="hub-card">
+    <div class="hub-head">
       <div>
-        <span class="sem-badge" id="branchBadge">Mechanical Engineering</span>
-        <h2 id="singleSemHeading" style="margin:0;font-size:18px;font-weight:900;color:#0F172A">Semester 1</h2>
-        <p style="margin:2px 0 0;font-size:11.5px;color:#64748B;font-weight:600">Your Active Semester Study Hub</p>
+        <h2 class="hub-title" id="singleSemHeading">Semester 1 • Study Hub</h2>
+        <p class="hub-sub" id="branchBadge">Mechanical Engineering</p>
       </div>
-      <span id="hubBadge" style="background:#DCFCE7;color:#15803D;font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;border:1px solid #86EFAC">FREE DEMO</span>
+      <span class="status-badge" id="hubBadge">FREE DEMO</span>
     </div>
+
     <div class="grid-6">
-      <div class="mat-btn" onclick="goFolder(activeSem,'Notes')">
-        <div class="ico-box" style="background:linear-gradient(135deg,#DBEAFE,#EFF6FF);color:#1D4ED8">
+      <div class="tile t-blue" onclick="goFolder(activeSem,'Notes')">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">Notes</span><span class="sub" id="subNotes">Ch-1 Free PDF</span></div>
+        <div class="tile-txt"><b>Notes</b><span id="subNotes">Unit-1 Free PDF</span></div>
       </div>
-      <div class="mat-btn" onclick="goPyq(activeSem)">
-        <div class="ico-box" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB);color:#B45309">
+
+      <div class="tile t-amber" onclick="goPyq(activeSem)">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#D97706,#F59E0B)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">PYQs</span><span class="sub" id="subPyq">2023–2026 Papers</span></div>
+        <div class="tile-txt"><b>PYQs</b><span id="subPyq">2023–2026 Papers</span></div>
       </div>
-      <div class="mat-btn" onclick="goFolder(activeSem,'Imp. Qs')">
-        <div class="ico-box" style="background:linear-gradient(135deg,#FCE7F3,#FDF2F8);color:#BE185D">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+
+      <div class="tile t-rose" onclick="goFolder(activeSem,'Imp. Qs')">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#BE123C,#F43F5E)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">VVI Ques</span><span class="sub" id="subVvi">20 Qs Guess Sets</span></div>
+        <div class="tile-txt"><b>VVI Ques</b><span id="subVvi">20 Qs Guess Sets</span></div>
       </div>
-      <div class="mat-btn" onclick="location.href='test.html'">
-        <div class="ico-box" style="background:linear-gradient(135deg,#D1FAE5,#ECFDF5);color:#059669">
+
+      <div class="tile t-emerald" onclick="location.href='test.html'">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#059669,#10B981)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">Mock Test</span><span class="sub">Live CBT + Rank</span></div>
+        <div class="tile-txt"><b>Mock Test</b><span>Live CBT + Rank</span></div>
       </div>
-      <div class="mat-btn" onclick="goFolder(activeSem,'Videos')">
-        <div class="ico-box" style="background:linear-gradient(135deg,#E0E7FF,#EEF2FF);color:#4338CA">
+
+      <div class="tile t-indigo" onclick="goFolder(activeSem,'Videos')">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#4338CA,#6366F1)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">Lectures</span><span class="sub">Topic Videos</span></div>
+        <div class="tile-txt"><b>Lectures</b><span>Topic Videos</span></div>
       </div>
-      <div class="mat-btn" onclick="openCurriculum()">
-        <div class="ico-box" style="background:linear-gradient(135deg,#E2E8F0,#F1F5F9);color:#334155">
+
+      <div class="tile t-slate" onclick="openCurriculum()">
+        <div class="tile-ico" style="background:linear-gradient(135deg,#334155,#64748B)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
-        <div class="mat-info"><span class="txt">Syllabus</span><span class="sub">SBTE Curriculum</span></div>
+        <div class="tile-txt"><b>Syllabus</b><span>SBTE Curriculum</span></div>
       </div>
     </div>
+  </section>
+
+  <div class="smart-strip" id="promoBanner" onclick="handleStripClick()">
+    <div style="min-width:0">
+      <span class="strip-kicker" id="promoTag">⚡ SBTE EXAM SPECIAL • CODE BDH50</span>
+      <b class="strip-title" id="promoHeading">Unlock Full Semester Mastery Batch</b>
+      <span class="strip-sub" id="promoDesc">All Unit Notes, Solved PYQs (2023–26) &amp; VVI Sets at ₹49</span>
+    </div>
+    <span class="strip-btn" id="promoBtn">Unlock ₹49 ›</span>
   </div>
 
-  <div class="comm-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-      <div>
-        <div style="font-size:14px;font-weight:900;color:#0F172A">📢 Join Official SBTE Channels</div>
-        <div style="font-size:11px;color:#475569;font-weight:600;margin-top:2px">Free Notes, SBTE Exam Updates &amp; Offer Codes</div>
-      </div>
-      <span style="background:#DBEAFE;color:#1D4ED8;font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;flex-shrink:0">OFFICIAL</span>
-    </div>
-    <div class="comm-grid">
-      <button type="button" class="comm-btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.24)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
-      <button type="button" class="comm-btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.24)" onclick="openTgChannel()">✈️ Telegram Channel</button>
-    </div>
+  <div class="social-row">
+    <button type="button" class="soc-btn soc-wa" onclick="openWaChannel()">💬 WhatsApp Channel</button>
+    <button type="button" class="soc-btn soc-tg" onclick="openTgChannel()">✈️ Telegram Channel</button>
   </div>
 </div>
-  <div id="cgpaModal" onclick="if(event.target===this)closeCgpaCalc()">
+    <div id="cgpaModal" onclick="if(event.target===this)closeCgpaCalc()">
   <section class="cgpa-panel">
     <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;background:transparent!important">
       <h3 style="margin:0;font-size:17px;font-weight:800;color:#0f172a!important;background:transparent!important">🧮 SBTE CGPA to Percentage</h3>
@@ -216,73 +198,44 @@ const BRANCH_NAMES={CSE:'Computer Science & Engg.',Civil:'Civil Engineering',Mec
 const SEM_TITLES={'1st Sem':'Semester 1','2nd Sem':'Semester 2','3rd Sem':'Semester 3','4th Sem':'Semester 4','5th Sem':'Semester 5','6th Sem':'Semester 6','Job & Competition':'Job & Competition'};
 const session=JSON.parse(localStorage.getItem('bdh_session')||'null');
 let activeSem='1st Sem';
+let isProUnlocked=false;
+
 if(!session){location.href='index.html';}else{
   const b=session.branch||'Mechanical';
   const bought=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').filter(k=>k.startsWith(b+'_'));
   if(bought.length>0)activeSem=bought[bought.length-1].split('_')[1];
   else if(session.sem&&SEM_TITLES[session.sem])activeSem=session.sem;
   document.getElementById('greetName').textContent=session.name||'Student';
-  document.getElementById('greetMeta').textContent='Hello, '+b+' • '+activeSem;
+  document.getElementById('greetMeta').textContent=b.toUpperCase()+' • '+activeSem.toUpperCase();
   document.getElementById('branchBadge').textContent=BRANCH_NAMES[b]||b;
-  document.getElementById('singleSemHeading').textContent=SEM_TITLES[activeSem]||activeSem;
+  document.getElementById('singleSemHeading').textContent=(SEM_TITLES[activeSem]||activeSem)+' • Study Hub';
 }
 
-function updateHomeBatchUI(){
+(function updateHomeBatchUI(){
   try{
     const b=(session&&session.branch)||'Mechanical';
-    const isUnlocked=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').includes(b+'_'+activeSem);
-    if(isUnlocked){
+    isProUnlocked=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').includes(b+'_'+activeSem);
+    if(isProUnlocked){
       const pb=document.getElementById('promoBanner');
-      if(pb)pb.classList.add('pro-active');
-      document.getElementById('promoTag').textContent='👑 VIP PRO PASS • ACTIVE';
-      document.getElementById('promoPrice').textContent=activeSem+' • Unlocked';
+      if(pb)pb.classList.add('vip-mode');
+      document.getElementById('promoTag').textContent='👑 VIP PRO PASS • '+activeSem.toUpperCase();
       document.getElementById('promoHeading').textContent='AI Ask 24×7 • Personal Study Tutor';
-      document.getElementById('promoDesc').textContent='Click a photo of any numerical or ask in Hindi/English for instant step-by-step help.';
-      const btn=document.getElementById('promoBtn');
-      btn.textContent='✨ Ask AI Tutor (Photo / Voice) →';
-      btn.onclick=function(){location.href='ai-doubt.html';};
+      document.getElementById('promoDesc').textContent='Click a photo of any numerical or ask doubts in Hindi/English';
+      document.getElementById('promoBtn').textContent='✨ Ask AI ›';
       const hb=document.getElementById('hubBadge');
       hb.textContent='PRO ACCESS';
-      hb.style.background='#DBEAFE';
-      hb.style.color='#1D4ED8';
-      hb.style.borderColor='#93C5FD';
-      document.getElementById('subNotes').textContent='All Chapters Open';
+      hb.classList.add('pro');
+      document.getElementById('subNotes').textContent='All Units Open';
       document.getElementById('subPyq').textContent='2023–26 Solved';
       document.getElementById('subVvi').textContent='All VVI Sets Open';
     }
   }catch(e){}
-}
-
-(function initEdtechTracker(){
-  try{
-    const today=new Date().toDateString();
-    const yesterday=new Date(Date.now()-86400000).toDateString();
-    let st=JSON.parse(localStorage.getItem('bdh_study_streak')||'{"count":1,"last":""}');
-    if(st.last!==today){
-      st.count=(st.last===yesterday)?(st.count||1)+1:1;
-      st.last=today;
-      localStorage.setItem('bdh_study_streak',JSON.stringify(st));
-    }
-    const c=st.count||1;
-    document.getElementById('streakCount').textContent='🔥 '+c;
-    document.getElementById('streakLabel').textContent=(c===1?'Day Streak':'Days Streak');
-
-    const savedArr=JSON.parse(localStorage.getItem('bdh_saved')||'[]');
-    const lastRead=JSON.parse(localStorage.getItem('bdh_last_read')||'null');
-    const b=(session&&session.branch)||'Mechanical';
-    const isUnlocked=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').includes(b+'_'+activeSem);
-    let pct=15+(isUnlocked?25:0)+(Array.isArray(savedArr)?Math.min(30,savedArr.length*6):0)+(lastRead?15:0)+Math.min(15,c*3);
-    pct=Math.min(100,pct);
-    document.getElementById('progSemTitle').textContent='📊 '+activeSem+' Syllabus';
-    document.getElementById('progPct').textContent=pct+'%';
-    document.getElementById('progFill').style.width=pct+'%';
-    document.getElementById('progStatusText').textContent=isUnlocked?'Full Batch Active • Keep Going!':'Free Demo Active • Unlock for 100%';
-    updateHomeBatchUI();
-  }catch(e){}
 })();
 
-try{const last=JSON.parse(localStorage.getItem('bdh_last_read')||'null');if(last&&last.title){document.getElementById('lastReadTitle').textContent=last.title;document.getElementById('continueCard').style.display='flex';}}catch(e){}
-function resumeLastRead(){const last=JSON.parse(localStorage.getItem('bdh_last_read')||'null');if(last&&last.title)location.href='materials.html?q='+encodeURIComponent(last.title);}
+function handleStripClick(){
+  if(isProUnlocked)location.href='ai-doubt.html';
+  else location.href='courses.html';
+}
 function goFolder(sem,cat){location.href='materials.html?sem='+encodeURIComponent(sem)+'&cat='+encodeURIComponent(cat);}
 function goPyq(sem){location.href='pyq.html?sem='+encodeURIComponent(sem);}
 function searchRedirect(e){e.preventDefault();const q=(document.getElementById('searchInput').value||'').trim();if(q)location.href='materials.html?q='+encodeURIComponent(q);else goFolder(activeSem,'Notes');}
@@ -311,4 +264,7 @@ loadLiveNotice();
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
+    
+    
 
