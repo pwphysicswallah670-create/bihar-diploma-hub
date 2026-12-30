@@ -65,6 +65,20 @@
     <div class="info-row"><span style="color:#64748B;font-weight:600">Batch Access</span><strong id="vPass" style="color:#059669">🟢 Free Demo Active</strong></div>
   </div>
 
+  <div class="card" style="background:linear-gradient(135deg,#EFF6FF 0%,#F0F9FF 100%);border:1.5px solid #93C5FD">
+    <div class="c-head">
+      <div class="c-ico" style="background:#DBEAFE;color:#1D4ED8">📢</div>
+      <div>
+        <div style="font-size:15px;font-weight:900;color:#0F172A">Join Official SBTE Channels</div>
+        <div style="font-size:11px;color:#475569;font-weight:600">Free Notes, SBTE Exam Alerts &amp; Offer Codes</div>
+      </div>
+    </div>
+    <div class="row2">
+      <button type="button" class="btn" style="background:#16A34A;box-shadow:0 4px 12px rgba(22,163,74,.25)" onclick="openWaChannel()">💬 WhatsApp Channel</button>
+      <button type="button" class="btn" style="background:#0284C7;box-shadow:0 4px 12px rgba(2,132,199,.25)" onclick="openTgChannel()">✈️ Telegram Channel</button>
+    </div>
+  </div>
+
   <div class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0FDF4 100%);border:1.5px solid #86EFAC">
     <div class="c-head">
       <div class="c-ico" style="background:#DCFCE7;color:#15803D">🚀</div>
@@ -164,9 +178,14 @@ const APP_URL = 'https://' + ['bihardiplomahubportal', 'dpdns', 'org'].join('.')
 const APK_URL = APP_URL + encodeURIComponent('BIHAR DIPLOMA HUB .apk');
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
+const WA_CH_URL = 'https://' + ['whatsapp', 'com'].join('.') + '/channel/0029VbEBuxrKQuJLsYkdYw0q';
+const TG_CH_URL = 'https://' + ['t', 'me'].join('.') + '/BiharDiplomaHub';
 const SUPPORT_NUM = '916202116296';
 const sess = JSON.parse(localStorage.getItem('bdh_session') || 'null');
 if (!sess) { location.href = 'index.html'; }
+
+function openWaChannel() { window.open(WA_CH_URL, '_blank', 'noopener'); }
+function openTgChannel() { window.open(TG_CH_URL, '_blank', 'noopener'); }
 
 function getPromoMessage() {
   return (
