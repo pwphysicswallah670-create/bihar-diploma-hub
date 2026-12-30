@@ -424,6 +424,73 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Fitness and Wellness'
   ]
 });
+window.BDH_SUBJECTS_DB['Mechanical_3rd Sem'] = [
+  'Manufacturing Engineering',
+  'Material Science & Engineering',
+  'Strength of Materials for Mechanical Engg.',
+  'Basic Thermodynamics',
+  'Computer Aided Drafting and Modeling',
+  'Indian Constitution',
+  'Essence of Indian Knowledge System and Tradition',
+  'Community/ Society Development'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Manufacturing Engineering': [
+    'Unit-1: Introduction to Manufacturing Processes',
+    'Unit-2: Casting Processes',
+    'Unit-3: Metal Forming Processes',
+    'Unit-4: Joining Processes',
+    'Unit-5: Machining and Machine Tools'
+  ],
+  'Material Science & Engineering': [
+    'Unit-1: Introduction to Engineering Material',
+    'Unit-2: Ferrous Metal & Phase Diagram',
+    'Unit-3: Non-Ferrous metal & Anti Friction Alloy',
+    'Unit-4: Destructive Testing and Nondestructive Testing',
+    'Unit-5: Advanced Material'
+  ],
+  'Strength of Materials for Mechanical Engg.': [
+    'Unit-1: Direct Stresses and Strains in Components',
+    'Unit-2: Shear Force, Bending Moment, Slope and Deflection in Beam type Components',
+    'Unit-3: Bending and Shear Stresses in Beam type Components',
+    'Unit-4: Torsion of Shaft',
+    'Unit-5: Stresses and Deflection in Helical Springs',
+    'Unit-6: Thin Cylindrical and Spherical Pressure Vessels',
+    'Unit-7: Principal Stresses'
+  ],
+  'Basic Thermodynamics': [
+    'Unit-1: Fundamental Concepts of Thermodynamics',
+    'Unit-2: Law of Thermodynamics',
+    'Unit-3: Thermodynamic Cycles',
+    'Unit-4: Properties of Steam and Steam Power',
+    'Unit-5: Pure Substances, Ideal & Real Gases'
+  ],
+  'Computer Aided Drafting and Modeling': [
+    'Unit-1: Basic Computer Aided Drafting',
+    'Unit-2: Advanced Computer Aided Drafting',
+    'Unit-3: Application of Computer Aided Drafting',
+    'Unit-4: Computer Aided Design Software - Working in 2D Environment',
+    'Unit-5: Computer Aided Design Software - Solid Modeling and Assembly',
+    'Unit-6: Drafting and Plotting using Computer Aided Design Software'
+  ],
+  'Indian Constitution': [
+    'Unit-1: Constitution and Preamble',
+    'Unit-2: Fundamental Rights and Directive Principles',
+    'Unit-3: Governance and Amendments'
+  ],
+  'Essence of Indian Knowledge System and Tradition': [
+    'Unit-1: Introduction to Indian Knowledge Systems',
+    'Unit-2: Overview of IKS Domains and Relevance in Current Technical Education System'
+  ],
+  'Community/ Society Development': [
+    'Unit-1: Community and Society Development Framework',
+    'Unit-2: Community Development Initiatives',
+    'Unit-3: Community Development Schemes'
+  ]
+});
+
+
 
 
 
