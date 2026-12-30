@@ -25,7 +25,7 @@
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .card-title { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.4; flex: 1; }
   .free-pill { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
-  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 10px; font-weight: 900; padding: 4px 9px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .paid-pill { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
   .btn-row { display: flex; gap: 10px; margin-top: 14px; }
   .btn-open { flex: 1; background: linear-gradient(135deg, #0A3D91 0%, #2563EB 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(10,61,145,0.2); }
   .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); }
@@ -102,8 +102,7 @@ const SUBJECTS_DB = {
   'Electronics_1st Sem': ['Basic Engg. Mathematics', 'Applied Physics - A', 'Fundamentals of Electrical & Electronics', 'Communication Skills (English)', 'Engineering Graphics', 'Environmental Education & Sustainable Dev.'],
   'Electronics_3rd Sem': ['Principles of Electronic Communication', 'Electronic Devices & Circuits', 'Digital Electronics', 'Electronic Measurements & Instrumentation', 'Electric Circuits & Network']
 };
-
-const CHAPTER_MAP = {
+ const CHAPTER_MAP = {
   'Basic Engg. Mathematics': [
     'Chapter-1: Trigonometry',
     'Chapter-2: Complex Numbers',
@@ -162,7 +161,8 @@ const CHAPTER_MAP = {
     'Chapter-7: Sustainable Development'
   ]
 };
- let selectedSubject = null;
+
+let selectedSubject = null;
 let selectedChapter = null;
 let cloudRows = [];
 let currentItems = [];
@@ -211,7 +211,7 @@ function openInAppDoc(idx) {
   const isUnlocked = !item.isPaid || bought.includes(`${branch}_${cleanSem}`);
 
   if (!isUnlocked) {
-    alert(`Yeh Paid content hai. Courses tab mein BDH50 code se ₹49 mein poora ${cleanSem} batch unlock karein.`);
+    alert(`Yeh Batch content hai. Courses tab mein BDH50 code se ₹49 mein poora ${cleanSem} batch unlock karein.`);
     window.location.href = 'courses.html';
     return;
   }
@@ -270,14 +270,14 @@ function openChapter(ch) { selectedChapter = ch; renderView(); }
       <div class="paper-card">
         <div class="card-top">
           <div class="card-title">${esc(m.title)}</div>
-          ${isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">BATCH ONLY</span>'}
+          ${isUnlocked ? '<span class="free-pill">UNLOCKED</span>' : '<span class="paid-pill">🔒</span>'}
         </div>
         <div style="font-size:12px; color:#64748B; margin-top:6px; font-weight:600;">${esc(m.subInfo || (cat + ' • In-App Protected Reader'))}</div>
         <div class="btn-row">
           <button type="button" class="btn-sv" onclick="toggleSave(${i})">${isSv ? '🔖' : '☆'}</button>
           ${isUnlocked
             ? `<button type="button" class="btn-open" onclick="openInAppDoc(${i})">📖 Read ${isVviMode ? 'VVI Set' : 'Notes'} Inside App</button>`
-            : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch (₹49) to Read →</button>`}
+            : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}
         </div>
       </div>`;
   }).join('');
@@ -341,12 +341,12 @@ function renderView() {
       const safeCh = ch.replace(/'/g, "\\'");
       const isFreeCh = idx === 0;
       const badge = (isFreeCh || hasBatch)
-        ? `<span class="free-pill">FREE DEMO</span>`
-        : `<span class="paid-pill">🔒 ₹49 BATCH</span>`;
+        ? `<span class="free-pill">${hasBatch && !isFreeCh ? 'UNLOCKED' : 'FREE DEMO'}</span>`
+        : `<span class="paid-pill">🔒</span>`;
       const subDesc = isVviMode
         ? (isFreeCh ? 'Set-1 Free Demo • Set-2 & 3 (20 Qs/Set)' : '3 VVI Practice Sets (20 Qs Each)')
         : (isFreeCh ? 'Complete Handwritten Notes (Free Demo)' : 'Complete Handwritten Notes (Batch Only)');
-      return `<div class="folder-card" onclick="openChapter('${safeCh}')"><div class="f-left"><div class="f-icon ${isFreeCh ? 'ch-free' : 'ch-paid'}">${isFreeCh ? '🆓' : '📑'}</div><div style="min-width:0"><h3 class="f-title">${ch}</h3><p class="f-sub">${subDesc}</p></div></div>${badge}</div>`;
+      return `<div class="folder-card" onclick="openChapter('${safeCh}')"><div class="f-left"><div class="f-icon ${isFreeCh ? 'ch-free' : 'ch-paid'}">${isFreeCh ? '🆓' : (isVviMode ? '⭐' : '📑')}</div><div style="min-width:0"><h3 class="f-title">${ch}</h3><p class="f-sub">${subDesc}</p></div></div>${badge}</div>`;
     }).join('');
     return;
   }
