@@ -172,6 +172,36 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Basics of PLC'
   ]
 });
+window.BDH_SUBJECTS_DB['Electrical_5th Sem'] = [
+  'Switchgear and Protection',
+  'Solar & Wind Power Technology',
+  'Energy Conservation and Audit'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Switchgear and Protection': [
+    'Unit-1: Fundamentals of Protection System',
+    'Unit-2: Protective Devices',
+    'Unit-3: Protective Relays',
+    'Unit-4: Alternator, Motor and Transformer Protection',
+    'Unit-5: Busbar & Transmission Line Protection'
+  ],
+  'Solar & Wind Power Technology': [
+    'Unit-1: Solar PV Systems',
+    'Unit-2: Solar Thermal Systems',
+    'Unit-3: Wind Resource Assessment',
+    'Unit-4: Wind Power Systems',
+    'Unit-5: Working of Small Wind Turbines (SWT)'
+  ],
+  'Energy Conservation and Audit': [
+    'Unit-1: Energy Conservation Basics',
+    'Unit-2: Energy Conservation in Electrical Machines',
+    'Unit-3: Energy Conservation in Electrical Installation Systems',
+    'Unit-4: Energy Conservation through Cogeneration and Tariff',
+    'Unit-5: Energy Audit of Electrical Systems'
+  ]
+});
+
 
 
 
