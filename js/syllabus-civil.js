@@ -216,6 +216,108 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Track Geometrics, Construction and Maintenance'
   ]
 });
+window.BDH_SUBJECTS_DB['Civil_5th Sem'] = [
+  'Design of Steel and RCC Structure',
+  'Estimating, Costing and Valuation',
+  'Construction Management',
+  'Open Elective: Artificial Intelligence (Basic)',
+  'Open Elective: Internet of Things (Basic)',
+  'Open Elective: Drone Technology (Basic)',
+  'Open Elective: 3D Printing & Design (Basic)',
+  'Open Elective: Industrial Automation (Basic)',
+  'Open Elective: Electric Vehicle (Basic)',
+  'Open Elective: Robotics (Basic)',
+  'Open Elective: Transformer Manufacturing & Repairing',
+  'Open Elective: Optical Fiber and 5G Communication'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Design of Steel and RCC Structure': [
+    'Unit-1: Working Stress and Limit State Method',
+    'Unit-2: Analysis and Design of Singly Reinforced Section',
+    'Unit-3: Analysis and Design of Doubly Reinforced Section & T-Beam',
+    'Unit-4: Shear, Bond, Development Length, Slabs and Axially Loaded Short Columns',
+    'Unit-5: Steel Connections & Design of Tension and Compression Members'
+  ],
+  'Estimating, Costing and Valuation': [
+    'Unit-1: Fundamentals of Estimating and Costing',
+    'Unit-2: Approximate Estimates',
+    'Unit-3: Detailed Estimate',
+    'Unit-4: Rate Analysis and Specification',
+    'Unit-5: Valuation'
+  ],
+  'Construction Management': [
+    'Unit-1: Construction Industry and Management',
+    'Unit-2: Construction Planning and Scheduling',
+    'Unit-3: Construction Material and Equipment Management',
+    'Unit-4: Quality Control and Safety in Construction',
+    'Unit-5: Contract, Tender and Accounts'
+  ],
+  'Open Elective: Artificial Intelligence (Basic)': [
+    'Unit-1: Artificial Intelligence',
+    'Unit-2: Python Basics',
+    'Unit-3: Data Analytics and Computing with NumPy',
+    'Unit-4: Data Manipulation with Pandas',
+    'Unit-5: Data Visualization with Matplotlib'
+  ],
+  'Open Elective: Internet of Things (Basic)': [
+    'Unit-1: Introduction to IoT',
+    'Unit-2: IoT Communication Protocols',
+    'Unit-3: Sensors and Hardware for IoT',
+    'Unit-4: IoT APIs and its Integration',
+    'Unit-5: IoT Applications'
+  ],
+  'Open Elective: Drone Technology (Basic)': [
+    'Unit-1: Introduction to Drone Technology',
+    'Unit-2: Drone and its Components',
+    'Unit-3: Drone Controller and Motion',
+    'Unit-4: Connections and Interfaces of Devices in Drone and Drone Simulator',
+    'Unit-5: Introduction to Python for Drone'
+  ],
+  'Open Elective: 3D Printing & Design (Basic)': [
+    'Unit-1: Additive Manufacturing Introduction and CAD',
+    'Unit-2: Data Preparation for 3D Printing',
+    'Unit-3: Additive Manufacturing Techniques',
+    'Unit-4: Application of 3D Printing',
+    'Unit-5: 3D Printers and Software and Scanners'
+  ],
+  'Open Elective: Industrial Automation (Basic)': [
+    'Unit-1: Overview of Industrial Automation',
+    'Unit-2: Programmable Logic Controller (PLC)',
+    'Unit-3: Sensors and Input Field Devices',
+    'Unit-4: Actuators and Output Devices',
+    'Unit-5: Control System'
+  ],
+  'Open Elective: Electric Vehicle (Basic)': [
+    'Unit-1: Introduction to Electric Vehicle',
+    'Unit-2: Electric Motors used in EVs',
+    'Unit-3: EV Batteries and Energy Storages',
+    'Unit-4: EV Charging Systems',
+    'Unit-5: Regulatory Requirements and Policies for EV Industry'
+  ],
+  'Open Elective: Robotics (Basic)': [
+    'Unit-1: Basics of Robotics Systems',
+    'Unit-2: Robot Components',
+    'Unit-3: Robotic Drive System and Controller',
+    'Unit-4: Introduction to Robot Programming',
+    'Unit-5: Robotics Applications and Maintenance Aspects'
+  ],
+  'Open Elective: Transformer Manufacturing & Repairing': [
+    'Unit-1: Transformer Fundamentals',
+    'Unit-2: Transformer Construction',
+    'Unit-3: Transformer Operation',
+    'Unit-4: Transformer Protection',
+    'Unit-5: Transformer Testing'
+  ],
+  'Open Elective: Optical Fiber and 5G Communication': [
+    'Unit-1: Introduction of Optical Fibers',
+    'Unit-2: Transmission Characteristics of Optical Fiber',
+    'Unit-3: Optical Sources and Detectors',
+    'Unit-4: Optical Receiver, Coupling and Measurements',
+    'Unit-5: Fundamentals of 5G Communication'
+  ]
+});
+
 
 
 
