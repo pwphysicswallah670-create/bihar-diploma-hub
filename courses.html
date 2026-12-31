@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=400">
+<link rel="stylesheet" href="css/app.css?v=410">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
   body{margin:0 !important;padding:0 0 70px 0 !important;background:#EEF2F6;color:#0F172A;-webkit-user-select:none;user-select:none}
@@ -15,11 +15,11 @@
   .top-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
 
-  /* Edge-to-Edge Zero-Gap Container */
-  .wrap{width:100% !important;max-width:560px !important;margin:0 auto !important;padding:8px 6px 6px !important;display:flex;flex-direction:column;gap:8px}
+  /* Edge-to-Edge Zero-Waste Container */
+  .wrap{width:100% !important;max-width:560px !important;margin:0 auto !important;padding:8px 6px 8px !important;display:flex;flex-direction:column;gap:8px}
   #courseList{background:transparent !important;padding:0 !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important;width:100% !important}
 
-  /* Top Batch Pass Card (Kept Unchanged & Crisp) */
+  /* Top Batch Pass Card */
   .pass-card{margin:0 !important;width:100% !important;border-radius:18px;background:linear-gradient(145deg,#0F172A 0%,#1E1B4B 52%,#1E3A8A 100%);color:#fff;box-shadow:0 8px 22px rgba(15,23,42,.18);border:1.5px solid rgba(147,197,253,.32);overflow:hidden}
   .pass-card.open{background:linear-gradient(145deg,#064E3B 0%,#047857 55%,#0F766E 100%);border-color:#34D399;box-shadow:0 8px 22px rgba(4,120,87,.22)}
   .pass-bar{background:rgba(0,0,0,.28);padding:6.5px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -43,39 +43,49 @@
   .cpn-row{margin-top:7px;background:rgba(255,255,255,.08);border:1px dashed rgba(253,230,138,.5);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .cpn-btn{width:auto;margin:0;background:rgba(255,255,255,.16);color:#FDE68A;border:1px solid rgba(253,230,138,.4);border-radius:7px;padding:4px 9px;font-size:10px;font-weight:900;cursor:pointer;flex-shrink:0}
 
-  /* Premium 3-Column Comparison Table with Gold-Highlighted Batch Column & Checkmarks */
-  .cmp-card{background:#FFFFFF;margin:0 !important;width:100% !important;border-radius:18px;border:1.5px solid #CBD5E1;overflow:hidden;box-shadow:0 8px 22px rgba(15,23,42,.06)}
-  .cmp-top{background:linear-gradient(90deg,#0F172A 0%,#1E293B 100%);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+  /* 3-Column Comparison Table */
+  .cmp-card{background:#FFFFFF;margin:0 !important;width:100% !important;border-radius:18px;border:1.5px solid #CBD5E1;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .cmp-top{background:linear-gradient(90deg,#0F172A 0%,#1E293B 100%);color:#fff;padding:7.5px 12px;display:flex;justify-content:space-between;align-items:center}
   .cmp-top h2{margin:0;font-size:13px;font-weight:900;color:#FFFFFF}
   .cmp-top span{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:9.5px;font-weight:900;padding:2px 8px;border-radius:999px}
 
   table.ed-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
-  table.ed-tbl th{padding:7px 6px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;border-bottom:1.5px solid #E2E8F0}
+  table.ed-tbl th{padding:6.5px 6px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;border-bottom:1.5px solid #E2E8F0}
   table.ed-tbl th:first-child{text-align:left;padding-left:11px;color:#475569;background:#F8FAFC}
-  table.ed-tbl th:nth-child(2){text-align:center;width:76px;color:#64748B;background:#F8FAFC}
+  table.ed-tbl th:nth-child(2){text-align:center;width:74px;color:#64748B;background:#F8FAFC}
   table.ed-tbl th:nth-child(3){text-align:center;width:96px;color:#92400E;background:linear-gradient(180deg,#FEF3C7 0%,#FDE68A 100%);border-left:1.5px solid #F59E0B}
 
-  table.ed-tbl td{padding:7.5px 6px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+  table.ed-tbl td{padding:7px 6px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
   table.ed-tbl tr:last-child td{border-bottom:none}
   table.ed-tbl td:first-child{padding-left:11px;font-weight:800;color:#0F172A}
   table.ed-tbl td:nth-child(2){text-align:center;color:#64748B;font-weight:700;font-size:10.5px}
   table.ed-tbl td:nth-child(3){text-align:center;background:#FFFBEB;border-left:1.5px solid #FDE68A;font-weight:900;color:#065F46;font-size:10.5px}
 
   .t-free{display:inline-block;background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:800}
-  .t-pro{display:inline-flex;align-items:center;gap:3px;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;padding:2.5px 7px;border-radius:6px;font-size:9.5px;font-weight:900;white-space:nowrap}
+  .t-pro{display:inline-flex;align-items:center;gap:3px;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;padding:2px 7px;border-radius:6px;font-size:9.5px;font-weight:900;white-space:nowrap}
   .t-pro b{color:#059669;font-size:11px}
 
-  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
-  .mbox{background:#fff;color:#0F172A;width:100%;max-width:410px;border-radius:22px;padding:20px;border:1px solid #E2E8F0;box-shadow:0 20px 40px rgba(0,0,0,.28);max-height:92vh;overflow-y:auto}
-  .pay-summary{background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #BFDBFE;border-radius:15px;padding:14px;margin:10px 0}
-  .upi-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .u-pill{background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#1E293B}
-  .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff;color:#0F172A;font-size:13px;font-weight:700;outline:none;margin:0}
-  .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-  .btn{width:100%;margin:0;border:none;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);text-align:center}
+  /* Student Trust & Instant Access Strip (Fills Bottom Space Cleanly) */
+  .trust-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0 !important;width:100% !important;padding-right:52px}
+  .trust-box{background:#FFFFFF;border:1px solid #CBD5E1;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+  .trust-box span{font-size:16px;display:block;margin-bottom:2px}
+  .trust-box b{display:block;font-size:10px;font-weight:900;color:#0F172A;line-height:1.2}
+  .trust-box small{display:block;font-size:8.5px;font-weight:600;color:#64748B;margin-top:1px}
+
+  /* Crystal-White & Royal-Navy Payment Modal (Fixes Dark Overlap Completely) */
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.74) !important;backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
+  .mbox{background:#FFFFFF !important;color:#0F172A !important;width:100%;max-width:410px;border-radius:22px !important;padding:0 !important;border:1.5px solid #CBD5E1 !important;box-shadow:0 24px 50px rgba(0,0,0,.32) !important;overflow:hidden;max-height:92vh;overflow-y:auto}
+  .m-head{background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%) !important;color:#FFFFFF !important;padding:15px 18px !important;display:flex;justify-content:space-between;align-items:center;margin:0 !important;border-radius:0 !important}
+  .m-body{background:#FFFFFF !important;color:#0F172A !important;padding:16px 18px 18px !important;margin:0 !important}
+  .pay-summary{background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%) !important;border:1.5px solid #BFDBFE !important;border-radius:15px !important;padding:13px !important;margin:10px 0 !important}
+  .upi-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .u-pill{background:#FFFFFF !important;border:1px solid #CBD5E1 !important;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#1E293B !important}
+  .mbox input{width:100%;padding:11px 13px;border:1.5px solid #CBD5E1 !important;border-radius:11px;background:#F8FAFC !important;color:#0F172A !important;font-size:13px;font-weight:700;outline:none;margin:0}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .btn{width:100%;margin:0;border:none;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0B192C 0%,#1E3A8A 100%);text-align:center}
   .btn:disabled{opacity:.65;cursor:not-allowed}
-  .btn.ok{background:linear-gradient(135deg,#064E3B 0%,#047857 100%)}
-  .btn.soft{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+  .btn.ok{background:linear-gradient(135deg,#059669 0%,#10B981 100%);box-shadow:0 4px 12px rgba(5,150,105,.25)}
+  .btn.soft{background:#F1F5F9 !important;color:#334155 !important;border:1px solid #CBD5E1 !important}
 </style>
 </head>
 <body>
@@ -128,37 +138,60 @@
       </tbody>
     </table>
   </section>
+
+  <div class="trust-strip">
+    <div class="trust-box">
+      <span>⚡</span>
+      <b>Auto-Unlock</b>
+      <small>In 1 Second</small>
+    </div>
+    <div class="trust-box">
+      <span>📱</span>
+      <b>All Devices</b>
+      <small>Cloud Synced</small>
+    </div>
+    <div class="trust-box">
+      <span>🔒</span>
+      <b>SBTE 2023–26</b>
+      <small>100% Updated</small>
+    </div>
+  </div>
 </div>
 
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
   <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <h3 id="payTitle" style="margin:0;font-size:17px;font-weight:900;color:#0F172A">Unlock Full Batch</h3>
-      <button type="button" onclick="closePay()" style="width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font-weight:800;cursor:pointer">✕</button>
-    </div>
-    <p id="priceInfo" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <input type="text" id="couponInp" placeholder="Coupon code (BDH50)">
-      <button type="button" class="btn" style="width:auto;padding:10px 15px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
-    </div>
-    <div class="pay-summary">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:12px;font-weight:800;color:#334155">Total Payable Amount</span>
-        <strong id="finalAmtTxt" style="font-size:20px;font-weight:900;color:#059669">₹99</strong>
+    <div class="m-head">
+      <div>
+        <h3 id="payTitle" style="margin:0;font-size:17px;font-weight:900;color:#FFFFFF !important">Unlock Full Batch</h3>
+        <div style="font-size:11px;color:#93C5FD;font-weight:600;margin-top:2px">Instant Activation • All Devices</div>
       </div>
-      <div style="font-size:11px;color:#475569;margin-top:4px">🔒 100% Secure RBI-Compliant Instant Checkout</div>
-      <div class="upi-badges">
-        <span class="u-pill">📱 PhonePe</span>
-        <span class="u-pill">GPay</span>
-        <span class="u-pill">Paytm</span>
-        <span class="u-pill">Navi / BHIM</span>
-        <span class="u-pill">💳 Card / NetBanking</span>
-      </div>
+      <button type="button" onclick="closePay()" style="width:32px;height:32px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15) !important;color:#FFFFFF !important;font-weight:800;cursor:pointer">✕</button>
     </div>
-    <div id="payStatusMsg" style="display:none;margin-top:10px;padding:10px;border-radius:11px;font-size:12px;font-weight:800;background:#EFF6FF;color:#1D4ED8;text-align:center"></div>
-    <div class="g2">
-      <button type="button" class="btn soft" onclick="closePay()">Cancel</button>
-      <button type="button" id="cfPayBtn" class="btn ok" onclick="startCashfreePay()">Pay ₹99 Now →</button>
+    <div class="m-body">
+      <p id="priceInfo" style="margin:0 0 10px;font-size:13px;font-weight:800;color:#1D4ED8"><span style="color:#94A3B8;text-decoration:line-through">₹499</span> Payable: ₹99 (Apply BDH50 for ₹49)</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="couponInp" placeholder="Enter coupon (BDH50)">
+        <button type="button" class="btn" style="width:auto;padding:10px 16px;flex-shrink:0" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div class="pay-summary">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;font-weight:800;color:#334155">Total Payable Amount</span>
+          <strong id="finalAmtTxt" style="font-size:22px;font-weight:900;color:#059669">₹99</strong>
+        </div>
+        <div style="font-size:11px;color:#475569;margin-top:4px">🔒 100% Secure RBI-Compliant Instant Checkout</div>
+        <div class="upi-badges">
+          <span class="u-pill">📱 PhonePe</span>
+          <span class="u-pill">GPay</span>
+          <span class="u-pill">Paytm</span>
+          <span class="u-pill">Navi / BHIM</span>
+          <span class="u-pill">💳 Card / NetBanking</span>
+        </div>
+      </div>
+      <div id="payStatusMsg" style="display:none;margin-top:10px;padding:10px;border-radius:11px;font-size:12px;font-weight:800;background:#EFF6FF;color:#1D4ED8;text-align:center"></div>
+      <div class="g2">
+        <button type="button" class="btn soft" onclick="closePay()">Cancel</button>
+        <button type="button" id="cfPayBtn" class="btn ok" onclick="startCashfreePay()">Pay ₹99 Now →</button>
+      </div>
     </div>
   </div>
 </div>
@@ -169,7 +202,7 @@
   <a href="test.html"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
- <script>
+<script>
 const SB_URL = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.');
 const SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 const CF_FN_URL = SB_URL + '/functions/v1/cashfree-order';
@@ -382,5 +415,3 @@ async function startCashfreePay() {
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-
-
