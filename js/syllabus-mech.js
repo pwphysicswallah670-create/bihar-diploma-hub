@@ -534,6 +534,126 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Industrial Automation, CIM and Additive Manufacturing'
   ]
 });
+window.BDH_SUBJECTS_DB['Mechanical_5th Sem'] = [
+  'Industrial Engineering & Management',
+  'Industrial Automation and Mechatronics',
+  'Hybrid Automobile Engineering',
+  'Open Elective: Artificial Intelligence (Basic)',
+  'Open Elective: Internet of Things (Basic)',
+  'Open Elective: Drone Technology (Basic)',
+  'Open Elective: 3D Printing & Design (Basic)',
+  'Open Elective: Industrial Automation (Basic)',
+  'Open Elective: Electric Vehicle (Basic)',
+  'Open Elective: Robotics (Basic)',
+  'Open Elective: Transformer Manufacturing & Repairing',
+  'Open Elective: Optical Fiber and 5G Communication',
+  'Entrepreneurship Development & Start-ups',
+  'Summer Internship - II',
+  'Minor Project'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Industrial Engineering & Management': [
+    'Unit-1: Industrial Engineering',
+    'Unit-2: Work and Method Study',
+    'Unit-3: Production Planning and Control',
+    'Unit-4: Industrial Management',
+    'Unit-5: Material Management and Industrial Safety'
+  ],
+  'Industrial Automation and Mechatronics': [
+    'Unit-1: Introduction to Industrial Automation',
+    'Unit-2: Mechatronics Systems, Sensors, Actuators and Input Devices',
+    'Unit-3: PLC Systems',
+    'Unit-4: Servo System',
+    'Unit-5: CNC and Communication System'
+  ],
+  'Hybrid Automobile Engineering': [
+    'Unit-1: Introduction to Hybrid Vehicle & Electric Vehicle',
+    'Unit-2: DC and AC Machines & Drives in EV & HV',
+    'Unit-3: Hybrid Vehicle Architecture Design and Control Unit',
+    'Unit-4: Grid Interconnection and Charging Station',
+    'Unit-5: Energy Storage and Battery Management System (BMS)'
+  ],
+  'Open Elective: Artificial Intelligence (Basic)': [
+    'Unit-1: Artificial Intelligence',
+    'Unit-2: Python Basics',
+    'Unit-3: Data Analytics and Computing with NumPy',
+    'Unit-4: Data Manipulation with Pandas',
+    'Unit-5: Data Visualization with Matplotlib'
+  ],
+  'Open Elective: Internet of Things (Basic)': [
+    'Unit-1: Introduction to IoT',
+    'Unit-2: IoT Communication Protocols',
+    'Unit-3: Sensors and Hardware for IoT',
+    'Unit-4: IoT APIs and its Integration',
+    'Unit-5: IoT Applications'
+  ],
+  'Open Elective: Drone Technology (Basic)': [
+    'Unit-1: Introduction to Drone Technology',
+    'Unit-2: Drone and its Components',
+    'Unit-3: Drone Controller and Motion',
+    'Unit-4: Connections and Interfaces of Devices in Drone and Drone Simulator',
+    'Unit-5: Introduction to Python for Drone'
+  ],
+  'Open Elective: 3D Printing & Design (Basic)': [
+    'Unit-1: Additive Manufacturing Introduction and CAD',
+    'Unit-2: Data Preparation for 3D Printing',
+    'Unit-3: Additive Manufacturing Techniques',
+    'Unit-4: Application of 3D Printing',
+    'Unit-5: 3D Printers and Software and Scanners'
+  ],
+  'Open Elective: Industrial Automation (Basic)': [
+    'Unit-1: Overview of Industrial Automation',
+    'Unit-2: Programmable Logic Controller (PLC)',
+    'Unit-3: Sensors and Input Field Devices',
+    'Unit-4: Actuators and Output Devices',
+    'Unit-5: Control System'
+  ],
+  'Open Elective: Electric Vehicle (Basic)': [
+    'Unit-1: Introduction to Electric Vehicle',
+    'Unit-2: Electric Motors used in EVs',
+    'Unit-3: EV Batteries and Energy Storages',
+    'Unit-4: EV Charging Systems',
+    'Unit-5: Regulatory Requirements and Policies for EV Industry'
+  ],
+  'Open Elective: Robotics (Basic)': [
+    'Unit-1: Basics of Robotics Systems',
+    'Unit-2: Robot Components',
+    'Unit-3: Robotic Drive System and Controller',
+    'Unit-4: Introduction to Robot Programming',
+    'Unit-5: Robotics Applications and Maintenance Aspects'
+  ],
+  'Open Elective: Transformer Manufacturing & Repairing': [
+    'Unit-1: Transformer Fundamentals',
+    'Unit-2: Transformer Construction',
+    'Unit-3: Transformer Operation',
+    'Unit-4: Transformer Protection',
+    'Unit-5: Transformer Testing'
+  ],
+  'Open Elective: Optical Fiber and 5G Communication': [
+    'Unit-1: Introduction of Optical Fibers',
+    'Unit-2: Transmission Characteristics of Optical Fiber',
+    'Unit-3: Optical Sources and Detectors',
+    'Unit-4: Optical Receiver, Coupling and Measurements',
+    'Unit-5: Fundamentals of 5G Communication'
+  ],
+  'Entrepreneurship Development & Start-ups': [
+    'Unit-1: Entrepreneurship Mindset & Start-up Ecosystem',
+    'Unit-2: Opportunity Identification & Business Plan',
+    'Unit-3: Legal, Financial & Incubation Support'
+  ],
+  'Summer Internship - II': [
+    'Unit-1: Industrial Training & Field Exposure',
+    'Unit-2: Technical Report & Presentation'
+  ],
+  'Minor Project': [
+    'Unit-1: Problem Formulation & Design',
+    'Unit-2: Prototype Development & Testing',
+    'Unit-3: Project Documentation & Viva'
+  ]
+});
+
+
 
 
 
