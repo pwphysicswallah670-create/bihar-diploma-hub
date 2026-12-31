@@ -122,4 +122,52 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Motivation and Leadership'
   ]
 });
+window.BDH_SUBJECTS_DB['Civil_3rd Sem'] = [
+  'Basic Surveying',
+  'Concrete Technology',
+  'Strength of Material for Civil Engg.',
+  'Building Construction & Material',
+  'Water Resource Engg.'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Basic Surveying': [
+    'Unit-1: Overview and Classification of Survey',
+    'Unit-2: Chain Survey',
+    'Unit-3: Compass Survey',
+    'Unit-4: Levelling and Contouring',
+    'Unit-5: 3D Measurement of Area and Volume'
+  ],
+  'Concrete Technology': [
+    'Unit-1: Cement',
+    'Unit-2: Aggregates',
+    'Unit-3: Concrete',
+    'Unit-4: Mix Design, Formwork and Joint',
+    'Unit-5: Admixture in Concrete, Special Concrete and Extreme Weather Concreting'
+  ],
+  'Strength of Material for Civil Engg.': [
+    'Unit-1: Moment of Inertia (MOI)',
+    'Unit-2: Simple Stresses and Strains',
+    'Unit-3: Principal Stresses and Principal Planes',
+    'Unit-4: Shear Force (SF) and Bending Moment (BM)',
+    'Unit-5: Bending and Shear Stresses in Beams',
+    'Unit-6: Analysis of Trusses'
+  ],
+  'Building Construction & Material': [
+    'Unit-1: Stones, Aggregate and Bricks',
+    'Unit-2: Lime, Cement and Mortar',
+    'Unit-3: Timber and Modern Materials',
+    'Unit-4: Building Components',
+    'Unit-5: Sub-Structure and Super Structure',
+    'Unit-6: Building Communication and Ventilation'
+  ],
+  'Water Resource Engg.': [
+    'Unit-1: Introduction to Hydrology',
+    'Unit-2: Crop Water Requirement',
+    'Unit-3: Dam and Spillway',
+    'Unit-4: Minor and Micro Irrigation',
+    'Unit-5: Diversion Head Work and Canal'
+  ]
+});
+
 
