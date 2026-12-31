@@ -5,82 +5,86 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BIHAR DIPLOMA HUB | My Batch</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="css/app.css?v=480">
+<link rel="stylesheet" href="css/app.css?v=500">
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{margin:0 !important;padding:0 0 68px 0 !important;background:#EEF2F6;color:#0F172A;-webkit-user-select:none;user-select:none}
+  body{margin:0 !important;padding:0 0 64px 0 !important;background:#E2E8F0;color:#0F172A;-webkit-user-select:none;user-select:none}
   input{-webkit-user-select:auto;user-select:auto}
 
-  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:11px 14px !important;border-radius:0 0 20px 20px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 6px 18px rgba(11,25,44,.2) !important;width:100% !important;max-width:100% !important}
+  .topbar{background:linear-gradient(145deg,#0B192C 0%,#1E3A8A 100%) !important;color:#fff;padding:10px 14px !important;border-radius:0 0 18px 18px !important;margin:0 !important;position:sticky;top:0;z-index:45;box-shadow:0 4px 14px rgba(11,25,44,.18) !important;width:100% !important;max-width:100% !important}
   .top-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:4.5px 11px;border-radius:999px;white-space:nowrap}
+  .br-pill{background:rgba(56,189,248,.16);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.38);color:#7DD3FC;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
 
-  .wrap{width:100% !important;max-width:560px !important;margin:0 auto !important;min-height:calc(100vh - 124px);min-height:calc(100dvh - 124px);padding:6px 6px 6px !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;gap:6px !important}
+  /* Brand-New Custom Container (100% Immune to app.css space-between gap) */
+  .store-stack{width:100%;max-width:560px;margin:0 auto;padding:6px 6px 6px;display:flex;flex-direction:column;gap:6px}
   #courseList{background:transparent !important;padding:0 !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important;width:100% !important}
 
-  .pass-card{margin:0 !important;width:100% !important;border-radius:17px;background:linear-gradient(135deg,#0B192C 0%,#1E293B 52%,#1E3A8A 100%);color:#fff;box-shadow:0 10px 24px rgba(11,25,44,.22);border:1.5px solid rgba(56,189,248,.45);overflow:hidden}
-  .pass-card.open{background:linear-gradient(145deg,#064E3B 0%,#047857 55%,#0F766E 100%);border-color:#34D399;box-shadow:0 8px 20px rgba(4,120,87,.22)}
-  .pass-bar{background:rgba(0,0,0,.28);padding:5px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.1)}
-  .timer{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:900;white-space:nowrap}
-  .pass-card.open .timer{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#ECFDF5}
-  .pass-body{padding:9px 12px 10px}
+  /* 1. Fresh Royal-Sapphire Batch Pass Card */
+  .pass-card{margin:0 !important;width:100% !important;border-radius:16px;background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 58%,#0284C7 100%);color:#fff;box-shadow:0 6px 18px rgba(30,58,138,.2);border:1.5px solid rgba(191,219,254,.45);overflow:hidden}
+  .pass-card.open{background:linear-gradient(145deg,#064E3B 0%,#047857 55%,#0F766E 100%);border-color:#34D399;box-shadow:0 6px 18px rgba(4,120,87,.2)}
+  .pass-bar{background:rgba(11,25,44,.32);padding:4.5px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;font-weight:900;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .timer{background:#FEF3C7;color:#92400E;padding:1.5px 8px;border-radius:999px;font-size:9px;font-weight:900;white-space:nowrap}
+  .pass-card.open .timer{background:#D1FAE5;color:#065F46}
+  .pass-body{padding:8px 12px 9px}
   .head-flex{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .b-tag{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;padding:2.5px 9px;border-radius:999px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.42);color:#7DD3FC;text-transform:uppercase;letter-spacing:.3px}
-  .pass-card.open .b-tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#ECFDF5}
-  .perk-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-  .perk-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E2E8F0;font-size:9.5px;font-weight:700;padding:2.5px 7.5px;border-radius:6px}
-  .price-strip{margin-top:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:6.5px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .p-old{font-size:11.5px;color:#93C5FD;text-decoration:line-through;font-weight:700}
+  .b-tag{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;text-transform:uppercase;letter-spacing:.3px}
+  .perk-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .perk-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#F8FAFC;font-size:9.5px;font-weight:700;padding:2px 7.5px;border-radius:6px}
+  .price-strip{margin-top:6px;background:rgba(11,25,44,.22);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:5.5px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .p-old{font-size:11.5px;color:#BFDBFE;text-decoration:line-through;font-weight:700}
   .p-mid{font-size:20px;font-weight:900;color:#FFFFFF;line-height:1}
-  .p-final{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:9.5px;font-weight:900;padding:3.5px 9px;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.3)}
+  .p-final{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:9.5px;font-weight:900;padding:3px 9px;border-radius:999px}
 
-  .hero-cta{width:100%;margin-top:7px;margin-bottom:0;padding:9.5px 12px;border:none;border-radius:11px;background:#FFFFFF;color:#0B192C;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s}
+  .hero-cta{width:100%;margin-top:6px;margin-bottom:0;padding:8.5px 12px;border:none;border-radius:10px;background:#FFFFFF;color:#1E3A8A;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s}
   .hero-cta:active{transform:scale(.98)}
   .hero-cta.ok{background:#ECFDF5;color:#065F46}
 
-  .cpn-row{margin-top:6.5px;background:rgba(15,23,42,.38);border:1px solid rgba(253,230,138,.45);border-radius:10px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cpn-code{background:rgba(253,230,138,.18);border:1px dashed #FDE68A;color:#FDE68A;padding:1.5px 6px;border-radius:5px;font-weight:900;letter-spacing:.4px}
-  .cpn-btn{width:auto;margin:0;background:#FDE68A;color:#0F172A;border:none;border-radius:7px;padding:4px 9px;font-size:9.5px;font-weight:900;cursor:pointer;flex-shrink:0}
+  .cpn-row{margin-top:6px;background:rgba(11,25,44,.28);border:1px solid rgba(253,230,138,.45);border-radius:9px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cpn-code{background:rgba(253,230,138,.18);border:1px dashed #FDE68A;color:#FDE68A;padding:1px 6px;border-radius:4px;font-weight:900}
+  .cpn-btn{width:auto;margin:0;background:#FDE68A;color:#0F172A;border:none;border-radius:6px;padding:3.5px 8.5px;font-size:9.5px;font-weight:900;cursor:pointer;flex-shrink:0}
 
-  .cmp-card{background:#FFFFFF;margin:0 !important;width:100% !important;border-radius:16px;border:1.5px solid #CBD5E1;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-  .cmp-top{background:linear-gradient(90deg,#0F172A 0%,#1E293B 100%);color:#fff;padding:5.5px 11px;display:flex;justify-content:space-between;align-items:center}
+  /* 2. Free Demo vs Pro Batch Comparison Card */
+  .cmp-card{background:#FFFFFF;margin:0 !important;width:100% !important;border-radius:15px;border:1.5px solid #CBD5E1;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+  .cmp-top{background:linear-gradient(90deg,#0F172A 0%,#1E293B 100%);color:#fff;padding:5px 11px;display:flex;justify-content:space-between;align-items:center}
   .cmp-top h2{margin:0;font-size:12px;font-weight:900;color:#FFFFFF}
   .cmp-top span{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:8.5px;font-weight:900;padding:1.5px 7px;border-radius:999px}
 
   table.ed-tbl{width:100%;border-collapse:collapse;font-size:10.5px}
-  table.ed-tbl th{padding:4.5px 5px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid #E2E8F0}
+  table.ed-tbl th{padding:4px 5px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid #E2E8F0}
   table.ed-tbl th:first-child{text-align:left;padding-left:10px;color:#475569;background:#F8FAFC}
-  table.ed-tbl th:nth-child(2){text-align:center;width:66px;color:#64748B;background:#F8FAFC}
-  table.ed-tbl th:nth-child(3){text-align:center;width:88px;color:#92400E;background:linear-gradient(180deg,#FEF3C7 0%,#FDE68A 100%);border-left:1.5px solid #F59E0B}
+  table.ed-tbl th:nth-child(2){text-align:center;width:64px;color:#64748B;background:#F8FAFC}
+  table.ed-tbl th:nth-child(3){text-align:center;width:86px;color:#92400E;background:linear-gradient(180deg,#FEF3C7 0%,#FDE68A 100%);border-left:1.5px solid #F59E0B}
 
-  table.ed-tbl td{padding:4.8px 5px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+  table.ed-tbl td{padding:4.2px 5px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
   table.ed-tbl tr:last-child td{border-bottom:none}
   table.ed-tbl td:first-child{padding-left:10px;font-weight:800;color:#0F172A}
   table.ed-tbl td:nth-child(2){text-align:center;color:#64748B;font-weight:700;font-size:9.5px}
   table.ed-tbl td:nth-child(3){text-align:center;background:#FFFBEB;border-left:1.5px solid #FDE68A;font-weight:900;color:#065F46;font-size:9.5px}
 
-  .t-free{display:inline-block;background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;padding:1.5px 5px;border-radius:5px;font-size:8.5px;font-weight:800}
+  .t-free{display:inline-block;background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;padding:1px 5px;border-radius:5px;font-size:8.5px;font-weight:800}
   .t-pro{display:inline-flex;align-items:center;gap:2px;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;padding:1.5px 6px;border-radius:5px;font-size:8.5px;font-weight:900;white-space:nowrap}
   .t-pro b{color:#059669;font-size:10px}
 
-  .paid-excl{background:linear-gradient(145deg,#0B192C 0%,#1E293B 100%);color:#FFFFFF;margin:0 !important;width:100% !important;border-radius:16px;border:1.5px solid rgba(251,191,36,.5);padding:7.5px 11px;box-shadow:0 6px 16px rgba(11,25,44,.15)}
-  .pe-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px;flex-wrap:wrap}
-  .pe-badge{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:8.5px;font-weight:900;padding:2px 7.5px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
-  .pe-rate{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#FDE68A;font-size:8.5px;font-weight:800;padding:2px 7.5px;border-radius:999px;white-space:nowrap}
-  .pe-list{display:flex;flex-direction:column;gap:3.5px}
-  .pe-item{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#E2E8F0;line-height:1.2}
+  /* 3. Paid Batch Exclusives Card */
+  .paid-excl{background:linear-gradient(145deg,#0B192C 0%,#1E293B 100%);color:#FFFFFF;margin:0 !important;width:100% !important;border-radius:15px;border:1.5px solid rgba(251,191,36,.5);padding:6.5px 11px;box-shadow:0 5px 14px rgba(11,25,44,.14)}
+  .pe-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:4px;flex-wrap:wrap}
+  .pe-badge{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#0F172A;font-size:8.5px;font-weight:900;padding:1.5px 7px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
+  .pe-rate{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#FDE68A;font-size:8.5px;font-weight:800;padding:1.5px 7px;border-radius:999px;white-space:nowrap}
+  .pe-list{display:flex;flex-direction:column;gap:3px}
+  .pe-item{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#E2E8F0;line-height:1.18}
   .pe-item b{color:#7DD3FC;font-weight:900}
 
-  .spec-card{background:#FFFFFF;margin:0 !important;width:100% !important;border-radius:16px;border:1.5px solid #93C5FD;overflow:hidden;box-shadow:0 6px 16px rgba(30,58,138,.08)}
-  .spec-head{background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);padding:6.5px 54px 6.5px 11px;border-bottom:1px solid #BFDBFE;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-  .sp-chip{display:inline-flex;align-items:center;gap:4px;background:#FFFFFF;border:1px solid #93C5FD;color:#0B192C;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:8px;box-shadow:0 2px 5px rgba(15,23,42,.04)}
+  /* 4. Tinted Sapphire Batch Specs Card */
+  .spec-card{background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%) !important;margin:0 !important;width:100% !important;border-radius:15px;border:1.5px solid #93C5FD;overflow:hidden;box-shadow:0 5px 14px rgba(30,58,138,.08)}
+  .spec-head{background:rgba(30,58,138,.08) !important;padding:5.5px 58px 5.5px 10px !important;border-bottom:1px solid #BFDBFE;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 !important}
+  .sp-chip{display:inline-flex;align-items:center;gap:4px;background:#FFFFFF;border:1px solid #93C5FD;color:#0B192C;font-size:10px;font-weight:900;padding:2.5px 8px;border-radius:7px}
   .sp-chip b{color:#1D4ED8}
-  .spec-rows{padding:2px 54px 2px 11px}
-  .sp-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #F1F5F9;font-size:10.5px}
+  .spec-rows{padding:1px 58px 2px 10px !important;margin:0 !important;background:transparent !important}
+  .sp-row{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 0;border-bottom:1px solid rgba(147,197,253,.4);font-size:10px}
   .sp-row:last-child{border-bottom:none}
-  .sp-lbl{display:flex;align-items:center;gap:6px;color:#475569;font-weight:700;white-space:nowrap}
-  .sp-ico{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
-  .sp-val{font-weight:900;color:#0F172A;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-lbl{display:flex;align-items:center;gap:5px;color:#1E3A8A;font-weight:800;white-space:nowrap;flex-shrink:0}
+  .sp-ico{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+  .sp-val{font-weight:900;color:#0F172A;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
   .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.74) !important;backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center;padding:14px}
   .mbox{background:#FFFFFF !important;color:#0F172A !important;width:100%;max-width:410px;border-radius:22px !important;padding:0 !important;border:1.5px solid #CBD5E1 !important;box-shadow:0 24px 50px rgba(0,0,0,.32) !important;overflow:hidden;max-height:92vh;overflow-y:auto}
@@ -107,7 +111,7 @@
     <span class="br-pill" id="brBadge">Mechanical • 1st Sem</span>
   </div>
 </header>
-<div class="wrap">
+<main class="store-stack">
   <div id="courseList"></div>
 
   <section class="cmp-card">
@@ -170,33 +174,33 @@
       <div class="sp-row">
         <span class="sp-lbl">
           <span class="sp-ico" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </span>
           Included Folders
         </span>
-        <span class="sp-val">Notes, 2023–26 PYQ, VVI Sets</span>
+        <span class="sp-val">Notes, PYQs, VVI Sets</span>
       </div>
       <div class="sp-row">
         <span class="sp-lbl">
           <span class="sp-ico" style="background:linear-gradient(135deg,#059669,#10B981)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </span>
           Validity &amp; Access
         </span>
-        <span class="sp-val">Full Semester • All Devices</span>
+        <span class="sp-val">Full Sem • All Devices</span>
       </div>
       <div class="sp-row">
         <span class="sp-lbl">
           <span class="sp-ico" style="background:linear-gradient(135deg,#7C3AED,#A855F7)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
           </span>
           Extra Support
         </span>
-        <span class="sp-val">CBT Tests + 24×7 AI Tutor</span>
+        <span class="sp-val">CBT Tests + AI Tutor</span>
       </div>
     </div>
   </section>
-</div>
+</main>
 <div class="modal" id="payModal" onclick="if(event.target===this)closePay()">
   <div class="mbox">
     <div class="m-head">
@@ -316,8 +320,8 @@ function renderMyBatch() {
       '<div class="pass-body">' +
         '<div class="head-flex">' +
           '<div>' +
-            '<h2 style="margin:0;font-size:16.5px;font-weight:900;color:#FFFFFF">Branch: ' + branch + ' • ' + userSem + '</h2>' +
-            '<div style="font-size:10.5px;color:#CBD5E1;font-weight:600;margin-top:2px">Complete Semester Study Pass</div>' +
+            '<h2 style="margin:0;font-size:16px;font-weight:900;color:#FFFFFF">Branch: ' + branch + ' • ' + userSem + '</h2>' +
+            '<div style="font-size:10px;color:#DBEAFE;font-weight:600;margin-top:1.5px">Complete Semester Study Pass</div>' +
           '</div>' +
           '<span class="b-tag">' + (isOpen ? '✦ UNLOCKED' : userSem) + '</span>' +
         '</div>' +
@@ -330,7 +334,7 @@ function renderMyBatch() {
           ? '<button type="button" class="hero-cta ok" onclick="openSem()">✅ Full Batch Unlocked • Open Folders →</button>'
           : '<div class="price-strip"><div style="display:flex;align-items:baseline;gap:8px"><span class="p-old">₹499</span><span class="p-mid">₹99</span></div><span class="p-final">Code BDH50 → Sirf ₹49</span></div>' +
             '<button type="button" class="hero-cta" onclick="openPay()">🔓 Unlock ' + userSem + ' Batch (Sirf ₹49) →</button>' +
-            '<div class="cpn-row"><div style="font-size:10px;color:#E2E8F0">🎟️ Coupon: <span class="cpn-code">BDH50</span> (₹50 Extra Off)</div><button type="button" class="cpn-btn" onclick="copyCoupon()">Copy Code</button></div>') +
+            '<div class="cpn-row"><div style="font-size:10px;color:#F8FAFC">🎟️ Coupon: <span class="cpn-code">BDH50</span> (₹50 Extra Off)</div><button type="button" class="cpn-btn" onclick="copyCoupon()">Copy Code</button></div>') +
       '</div>' +
     '</section>';
   if (!isOpen) tickTimer();
@@ -455,3 +459,4 @@ async function startCashfreePay() {
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
