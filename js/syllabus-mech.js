@@ -7,8 +7,7 @@ window.BDH_SUBJECTS_DB['Mechanical_1st Sem'] = [
   'Applied Chemistry - A',
   'Introduction to Artificial Intelligence',
   'Communication Skills (English)',
-  'Engineering Drawing',
-  'Environmental Education & Sustainable Dev.'
+  'Engineering Drawing'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -52,13 +51,6 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-4: Isometric Projection',
     'Unit-5: Development of Surfaces',
     'Unit-6: Free Hand Sketches of Engineering Elements'
-  ],
-  'Environmental Education & Sustainable Dev.': [
-    'Unit-1: Ecosystem',
-    'Unit-2: Air & Water Pollution',
-    'Unit-3: Sustainability & Renewable Sources of Energy',
-    'Unit-4: Climate Change and Sustainable Development',
-    'Unit-5: Environmental Legislation and Sustainable Building Practices'
   ]
 });
 
@@ -66,9 +58,7 @@ window.BDH_SUBJECTS_DB['Mechanical_2nd Sem'] = [
   'Applied Mathematics - A',
   'Applied Physics - A',
   'Fundamentals of Electrical and Electronic Engg.',
-  'Engg. Mechanics',
-  'ICT Tools',
-  'Open Educational Resources'
+  'Engg. Mechanics'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -99,27 +89,15 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Friction',
     'Unit-4: Centroid, Centre of Gravity and Moment of Inertia',
     'Unit-5: Simple Lifting Machine'
-  ],
-  'ICT Tools': [
-    'Unit-1: Word Processing',
-    'Unit-2: Spreadsheets',
-    'Unit-3: Presentation Tool',
-    'Unit-4: Basics of Internet'
-  ],
-  'Open Educational Resources': [
-    'Unit-1: Open Educational Resources',
-    'Unit-2: Copyright and Open Licensing',
-    'Unit-3: Creative Common Licenses'
   ]
 });
+
 window.BDH_SUBJECTS_DB['Mechanical_3rd Sem'] = [
   'Manufacturing Engineering',
   'Material Science & Engineering',
   'Strength of Materials for Mechanical Engg.',
   'Basic Thermodynamics',
-  'Computer Aided Drafting and Modeling',
-  'Indian Constitution',
-  'Essence of Indian Knowledge System and Tradition'
+  'Computer Aided Drafting and Modeling'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -160,18 +138,8 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-4: Computer Aided Design Software - Working in 2D Environment',
     'Unit-5: Computer Aided Design Software - Solid Modeling and Assembly',
     'Unit-6: Drafting and Plotting using Computer Aided Design Software'
-  ],
-  'Indian Constitution': [
-    'Unit-1: Constitution and Preamble',
-    'Unit-2: Fundamental Rights and Directive Principles',
-    'Unit-3: Governance and Amendments'
-  ],
-  'Essence of Indian Knowledge System and Tradition': [
-    'Unit-1: Introduction to Indian Knowledge Systems',
-    'Unit-2: Overview of IKS Domains and Relevance in Current Technical Education System'
   ]
 });
-
 window.BDH_SUBJECTS_DB['Mechanical_4th Sem'] = [
   'Engineering Metrology and Instrumentation',
   'Fluid Mechanics & Hydraulic Machinery',
@@ -217,19 +185,11 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Industrial Automation, CIM and Additive Manufacturing'
   ]
 });
+
 window.BDH_SUBJECTS_DB['Mechanical_5th Sem'] = [
   'Industrial Engineering & Management',
   'Industrial Automation and Mechatronics',
-  'Hybrid Automobile Engineering',
-  'Open Elective: Artificial Intelligence (Basic)',
-  'Open Elective: Internet of Things (Basic)',
-  'Open Elective: Drone Technology (Basic)',
-  'Open Elective: 3D Printing & Design (Basic)',
-  'Open Elective: Industrial Automation (Basic)',
-  'Open Elective: Electric Vehicle (Basic)',
-  'Open Elective: Robotics (Basic)',
-  'Open Elective: Transformer Manufacturing & Repairing',
-  'Open Elective: Optical Fiber and 5G Communication'
+  'Hybrid Automobile Engineering'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -253,88 +213,12 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Hybrid Vehicle Architecture Design and Control Unit',
     'Unit-4: Grid Interconnection and Charging Station',
     'Unit-5: Energy Storage and Battery Management System (BMS)'
-  ],
-  'Open Elective: Artificial Intelligence (Basic)': [
-    'Unit-1: Artificial Intelligence',
-    'Unit-2: Python Basics',
-    'Unit-3: Data Analytics and Computing with NumPy',
-    'Unit-4: Data Manipulation with Pandas',
-    'Unit-5: Data Visualization with Matplotlib'
-  ],
-  'Open Elective: Internet of Things (Basic)': [
-    'Unit-1: Introduction to IoT',
-    'Unit-2: IoT Communication Protocols',
-    'Unit-3: Sensors and Hardware for IoT',
-    'Unit-4: IoT APIs and its Integration',
-    'Unit-5: IoT Applications'
-  ],
-  'Open Elective: Drone Technology (Basic)': [
-    'Unit-1: Introduction to Drone Technology',
-    'Unit-2: Drone and its Components',
-    'Unit-3: Drone Controller and Motion',
-    'Unit-4: Connections and Interfaces of Devices in Drone and Drone Simulator',
-    'Unit-5: Introduction to Python for Drone'
-  ],
-  'Open Elective: 3D Printing & Design (Basic)': [
-    'Unit-1: Additive Manufacturing Introduction and CAD',
-    'Unit-2: Data Preparation for 3D Printing',
-    'Unit-3: Additive Manufacturing Techniques',
-    'Unit-4: Application of 3D Printing',
-    'Unit-5: 3D Printers and Software and Scanners'
-  ],
-  'Open Elective: Industrial Automation (Basic)': [
-    'Unit-1: Overview of Industrial Automation',
-    'Unit-2: Programmable Logic Controller (PLC)',
-    'Unit-3: Sensors and Input Field Devices',
-    'Unit-4: Actuators and Output Devices',
-    'Unit-5: Control System'
-  ],
-  'Open Elective: Electric Vehicle (Basic)': [
-    'Unit-1: Introduction to Electric Vehicle',
-    'Unit-2: Electric Motors used in EVs',
-    'Unit-3: EV Batteries and Energy Storages',
-    'Unit-4: EV Charging Systems',
-    'Unit-5: Regulatory Requirements and Policies for EV Industry'
-  ],
-  'Open Elective: Robotics (Basic)': [
-    'Unit-1: Basics of Robotics Systems',
-    'Unit-2: Robot Components',
-    'Unit-3: Robotic Drive System and Controller',
-    'Unit-4: Introduction to Robot Programming',
-    'Unit-5: Robotics Applications and Maintenance Aspects'
-  ],
-  'Open Elective: Transformer Manufacturing & Repairing': [
-    'Unit-1: Transformer Fundamentals',
-    'Unit-2: Transformer Construction',
-    'Unit-3: Transformer Operation',
-    'Unit-4: Transformer Protection',
-    'Unit-5: Transformer Testing'
-  ],
-  'Open Elective: Optical Fiber and 5G Communication': [
-    'Unit-1: Introduction of Optical Fibers',
-    'Unit-2: Transmission Characteristics of Optical Fiber',
-    'Unit-3: Optical Sources and Detectors',
-    'Unit-4: Optical Receiver, Coupling and Measurements',
-    'Unit-5: Fundamentals of 5G Communication'
   ]
 });
+
 window.BDH_SUBJECTS_DB['Mechanical_6th Sem'] = [
   'Design of Machine Elements',
-  'Maintenance & Safety of Mechanical & Solar Appliances',
-  'Programme Elective: Heat and Mass Transfer',
-  'Programme Elective: Power Plant Engineering',
-  'Programme Elective: Press Tool, Jigs and Fixture',
-  'Programme Elective: Hydraulic and Pneumatic Control',
-  'Programme Elective: Renewable and Alternate Energy Sources',
-  'Open Elective: Artificial Intelligence (Advanced)',
-  'Open Elective: Internet of Things (Advanced)',
-  'Open Elective: Drone Technology (Advanced)',
-  'Open Elective: 3D Printing & Design (Advanced)',
-  'Open Elective: Industrial Automation & Control (Advanced)',
-  'Open Elective: Electric Vehicle (Advanced)',
-  'Open Elective: Robotics (Advanced)',
-  'Open Elective: Transformer Manufacturing & Repairing (Advanced)',
-  'Open Elective: Optical Fiber and 5G Communication (Advanced)'
+  'Maintenance & Safety of Mechanical & Solar Appliances'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -351,106 +235,5 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Fundamentals of Maintenance',
     'Unit-4: Maintenance Planning and Scheduling',
     'Unit-5: Application of Maintenance of Mechanical & Solar Appliances'
-  ],
-  'Programme Elective: Heat and Mass Transfer': [
-    'Unit-1: Introduction to Heat Transfer',
-    'Unit-2: Fins',
-    'Unit-3: Convection',
-    'Unit-4: Heat Exchanger',
-    'Unit-5: Thermal Radiation'
-  ],
-  'Programme Elective: Power Plant Engineering': [
-    'Unit-1: Coal Thermal Power Plant',
-    'Unit-2: Gas Turbine Power Plant',
-    'Unit-3: Nuclear Power Plant',
-    'Unit-4: Hydroelectric Power Plant and Solar Power Plant',
-    'Unit-5: Safety, Maintenance Cost, Economic and Environmental Aspects'
-  ],
-  'Programme Elective: Press Tool, Jigs and Fixture': [
-    'Unit-1: Press Tools',
-    'Unit-2: Press Working',
-    'Unit-3: Jigs and Fixtures',
-    'Unit-4: Jig Boring',
-    'Unit-5: Design of Press Tool, Jigs and Fixtures'
-  ],
-  'Programme Elective: Hydraulic and Pneumatic Control': [
-    'Unit-1: Introduction to Hydraulic and Pneumatic Systems',
-    'Unit-2: Pumps and Actuators',
-    'Unit-3: Control Valves and Sensors',
-    'Unit-4: Pneumatic Systems and Accessories',
-    'Unit-5: Hydraulic and Pneumatic Circuits',
-    'Unit-6: Introduction to Electro-Hydraulic & Electro-Pneumatic Systems'
-  ],
-  'Programme Elective: Renewable and Alternate Energy Sources': [
-    'Unit-1: Introduction to Energy Sources',
-    'Unit-2: Solar Energy',
-    'Unit-3: Wind Energy',
-    'Unit-4: Energy from Biomass',
-    'Unit-5: Geothermal Energy, Energy from Oceans',
-    'Unit-6: Fuel Cells and Hydrogen Energy'
-  ],
-  'Open Elective: Artificial Intelligence (Advanced)': [
-    'Unit-1: Introduction to Machine Learning',
-    'Unit-2: Supervised and Unsupervised Learning',
-    'Unit-3: Introduction to Neural Networks',
-    'Unit-4: Neural Networks Models and Learning Methods',
-    'Unit-5: TensorFlow'
-  ],
-  'Open Elective: Internet of Things (Advanced)': [
-    'Unit-1: Python Basics',
-    'Unit-2: Python Advance',
-    'Unit-3: Cloud Features',
-    'Unit-4: IoT Networking and Application',
-    'Unit-5: IoT App Development'
-  ],
-  'Open Elective: Drone Technology (Advanced)': [
-    'Unit-1: Engineering Mechanics for Drone Technology',
-    'Unit-2: Drone Frame and Components',
-    'Unit-3: Advance Flight Controller Board (FCB)',
-    'Unit-4: Maintenance and Assembling of Drone',
-    'Unit-5: Advance Drone Application'
-  ],
-  'Open Elective: 3D Printing & Design (Advanced)': [
-    'Unit-1: 3D Printing Materials',
-    'Unit-2: Solid Based 3D Printing Processes',
-    'Unit-3: Liquid Based 3D Printing Processes',
-    'Unit-4: Powder Based 3D Printing Processes',
-    'Unit-5: Post Processing and Quality'
-  ],
-  'Open Elective: Industrial Automation & Control (Advanced)': [
-    'Unit-1: Industrial Automation Communication and Interfacing',
-    'Unit-2: PLC Programming',
-    'Unit-3: Installation and Maintenance of PLC Systems',
-    'Unit-4: SCADA and DCS',
-    'Unit-5: Applications of Industrial Automation'
-  ],
-  'Open Elective: Electric Vehicle (Advanced)': [
-    'Unit-1: Vehicle Dynamics',
-    'Unit-2: Elements of Automobile',
-    'Unit-3: EV Power Transmission System',
-    'Unit-4: Vehicle Control Unit (VCU)',
-    'Unit-5: EV Charging Technologies'
-  ],
-  'Open Elective: Robotics (Advanced)': [
-    'Unit-1: Robot Kinematics, Dynamics and Industrial Applications',
-    'Unit-2: Robot Drives, Control and Material Handling',
-    'Unit-3: Robot Cell Design and Application',
-    'Unit-4: Robot Programming and Economics of Robotization',
-    'Unit-5: Applications of Robots in Non-Manufacturing Environments'
-  ],
-  'Open Elective: Transformer Manufacturing & Repairing (Advanced)': [
-    'Unit-1: Transformer Materials',
-    'Unit-2: Transformer Design',
-    'Unit-3: Transformer Design - Using CAD',
-    'Unit-4: Transformer Condition Monitoring',
-    'Unit-5: Transformer Design - Practical Applications'
-  ],
-  'Open Elective: Optical Fiber and 5G Communication (Advanced)': [
-    'Unit-1: 5G Radio Access Technology',
-    'Unit-2: Study of GSM Architecture',
-    'Unit-3: Channel and Channel Behavior',
-    'Unit-4: Mitigation Techniques',
-    'Unit-5: Advanced Optical Fiber Communication and Emerging Technologies'
   ]
 });
-
