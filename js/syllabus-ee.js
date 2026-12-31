@@ -135,5 +135,44 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-6: Exception and File Handling in Python'
   ]
 });
+window.BDH_SUBJECTS_DB['Electrical_4th Sem'] = [
+  'Power Electronics',
+  'Microprocessor and Microcontrollers',
+  'A C Machines',
+  'Control System and PLC'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Power Electronics': [
+    'Unit-1: Power Electronics Devices',
+    'Unit-2: Turn-on and Turn-off methods of Thyristors',
+    'Unit-3: Phase Controlled Rectifier',
+    'Unit-4: Chopper',
+    'Unit-5: Inverter, Cycloconverter and AC Voltage Controller'
+  ],
+  'Microprocessor and Microcontrollers': [
+    'Unit-1: Microprocessor 8085',
+    'Unit-2: Instruction Set and Assembly Language Programming of 8085 Microprocessor',
+    'Unit-3: Interfacing with 8085 Microprocessor',
+    'Unit-4: Overview of Microcontroller 8051',
+    'Unit-5: Programming with 8051'
+  ],
+  'A C Machines': [
+    'Unit-1: Three Phase Induction Motor',
+    'Unit-2: Single Phase Induction Motor',
+    'Unit-3: Alternators',
+    'Unit-4: Synchronous Motor',
+    'Unit-5: Special Electrical Machines'
+  ],
+  'Control System and PLC': [
+    'Unit-1: Basics of Control System',
+    'Unit-2: Time Response Analysis',
+    'Unit-3: Stability Analysis',
+    'Unit-4: Process Controllers Dynamics',
+    'Unit-5: Basics of PLC'
+  ]
+});
+
+
 
 
