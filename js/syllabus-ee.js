@@ -201,6 +201,28 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Energy Audit of Electrical Systems'
   ]
 });
+window.BDH_SUBJECTS_DB['Electrical_6th Sem'] = [
+  'Utilization of Electrical Energy',
+  'Electrical Installation, Testing and Commissioning'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Utilization of Electrical Energy': [
+    'Unit-1: Illumination',
+    'Unit-2: Electric Heating and Welding',
+    'Unit-3: Electrical Drives',
+    'Unit-4: Electric Traction',
+    'Unit-5: Economics of Utilizing Electrical Energy'
+  ],
+  'Electrical Installation, Testing and Commissioning': [
+    'Unit-1: Installation of Electrical Equipment',
+    'Unit-2: Testing of Electrical Equipment',
+    'Unit-3: Commissioning of Electrical Equipment',
+    'Unit-4: Maintenance and Troubleshooting of Electrical Equipment',
+    'Unit-5: Electrical Accidents and Safety'
+  ]
+});
+
 
 
 
