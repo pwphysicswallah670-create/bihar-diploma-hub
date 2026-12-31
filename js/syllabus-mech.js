@@ -61,314 +61,14 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Environmental Legislation and Sustainable Building Practices'
   ]
 });
-Object.assign(window.BDH_TOPIC_TREE, {
-  'Basic Engg. Mathematics': {
-    'Unit-1: Algebra (Determinant, Matrices & Vectors)': [
-      '1.1 Concept and properties of determinant',
-      '1.2 Solutions of simultaneous equations in three Unknowns by Cramer\'s rule',
-      '1.3 Algebra of matrices (Addition, Subtraction, Multiplication)',
-      '1.4 Transpose, Adjoint and Inverse of Matrix',
-      '1.5 Solutions of simultaneous equations by Matrix Inversion method',
-      '1.6 Position vector',
-      '1.7 Algebra of Vectors (Addition, Subtraction, Scalar Multiplication)',
-      '1.8 Scalar product',
-      '1.9 Vector product',
-      '1.10 Algebra in Indian Knowledge System (IKS)'
-    ],
-    'Unit-2: Differential Calculus': [
-      '2.1 Concept of function',
-      '2.2 Different types of functions',
-      '2.3 Domain and Range of Function',
-      '2.4 Concept of Limits and its evaluation',
-      '2.5 Concept of continuity with simple problems',
-      '2.6 Differentiation by First Principle',
-      '2.7 Differentiation of Algebraic, Trigonometric, Exponential & Log functions',
-      '2.8 Differentiation of sum, product, quotient of two functions',
-      '2.9 Differentiation of composite functions by Chain Rule',
-      '2.10 Logarithmic differentiation',
-      '2.11 Implicit differentiation',
-      '2.12 Differentiation of Parametric Functions',
-      '2.13 Calculus in Indian Knowledge System (IKS)'
-    ],
-    'Unit-3: Application of Differential Calculus': [
-      '3.1 Successive differentiation up to second order',
-      '3.2 Rolle\'s Theorem and Mean Value Theorem',
-      '3.3 Rate of change of quantities',
-      '3.4 Equation of Tangent and Normal',
-      '3.5 Maxima and Minima',
-      '3.6 Radius of curvature'
-    ],
-    'Unit-4: Co-ordinate Geometry': [
-      '4.1 Introduction of Co-ordinate Systems',
-      '4.2 Slope of a line & angle between two lines',
-      '4.3 Various forms of Straight Lines (Point-slope, Two-point, Intercept, Normal)',
-      '4.4 Perpendicular distance of a line from a point & between parallel lines',
-      '4.5 Geometry in Sulabasutras in Indian Knowledge System (IKS)',
-      '4.6 Introduction of Conic-Section',
-      '4.7 Equation of Circle in standard form',
-      '4.8 Standard equation of parabola, ellipse, and hyperbola'
-    ],
-    'Unit-5: Probability and Statistics': [
-      '5.1 Concept of Probability',
-      '5.2 Addition and multiplication theorems of Probability',
-      '5.3 Mean, Median, Mode (Measure of Central Tendency)',
-      '5.4 Range, Variance, Standard Deviation (Measure of Dispersion)',
-      '5.5 Coefficient of Variation'
-    ]
-  },
-  'Applied Chemistry - A': {
-    'Unit-1: Atomic Structure and Chemical Bonding': [
-      '1.1 Atom and its fundamental particles',
-      '1.2 Rutherford Model of Atom',
-      '1.3 Bohr\'s Theory, Energy Level Diagram & Failure of Bohr\'s Model',
-      '1.4 Wave Mechanical Model of Atom, de-Broglie & Heisenberg Principle',
-      '1.5 Quantum Numbers, Shapes of Atomic Orbitals',
-      '1.6 Aufbau Principle, Pauli\'s Exclusion & Hund\'s Rule',
-      '1.7 Chemical Bonding (Ionic, Covalent, Co-ordinate Bond)',
-      '1.8 Dipole Moment, Hydrogen Bonding & its strength',
-      '1.9 Indian Chemistry — Philosophy of Atom by Acharya Kanad (IKS)'
-    ],
-    'Unit-2: Water': [
-      '2.1 Impurities, Sources & Hardness of Water (Temporary & Permanent)',
-      '2.2 Degree of Hardness (ppm, mg/L) & Measurement by EDTA Method',
-      '2.3 Municipal Supply of Water & Water Softening (Soda-Lime, Zeolite, Ion-Exchange)',
-      '2.4 Water Quality Index (DO, BOD, COD) & Determination of Dissolved Oxygen',
-      '2.5 Indian standard specification of drinking water'
-    ],
-    'Unit-3: Engineering Materials': [
-      '3.1 Natural Occurrence of Metals (Minerals, Ores)',
-      '3.2 Metallurgy — General principles, Gangue, Flux, Slag & Extraction Steps',
-      '3.3 Extraction of Aluminium, Iron and Copper with Properties and Uses',
-      '3.4 Alloys — Definition, Purpose, Ferrous & Non-Ferrous Alloys',
-      '3.5 Polymers — Homopolymers, Copolymers, Thermoplastics & Thermosetting',
-      '3.6 Synthesis & Uses of Polythene, PVC, Orlon, Bakelite, Nylon 6 & 6,6',
-      '3.7 Natural Rubber & Vulcanization, Synthetic Rubbers',
-      '3.8 Cement — Average composition of Portland cement & Manufacture (IKS)'
-    ],
-    'Unit-4: Chemistry of Fuel and Lubricants': [
-      '4.1 Fuels & Characteristics of an Ideal Fuel',
-      '4.2 Classification of Fuels, Calorific Value (HCV & LCV) & Proximate Analysis of Coal',
-      '4.3 Petroleum and its fractional distillation',
-      '4.4 Cracking, Knocking, Octane & Cetane Number',
-      '4.5 Composition, uses & advantages of LPG, CNG and Biogas',
-      '4.6 Mixtures, NPK fertilizers (composition and uses)',
-      '4.7 Fire extinguishers and their types',
-      '4.8 Lubricants — Classification, Functions and Properties'
-    ],
-    'Unit-5: Electrochemistry': [
-      '5.1 Electrolytes and Non-electrolytes, Faraday\'s Laws of Electrolysis',
-      '5.2 Conductance, Specific & Molar Conductivity & Variation with Dilution',
-      '5.3 Kohlrausch\'s Law',
-      '5.4 Galvanic Cell, Electrode Potential, Standard Electrode Potential, EMF & Nernst Equation',
-      '5.5 Primary Cell (Dry cell), Secondary Cell (Lead Storage Battery) & Fuel Cell',
-      '5.6 Corrosion, their types (Dry & Wet corrosion) and prevention'
-    ]
-  },
-  'Introduction to Artificial Intelligence': {
-    'Unit-1: Introduction to IT Systems and Digital Technologies': [
-      '1.1 Introduction to Digital Systems and Internet Technology',
-      '1.2 Computer Hardware Components and Internet Technology',
-      '1.3 Operating Systems (Windows, Linux, macOS) & File Management',
-      '1.4 Cloud Storage & Online Collaboration (Google Drive, Docs)',
-      '1.5 Cybersecurity Fundamentals & Digital Safety'
-    ],
-    'Unit-2: Fundamentals of Artificial Intelligence': [
-      '2.1 Introduction to AI, History & Milestones',
-      '2.2 Core Paradigms — Supervised, Unsupervised, Reinforcement Learning & ANN',
-      '2.3 Fundamentals of AI Learning Process (Data, Training & Testing)',
-      '2.4 The Role of Data (Structured vs Unstructured & Data Quality)',
-      '2.5 Visual Pattern Recognition & Mathematical Ideas in AI',
-      '2.6 Capabilities, Limitations & Responsible Use of AI'
-    ],
-    'Unit-3: Core AI Applications - Computer Vision & NLP': [
-      '3.1 Introduction to Computer Vision & Industrial Use Cases',
-      '3.2 Image Processing Concepts (Pixel, Resolution, Scaling)',
-      '3.3 Object Detection and Identification',
-      '3.4 Optical Character Recognition (OCR)',
-      '3.5 Natural Language Processing (NLP)'
-    ],
-    'Unit-4: Conversational AI and Generative Systems': [
-      '4.1 Chatbot Architecture & Large Language Models (LLMs)',
-      '4.2 Introduction to Generative AI & Next-Word Prediction',
-      '4.3 Prompt Engineering Foundations',
-      '4.4 Industrial Applications of Generative AI',
-      '4.5 Zero-Code Generative Design & AI Ethics / Copyright'
-    ],
-    'Unit-5: Programming Logic & Computational Thinking using Python': [
-      '5.1 Computational Logic Introduction (Flowcharts & Algorithms)',
-      '5.2 Variables and Data Types (int, float, string, bool)',
-      '5.3 Expression Evaluation (Arithmetic, Relational, Logical)',
-      '5.4 Interactive Input/Output in Python',
-      '5.5 Conditional Control Blocks (if-else, nested if)',
-      '5.6 Iterative Looping Structures (for, while, range)',
-      '5.7 Sequential Data Storage (Python Lists)'
-    ]
-  },
-    'Communication Skills (English)': {
-    'Unit-1: Communication (Part-A English)': [
-      '1.1 Communication: Role, Relevance, Elements',
-      '1.2 Process / Stages: Ideation, Encoding, Sending, Channel, Decoding, Feedback',
-      '1.3 7 C\'s / Principles of Effective Communication',
-      '1.4 Barriers to Communication & Overcoming Barriers',
-      '1.5 Case Studies from Bhagavad Gita & Mahabharata (IKS)'
-    ],
-    'Unit-2: Types of Communication (Part-A English)': [
-      '2.1 Based on organizational structure (Formal, Informal)',
-      '2.2 Based on method of expression (Verbal, Non-verbal, Kinesics, Proxemics)',
-      '2.3 Based on number of people involved (Intrapersonal, Interpersonal, Group)',
-      '2.4 Case Studies from Bhagavad Gita (IKS)'
-    ],
-    'Unit-3: Reading Comprehension (Part-A English)': [
-      '3.1 An Astrologer\'s Day by R K Narayan',
-      '3.2 Indian Civilization and Culture by M K Gandhi',
-      '3.3 The Secret of Work by Swami Vivekananda',
-      '3.4 My Struggle for an Education by Booker T Washington',
-      '3.5 Where the Mind is Without Fear by R N Tagore',
-      '3.6 Ode on Solitude by Alexander Pope',
-      '3.7 Stopping by Woods on a Snowy Evening by Robert Frost',
-      '3.8 A Psalm of Life by H W Longfellow'
-    ],
-    'Unit-4: Vocabulary and Grammar (Part-A English)': [
-      '4.1 Word formation: Prefix, Suffix, Acronym',
-      '4.2 Synonyms, Antonyms, Homonyms, One Word Substitution, Idioms',
-      '4.3 Technical Jargons',
-      '4.4 Parts of speech',
-      '4.5 Time and Tense',
-      '4.6 Transformation — Voice, Narration, Removal of Too',
-      '4.7 Punctuation'
-    ],
-    'Unit-5: Professional Writing (Part-A English)': [
-      '5.1 Precis Writing',
-      '5.2 Business Letter / Application',
-      '5.3 Drafting E-mails, Notices, Memos, Circulars',
-      '5.4 Report Writing (Project and Event / Incident)'
-    ],
-    'Unit-6: सम्प्रेषण सिद्धान्त एवं व्यवहार (Part-B हिन्दी)': [
-      '1.1 सम्प्रेषण : परिचय, अर्थ एवं परिभाषा',
-      '1.2 सम्प्रेषण की प्रक्रिया एवं तत्व',
-      '1.3 सम्प्रेषण के प्रकार - औपचारिक एवं अनौपचारिक, शाब्दिक एवं अशाब्दिक',
-      '1.4 प्रभावशाली सम्प्रेषण के सिद्धांत एवं व्यवधान (IKS)'
-    ],
-    'Unit-7: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल (Part-B हिन्दी)': [
-      '2.1 परिचय : तकनीकी कौशल एवं व्यवहार कौशल',
-      '2.2 व्यवहार कौशल का महत्व',
-      '2.3 जीवन कौशल : आत्म जागरूकता एवं आत्म विश्लेषण',
-      '2.4 भावनात्मक बुद्धिमत्ता, करुणा एवं लचीलापन (IKS)'
-    ],
-    'Unit-8: पाठ-बोध, शब्दावली परिवर्तन एवं व्याकरण अभ्यास (Part-B हिन्दी)': [
-      '3.1 नमक का दरोगा, ईदगाह — मुंशी प्रेमचंद',
-      '3.2 बात (निबंध) — प्रताप नारायण मिश्र',
-      '3.3 वह प्रदीप जो दिख रहा है झिलमिल दूर नहीं है — रामधारी सिंह दिनकर',
-      '3.4 नर हो न निराश करो मन को — मैथिलीशरण गुप्त',
-      '3.5 कबीर के दोहे'
-    ],
-    'Unit-9: शब्दावली एवं व्याकरण (Part-B हिन्दी)': [
-      '4.1 सामान्य शब्दावली',
-      '4.2 प्रशासनिक शब्दावली',
-      '4.3 शब्द भेद, अनेक शब्दों के लिए एक शब्द',
-      '4.4 विराम चिन्ह',
-      '4.5 मुहावरे एवं कहावतें'
-    ],
-    'Unit-10: लेखन कौशल (Part-B हिन्दी)': [
-      '5.1 सार-लेखन',
-      '5.2 औपचारिक एवं व्यावसायिक पत्र लेखन',
-      '5.3 प्रारूप लेखन — सूचना, निविदा लेखन, प्रतिवेदन लेखन, बायोडाटा'
-    ]
-  },
-  'Engineering Drawing': {
-    'Unit-1: Basic Elements of Drawing': [
-      '1.1 Methods to use different drawing instruments and materials',
-      '1.2 Types of lines and conventions in engineering drawing',
-      '1.3 Engineering scales and applications (Reduced, Enlarged & Full size)',
-      '1.4 Dimensioning techniques (Aligned and Unidirectional)',
-      '1.5 Geometric construction related with line',
-      '1.6 Geometric construction related with angle',
-      '1.7 Geometric construction related with circle & arc',
-      '1.8 Construct polygons (General & Special methods)',
-      '1.9 Engineering Curves (Ellipse, Parabola, Cycloid, Involutes & Spiral)'
-    ],
-    'Unit-2: Elements of Orthographic Projections': [
-      '2.1 Concept and applications of Orthographic, Perspective, Isometric & Oblique Projection',
-      '2.2 Projection Planes',
-      '2.3 Orthographic Projection: First and Third angle methods',
-      '2.4 Projection of point',
-      '2.5 Projection of lines',
-      '2.6 Projection of Planes (Triangle, Square, Rectangle, Pentagon, Hexagon, Circle)'
-    ],
-    'Unit-3: Orthographic Projection of Un-Sectioned and Sectioned Solids': [
-      '3.1 Orthographic Projection of regular solids resting on H.P.',
-      '3.2 Orthographic Projection of Cuboid, Pentagonal Prism & Cylinder inclined to one plane',
-      '3.3 Orthographic Projection of Cube & Cone inclined to both planes',
-      '3.4 Section of Regular solids & True Shape of Section',
-      '3.5 Conversion of simple pictorial view into orthographic views'
-    ],
-    'Unit-4: Isometric Projection': [
-      '4.1 Introduction to isometric projection',
-      '4.2 Isometric scale and Natural Scale',
-      '4.3 Isometric view and isometric projection',
-      '4.4 Illustrative problems on objects with rectangular, circular, cylindrical shapes',
-      '4.5 Conversion of orthographic views into isometric view'
-    ],
-    'Unit-5: Development of Surfaces': [
-      '5.1 Development of lateral surfaces of Triangular Prisms and Square Prisms',
-      '5.2 Development of lateral surfaces of Triangular Pyramids and Square Pyramids',
-      '5.3 Development of lateral surfaces of Cylinders and Cones'
-    ],
-    'Unit-6: Free Hand Sketches of Engineering Elements': [
-      '6.1 Materials for Sketching',
-      '6.2 General Guidelines for Freehand Sketching',
-      '6.3 Freehand sketching of straight lines, squares, rectangles, circles and arcs',
-      '6.4 Free hand sketches of orthographic views',
-      '6.5 Free hand sketches of isometric views',
-      '6.6 Freehand sketching of engineering elements (Bolt, Nut, Washer, Rivet, Screw)'
-    ]
-  },
-  'Environmental Education & Sustainable Dev.': {
-    'Unit-1: Ecosystem': [
-      '1.1 Aquatic & Terrestrial ecosystem',
-      '1.2 Structure of ecosystem',
-      '1.3 Food chain & Food web',
-      '1.4 Carbon, Nitrogen, Sulphur & Phosphorus Cycle',
-      '1.5 Global warming - Causes & Effects'
-    ],
-    'Unit-2: Air & Water Pollution': [
-      '2.1 Traditional pollution issues - Air, Water, Noise',
-      '2.2 Water pollution (Sources, Effects, Control & Drinking water standards)',
-      '2.3 Air pollution (Sources, Air pollutants, Effects, Measuring & Control)'
-    ],
-    'Unit-3: Sustainability & Renewable Sources of Energy': [
-      '3.1 Concept of sustainable development',
-      '3.2 Renewable sources of energy for sustainable development',
-      '3.3 Solar Energy (Solar thermal, PV system, pond, water heater, dryer & cooker)',
-      '3.4 Wind Energy (Present status, Advantages, Limitations)',
-      '3.5 Biomass & Biogas production',
-      '3.6 Hydroponics & Aquaponics',
-      '3.7 Water conservation and sustainable development',
-      '3.8 New Energy Sources: Hydrogen energy, Ocean energy & Tidal energy'
-    ],
-    'Unit-4: Climate Change and Sustainable Development': [
-      '4.1 Impact of Climate Change',
-      '4.2 Factor contributing to climate change',
-      '4.3 Sustainable development Goals (SDGs)',
-      '4.4 Action Plan on Climate Change - India'
-    ],
-    'Unit-5: Environmental Legislation and Sustainable Building Practices': [
-      '5.1 Environment management system and Planning',
-      '5.2 Green Building concept',
-      '5.3 Green and sustainable building materials - 5R concept',
-      '5.4 Environment protection acts, legislation and Laws & Carbon footprint'
-    ]
-  }
-});
+
 window.BDH_SUBJECTS_DB['Mechanical_2nd Sem'] = [
   'Applied Mathematics - A',
   'Applied Physics - A',
   'Fundamentals of Electrical and Electronic Engg.',
   'Engg. Mechanics',
   'ICT Tools',
-  'Open Educational Resources',
-  'Mechanical Workshop',
-  'Sports, Yoga and Meditation'
+  'Open Educational Resources'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -410,18 +110,6 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-1: Open Educational Resources',
     'Unit-2: Copyright and Open Licensing',
     'Unit-3: Creative Common Licenses'
-  ],
-  'Mechanical Workshop': [
-    'Unit-1: Carpentry & Pattern Making Shop',
-    'Unit-2: Fitting & Bench Work Shop',
-    'Unit-3: Sheet Metal & Soldering Shop',
-    'Unit-4: Welding & Joining Shop',
-    'Unit-5: Smithy & Forging Shop'
-  ],
-  'Sports, Yoga and Meditation': [
-    'Unit-1: Sports and Exercises',
-    'Unit-2: Yoga and Meditation',
-    'Unit-3: Fitness and Wellness'
   ]
 });
 window.BDH_SUBJECTS_DB['Mechanical_3rd Sem'] = [
@@ -431,8 +119,7 @@ window.BDH_SUBJECTS_DB['Mechanical_3rd Sem'] = [
   'Basic Thermodynamics',
   'Computer Aided Drafting and Modeling',
   'Indian Constitution',
-  'Essence of Indian Knowledge System and Tradition',
-  'Community/ Society Development'
+  'Essence of Indian Knowledge System and Tradition'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -482,13 +169,9 @@ Object.assign(window.BDH_UNITS_DB, {
   'Essence of Indian Knowledge System and Tradition': [
     'Unit-1: Introduction to Indian Knowledge Systems',
     'Unit-2: Overview of IKS Domains and Relevance in Current Technical Education System'
-  ],
-  'Community/ Society Development': [
-    'Unit-1: Community and Society Development Framework',
-    'Unit-2: Community Development Initiatives',
-    'Unit-3: Community Development Schemes'
   ]
 });
+
 window.BDH_SUBJECTS_DB['Mechanical_4th Sem'] = [
   'Engineering Metrology and Instrumentation',
   'Fluid Mechanics & Hydraulic Machinery',
@@ -546,10 +229,7 @@ window.BDH_SUBJECTS_DB['Mechanical_5th Sem'] = [
   'Open Elective: Electric Vehicle (Basic)',
   'Open Elective: Robotics (Basic)',
   'Open Elective: Transformer Manufacturing & Repairing',
-  'Open Elective: Optical Fiber and 5G Communication',
-  'Entrepreneurship Development & Start-ups',
-  'Summer Internship - II',
-  'Minor Project'
+  'Open Elective: Optical Fiber and 5G Communication'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -636,20 +316,6 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Optical Sources and Detectors',
     'Unit-4: Optical Receiver, Coupling and Measurements',
     'Unit-5: Fundamentals of 5G Communication'
-  ],
-  'Entrepreneurship Development & Start-ups': [
-    'Unit-1: Entrepreneurship Mindset & Start-up Ecosystem',
-    'Unit-2: Opportunity Identification & Business Plan',
-    'Unit-3: Legal, Financial & Incubation Support'
-  ],
-  'Summer Internship - II': [
-    'Unit-1: Industrial Training & Field Exposure',
-    'Unit-2: Technical Report & Presentation'
-  ],
-  'Minor Project': [
-    'Unit-1: Problem Formulation & Design',
-    'Unit-2: Prototype Development & Testing',
-    'Unit-3: Project Documentation & Viva'
   ]
 });
 window.BDH_SUBJECTS_DB['Mechanical_6th Sem'] = [
@@ -668,10 +334,7 @@ window.BDH_SUBJECTS_DB['Mechanical_6th Sem'] = [
   'Open Elective: Electric Vehicle (Advanced)',
   'Open Elective: Robotics (Advanced)',
   'Open Elective: Transformer Manufacturing & Repairing (Advanced)',
-  'Open Elective: Optical Fiber and 5G Communication (Advanced)',
-  'Major Project',
-  'Professional Ethics',
-  'Employability Skills Development'
+  'Open Elective: Optical Fiber and 5G Communication (Advanced)'
 ];
 
 Object.assign(window.BDH_UNITS_DB, {
@@ -733,7 +396,7 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-4: Neural Networks Models and Learning Methods',
     'Unit-5: TensorFlow'
   ],
-    'Open Elective: Internet of Things (Advanced)': [
+  'Open Elective: Internet of Things (Advanced)': [
     'Unit-1: Python Basics',
     'Unit-2: Python Advance',
     'Unit-3: Cloud Features',
@@ -788,32 +451,6 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Channel and Channel Behavior',
     'Unit-4: Mitigation Techniques',
     'Unit-5: Advanced Optical Fiber Communication and Emerging Technologies'
-  ],
-  'Major Project': [
-    'Unit-1: Project Planning & Literature Review',
-    'Unit-2: System Design, Fabrication & Implementation',
-    'Unit-3: Testing, Final Report & Viva-Voce'
-  ],
-  'Professional Ethics': [
-    'Unit-1: Values and Ethics in Day to Day Life',
-    'Unit-2: Values and Ethics in Profession'
-  ],
-  'Employability Skills Development': [
-    'Unit-1: Goal Setting',
-    'Unit-2: Capacity Development',
-    'Unit-3: Utilizing Potential'
   ]
 });
-
-
-
-
-
-
-
-
-
-
-
-  
 
