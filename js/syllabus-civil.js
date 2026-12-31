@@ -169,5 +169,53 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Diversion Head Work and Canal'
   ]
 });
+window.BDH_SUBJECTS_DB['Civil_4th Sem'] = [
+  'Advance Surveying',
+  'Theory of Structure',
+  'Building Planning and Drawing with Auto CAD',
+  'Soil Mechanics & Foundation',
+  'Transportation Engg.'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Advance Surveying': [
+    'Unit-1: Plane Table Surveying',
+    'Unit-2: Theodolite Surveying',
+    'Unit-3: Tacheometric Surveying and Curve Setting',
+    'Unit-4: Advance Surveying Equipment\'s',
+    'Unit-5: Remote Sensing, GPS and GIS'
+  ],
+  'Theory of Structure': [
+    'Unit-1: Direct and Bending Stresses',
+    'Unit-2: Slope and Deflection',
+    'Unit-3: Fixed Beam',
+    'Unit-4: Continuous Beam',
+    'Unit-5: Moment Distribution Method',
+    'Unit-6: Columns'
+  ],
+  'Building Planning and Drawing with Auto CAD': [
+    'Unit-1: Conventions and Symbols',
+    'Unit-2: Planning of Building',
+    'Unit-3: Drawing of Load Bearing Structure',
+    'Unit-4: Drawing of Framed Structure',
+    'Unit-5: Perspective Drawing',
+    'Unit-6: Drawing with CAD'
+  ],
+  'Soil Mechanics & Foundation': [
+    'Unit-1: Overview of Soil Mechanics',
+    'Unit-2: Physical and Index Properties of Soil',
+    'Unit-3: Permeability of Soil',
+    'Unit-4: Compaction, Consolidation and Shear Strength of Soil',
+    'Unit-5: Stabilization and Bearing Capacity of Soil'
+  ],
+  'Transportation Engg.': [
+    'Unit-1: Overview of Highway Engineering',
+    'Unit-2: Geometric Design of Highway',
+    'Unit-3: Highway Material and Construction Technique',
+    'Unit-4: Overview of Railway Engineering',
+    'Unit-5: Track Geometrics, Construction and Maintenance'
+  ]
+});
+
 
 
