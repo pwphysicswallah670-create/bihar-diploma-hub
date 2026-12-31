@@ -53,3 +53,73 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-6: Advanced Computer Aided Drafting'
   ]
 });
+window.BDH_SUBJECTS_DB['Civil_2nd Sem'] = [
+  'Applied Physics - A',
+  'Introduction to Artificial Intelligence',
+  'Engg. Mechanics',
+  'Applied Mathematics - A',
+  'Environmental Education & Sustainable Development',
+  'Indian Constitution',
+  'ICT Tools',
+  'Essence of Indian Knowledge System and Tradition',
+  'Principles of Management'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Applied Physics - A': [
+    'Unit-1: Unit and Measurements',
+    'Unit-2: Circular and Rotational Motion',
+    'Unit-3: Physical Properties of Matter and Heat',
+    'Unit-4: Simple Harmonic Motion and Wave Motion',
+    'Unit-5: Modern Physics'
+  ],
+  'Introduction to Artificial Intelligence': [
+    'Unit-1: Introduction to IT Systems and Digital Technologies',
+    'Unit-2: Fundamentals of Artificial Intelligence',
+    'Unit-3: Core AI Applications - Computer Vision & NLP',
+    'Unit-4: Conversational AI and Generative Systems',
+    'Unit-5: Programming Logic & Computational Thinking using Python'
+  ],
+  'Engg. Mechanics': [
+    'Unit-1: Mechanics and Force System',
+    'Unit-2: Static Equilibrium',
+    'Unit-3: Friction',
+    'Unit-4: Centroid, Centre of Gravity and Moment of Inertia',
+    'Unit-5: Simple Lifting Machine'
+  ],
+  'Applied Mathematics - A': [
+    'Unit-1: Integral Calculus and its Applications',
+    'Unit-2: Differential Equations',
+    'Unit-3: Numerical Solution of Nonlinear Equations',
+    'Unit-4: Numerical Integration',
+    'Unit-5: Probability Distribution'
+  ],
+  'Environmental Education & Sustainable Development': [
+    'Unit-1: Ecosystem',
+    'Unit-2: Air & Water Pollution',
+    'Unit-3: Sustainability & Renewable Sources of Energy',
+    'Unit-4: Climate Change and Sustainable Development',
+    'Unit-5: Environmental Legislation and Sustainable Building Practices'
+  ],
+  'Indian Constitution': [
+    'Unit-1: Constitution and Preamble',
+    'Unit-2: Fundamental Rights and Directive Principles',
+    'Unit-3: Governance and Amendments'
+  ],
+  'ICT Tools': [
+    'Unit-1: Word Processing',
+    'Unit-2: Spreadsheets',
+    'Unit-3: Presentation Tool',
+    'Unit-4: Basics of Internet'
+  ],
+  'Essence of Indian Knowledge System and Tradition': [
+    'Unit-1: Introduction to Indian Knowledge Systems',
+    'Unit-2: Overview of IKS Domains and Relevance in Current Technical Education System'
+  ],
+  'Principles of Management': [
+    'Unit-1: Introduction to Management and Planning',
+    'Unit-2: Organizing and Staffing',
+    'Unit-3: Motivation and Leadership'
+  ]
+});
+
