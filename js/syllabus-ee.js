@@ -39,3 +39,54 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Programming Logic & Computational Thinking using Python'
   ]
 });
+window.BDH_SUBJECTS_DB['Electrical_2nd Sem'] = [
+  'Fundamentals of Electronics Engg.',
+  'Applied Chemistry - B',
+  'Communication Skills (English)',
+  'Engg. Mechanics',
+  'Applied Mathematics - C'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Fundamentals of Electronics Engg.': [
+    'Unit-1: Semiconductor Diodes and its Applications',
+    'Unit-2: Transistors',
+    'Unit-3: Number Systems, Boolean Algebra and Logic Gates',
+    'Unit-4: Combinational and Sequential Logic Circuits',
+    'Unit-5: Data Converters and Memory Devices'
+  ],
+  'Applied Chemistry - B': [
+    'Unit-1: Atomic Structure and Chemical Bonding and Solutions',
+    'Unit-2: Water',
+    'Unit-3: Engineering Materials',
+    'Unit-4: Solid State',
+    'Unit-5: Electrochemistry'
+  ],
+  'Communication Skills (English)': [
+    'Unit-1: Communication (Part-A English)',
+    'Unit-2: Types of Communication (Part-A English)',
+    'Unit-3: Reading Comprehension (Part-A English)',
+    'Unit-4: Vocabulary and Grammar (Part-A English)',
+    'Unit-5: Professional Writing (Part-A English)',
+    'Unit-6: सम्प्रेषण सिद्धान्त एवं व्यवहार (Part-B हिन्दी)',
+    'Unit-7: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल (Part-B हिन्दी)',
+    'Unit-8: पाठ-बोध, शब्दावली परिवर्तन एवं व्याकरण अभ्यास (Part-B हिन्दी)',
+    'Unit-9: शब्दावली एवं व्याकरण (Part-B हिन्दी)',
+    'Unit-10: लेखन कौशल (Part-B हिन्दी)'
+  ],
+  'Engg. Mechanics': [
+    'Unit-1: Mechanics and Force System',
+    'Unit-2: Static Equilibrium',
+    'Unit-3: Friction',
+    'Unit-4: Centroid, Centre of Gravity and Moment of Inertia',
+    'Unit-5: Simple Lifting Machine'
+  ],
+  'Applied Mathematics - C': [
+    'Unit-1: Integral Calculus and its Applications',
+    'Unit-2: Differential Equations',
+    'Unit-3: Numerical Solution of Nonlinear Equations',
+    'Unit-4: Complex Numbers and Laplace Transform',
+    'Unit-5: Fourier Series and Fourier Transform'
+  ]
+});
+
