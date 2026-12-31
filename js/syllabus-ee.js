@@ -89,4 +89,51 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Fourier Series and Fourier Transform'
   ]
 });
+window.BDH_SUBJECTS_DB['Electrical_3rd Sem'] = [
+  'Electrical Circuit and Networks',
+  'Electrical Measurements and Instrumentation',
+  'DC Machines and Transformers',
+  'Electrical Power Generation Transmission and Distribution',
+  'Python Programming'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Electrical Circuit and Networks': [
+    'Unit-1: Basics of Electrical Circuits',
+    'Unit-2: Network Theorems',
+    'Unit-3: Single Phase AC Circuits',
+    'Unit-4: Resonance and Two Port Network',
+    'Unit-5: Three Phase AC circuits'
+  ],
+  'Electrical Measurements and Instrumentation': [
+    'Unit-1: Basics of Measurement and Instrumentation',
+    'Unit-2: Measurement of Voltage and Current',
+    'Unit-3: Measurement of Power and Energy',
+    'Unit-4: Measurement using Bridges / Meters',
+    'Unit-5: Measurement of Other Electrical Parameters'
+  ],
+  'DC Machines and Transformers': [
+    'Unit-1: DC Generators',
+    'Unit-2: DC Motors',
+    'Unit-3: Single Phase Transformer',
+    'Unit-4: Three Phase Transformer',
+    'Unit-5: Special Purpose Transformers'
+  ],
+  'Electrical Power Generation Transmission and Distribution': [
+    'Unit-1: Generation of Electrical Power',
+    'Unit-2: Renewable Energy Sources',
+    'Unit-3: Transmission of Electrical Power',
+    'Unit-4: Electrical Power Distribution System',
+    'Unit-5: Deregulated Power System'
+  ],
+  'Python Programming': [
+    'Unit-1: Fundamentals of Python Programming Syntax',
+    'Unit-2: Conditional and Iterative Statements',
+    'Unit-3: String, List, Tuples, Set and Dictionary',
+    'Unit-4: Python Functions, Modules and Packages',
+    'Unit-5: Numpy',
+    'Unit-6: Exception and File Handling in Python'
+  ]
+});
+
 
