@@ -216,3 +216,25 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-5: Valuation'
   ]
 });
+window.BDH_SUBJECTS_DB['Civil_6th Sem'] = [
+  'Environmental Engg.',
+  'Steel Structure'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Environmental Engg.': [
+    'Unit-1: Sources, Demand and Water Quality Assessment',
+    'Unit-2: Purification of Water',
+    'Unit-3: Distribution and Conveyance of Water',
+    'Unit-4: Domestic Sewages and Sewerage System',
+    'Unit-5: Sewage Treatment and Waste Management'
+  ],
+  'Steel Structure': [
+    'Unit-1: Basics of Steel Structure',
+    'Unit-2: Design of Connections (Limit State Method)',
+    'Unit-3: Design of Tension Member (Limit State Method)',
+    'Unit-4: Design of Compression Member (Limit State Method)',
+    'Unit-5: Design of Steel Beams (Limit State Method)'
+  ]
+});
+
