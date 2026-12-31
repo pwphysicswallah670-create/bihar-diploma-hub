@@ -652,6 +652,160 @@ Object.assign(window.BDH_UNITS_DB, {
     'Unit-3: Project Documentation & Viva'
   ]
 });
+window.BDH_SUBJECTS_DB['Mechanical_6th Sem'] = [
+  'Design of Machine Elements',
+  'Maintenance & Safety of Mechanical & Solar Appliances',
+  'Programme Elective: Heat and Mass Transfer',
+  'Programme Elective: Power Plant Engineering',
+  'Programme Elective: Press Tool, Jigs and Fixture',
+  'Programme Elective: Hydraulic and Pneumatic Control',
+  'Programme Elective: Renewable and Alternate Energy Sources',
+  'Open Elective: Artificial Intelligence (Advanced)',
+  'Open Elective: Internet of Things (Advanced)',
+  'Open Elective: Drone Technology (Advanced)',
+  'Open Elective: 3D Printing & Design (Advanced)',
+  'Open Elective: Industrial Automation & Control (Advanced)',
+  'Open Elective: Electric Vehicle (Advanced)',
+  'Open Elective: Robotics (Advanced)',
+  'Open Elective: Transformer Manufacturing & Repairing (Advanced)',
+  'Open Elective: Optical Fiber and 5G Communication (Advanced)',
+  'Major Project',
+  'Professional Ethics',
+  'Employability Skills Development'
+];
+
+Object.assign(window.BDH_UNITS_DB, {
+  'Design of Machine Elements': [
+    'Unit-1: Fundamentals of Machine Design',
+    'Unit-2: Design of Simple Machine Part & Antifriction Bearing',
+    'Unit-3: Design of Shaft, Key, Coupling & Spur Gear',
+    'Unit-4: Design of Power Screw, Spring & Leaf Spring',
+    'Unit-5: Design of Fasteners & Ergonomics'
+  ],
+  'Maintenance & Safety of Mechanical & Solar Appliances': [
+    'Unit-1: Industrial Safety Equipment\'s',
+    'Unit-2: Industrial Safety Acts',
+    'Unit-3: Fundamentals of Maintenance',
+    'Unit-4: Maintenance Planning and Scheduling',
+    'Unit-5: Application of Maintenance of Mechanical & Solar Appliances'
+  ],
+  'Programme Elective: Heat and Mass Transfer': [
+    'Unit-1: Introduction to Heat Transfer',
+    'Unit-2: Fins',
+    'Unit-3: Convection',
+    'Unit-4: Heat Exchanger',
+    'Unit-5: Thermal Radiation'
+  ],
+  'Programme Elective: Power Plant Engineering': [
+    'Unit-1: Coal Thermal Power Plant',
+    'Unit-2: Gas Turbine Power Plant',
+    'Unit-3: Nuclear Power Plant',
+    'Unit-4: Hydroelectric Power Plant and Solar Power Plant',
+    'Unit-5: Safety, Maintenance Cost, Economic and Environmental Aspects'
+  ],
+  'Programme Elective: Press Tool, Jigs and Fixture': [
+    'Unit-1: Press Tools',
+    'Unit-2: Press Working',
+    'Unit-3: Jigs and Fixtures',
+    'Unit-4: Jig Boring',
+    'Unit-5: Design of Press Tool, Jigs and Fixtures'
+  ],
+  'Programme Elective: Hydraulic and Pneumatic Control': [
+    'Unit-1: Introduction to Hydraulic and Pneumatic Systems',
+    'Unit-2: Pumps and Actuators',
+    'Unit-3: Control Valves and Sensors',
+    'Unit-4: Pneumatic Systems and Accessories',
+    'Unit-5: Hydraulic and Pneumatic Circuits',
+    'Unit-6: Introduction to Electro-Hydraulic & Electro-Pneumatic Systems'
+  ],
+  'Programme Elective: Renewable and Alternate Energy Sources': [
+    'Unit-1: Introduction to Energy Sources',
+    'Unit-2: Solar Energy',
+    'Unit-3: Wind Energy',
+    'Unit-4: Energy from Biomass',
+    'Unit-5: Geothermal Energy, Energy from Oceans',
+    'Unit-6: Fuel Cells and Hydrogen Energy'
+  ],
+  'Open Elective: Artificial Intelligence (Advanced)': [
+    'Unit-1: Introduction to Machine Learning',
+    'Unit-2: Supervised and Unsupervised Learning',
+    'Unit-3: Introduction to Neural Networks',
+    'Unit-4: Neural Networks Models and Learning Methods',
+    'Unit-5: TensorFlow'
+  ],
+    'Open Elective: Internet of Things (Advanced)': [
+    'Unit-1: Python Basics',
+    'Unit-2: Python Advance',
+    'Unit-3: Cloud Features',
+    'Unit-4: IoT Networking and Application',
+    'Unit-5: IoT App Development'
+  ],
+  'Open Elective: Drone Technology (Advanced)': [
+    'Unit-1: Engineering Mechanics for Drone Technology',
+    'Unit-2: Drone Frame and Components',
+    'Unit-3: Advance Flight Controller Board (FCB)',
+    'Unit-4: Maintenance and Assembling of Drone',
+    'Unit-5: Advance Drone Application'
+  ],
+  'Open Elective: 3D Printing & Design (Advanced)': [
+    'Unit-1: 3D Printing Materials',
+    'Unit-2: Solid Based 3D Printing Processes',
+    'Unit-3: Liquid Based 3D Printing Processes',
+    'Unit-4: Powder Based 3D Printing Processes',
+    'Unit-5: Post Processing and Quality'
+  ],
+  'Open Elective: Industrial Automation & Control (Advanced)': [
+    'Unit-1: Industrial Automation Communication and Interfacing',
+    'Unit-2: PLC Programming',
+    'Unit-3: Installation and Maintenance of PLC Systems',
+    'Unit-4: SCADA and DCS',
+    'Unit-5: Applications of Industrial Automation'
+  ],
+  'Open Elective: Electric Vehicle (Advanced)': [
+    'Unit-1: Vehicle Dynamics',
+    'Unit-2: Elements of Automobile',
+    'Unit-3: EV Power Transmission System',
+    'Unit-4: Vehicle Control Unit (VCU)',
+    'Unit-5: EV Charging Technologies'
+  ],
+  'Open Elective: Robotics (Advanced)': [
+    'Unit-1: Robot Kinematics, Dynamics and Industrial Applications',
+    'Unit-2: Robot Drives, Control and Material Handling',
+    'Unit-3: Robot Cell Design and Application',
+    'Unit-4: Robot Programming and Economics of Robotization',
+    'Unit-5: Applications of Robots in Non-Manufacturing Environments'
+  ],
+  'Open Elective: Transformer Manufacturing & Repairing (Advanced)': [
+    'Unit-1: Transformer Materials',
+    'Unit-2: Transformer Design',
+    'Unit-3: Transformer Design - Using CAD',
+    'Unit-4: Transformer Condition Monitoring',
+    'Unit-5: Transformer Design - Practical Applications'
+  ],
+  'Open Elective: Optical Fiber and 5G Communication (Advanced)': [
+    'Unit-1: 5G Radio Access Technology',
+    'Unit-2: Study of GSM Architecture',
+    'Unit-3: Channel and Channel Behavior',
+    'Unit-4: Mitigation Techniques',
+    'Unit-5: Advanced Optical Fiber Communication and Emerging Technologies'
+  ],
+  'Major Project': [
+    'Unit-1: Project Planning & Literature Review',
+    'Unit-2: System Design, Fabrication & Implementation',
+    'Unit-3: Testing, Final Report & Viva-Voce'
+  ],
+  'Professional Ethics': [
+    'Unit-1: Values and Ethics in Day to Day Life',
+    'Unit-2: Values and Ethics in Profession'
+  ],
+  'Employability Skills Development': [
+    'Unit-1: Goal Setting',
+    'Unit-2: Capacity Development',
+    'Unit-3: Utilizing Potential'
+  ]
+});
+
+
 
 
 
