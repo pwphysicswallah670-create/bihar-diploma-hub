@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bdh-sbte-v250';
+const CACHE_NAME = 'bdh-sbte-v300';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -24,3 +24,4 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request))
   );
 });
+
