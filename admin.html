@@ -74,7 +74,6 @@
     <div class="a-tab" id="tabMock" onclick="switchAdminTab('mock')">📝 Mock Qs</div>
     <div class="a-tab" id="tabPay" onclick="switchAdminTab('pay')">💰 Payments</div>
   </div>
-
   <div id="secMaterials">
     <div class="card-box" style="background:#fffbeb; border-color:#fde68a;">
       <h3 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#92400e;">📢 Update Home Page Live Notice</h3>
@@ -313,6 +312,26 @@ async function syncAdminDashboard() {
     }
   } catch (e) {}
 }
+async function callAdminWrite(action, payload, id) {
+  try {
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/rpc/bdh_admin_write', {
+      method: 'POST',
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_pin: SECRET_ADMIN_PIN,
+        p_action: action,
+        p_table: '',
+        p_payload: payload || {},
+        p_id: id || null
+      })
+    });
+    const data = await res.json();
+    return Boolean(data && data.ok);
+  } catch (e) {
+    return false;
+  }
+}
+
 function renderPaymentsList(rows) {
   const box = document.getElementById('paymentList');
   document.getElementById('totalPayments').textContent = rows.length + ' Sales';
@@ -331,18 +350,20 @@ function renderPaymentsList(rows) {
 async function publishNotice() {
   const txt = (document.getElementById('noticeInput').value || '').trim();
   if (!txt) { alert('Please type a notice message first!'); return; }
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
-      method: 'POST',
-      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ title: txt, category: 'NOTICE', branch: 'All', sem: 'All', link: window.location.origin + '/' })
-    });
-    if (res.ok) {
-      document.getElementById('noticeInput').value = '';
-      alert('📢 Live Notice Updated on Student Home Page!');
-      syncAdminDashboard();
-    }
-  } catch (e) { alert('Error updating notice.'); }
+  const ok = await callAdminWrite('insert_material', {
+    title: txt,
+    category: 'NOTICE',
+    branch: 'All',
+    sem: 'All',
+    link: window.location.origin + '/'
+  });
+  if (ok) {
+    document.getElementById('noticeInput').value = '';
+    alert('📢 Live Notice Updated on Student Home Page!');
+    syncAdminDashboard();
+  } else {
+    alert('Error updating notice.');
+  }
 }
 
 async function addMaterial(e) {
@@ -352,34 +373,28 @@ async function addMaterial(e) {
   let rawLink = document.getElementById('matLink').value.trim();
   if (rawLink && !/^https?:\/\//i.test(rawLink)) rawLink = 'https://' + rawLink;
   const tag = '[' + document.getElementById('matAccess').value.trim() + '] ';
-  const payload = {
+  const ok = await callAdminWrite('insert_material', {
     title: tag + document.getElementById('matTitle').value.trim(),
     category: document.getElementById('matCat').value,
     branch: document.getElementById('matBranch').value,
     sem: document.getElementById('matSem').value,
     link: rawLink
-  };
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/materials', {
-      method: 'POST',
-      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) { e.target.reset(); alert('✅ Published Live!'); syncAdminDashboard(); }
-    else { alert('Error: ' + await res.text()); }
-  } catch (err) { alert('Network Error: ' + err.message); }
+  });
+  if (ok) {
+    e.target.reset();
+    alert('✅ Published Live!');
+    syncAdminDashboard();
+  } else {
+    alert('Error publishing material.');
+  }
   btn.disabled = false; btn.textContent = '🚀 Publish Live Now';
 }
 
 async function deleteItem(id) {
   if (!confirm('Delete this item permanently?')) return;
-  await fetch(ADMIN_SB_URL + '/rest/v1/materials?id=eq.' + id, {
-    method: 'DELETE',
-    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
-  });
+  await callAdminWrite('delete_material', {}, id);
   syncAdminDashboard();
 }
-
 function renderFiltered() {
   const q = (document.getElementById('adminSearch').value || '').toLowerCase();
   const box = document.getElementById('materialList');
@@ -399,11 +414,12 @@ function renderFiltered() {
     '</div>'
   ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
 }
+
 async function addSingleMockQ(e) {
   e.preventDefault();
   const btn = document.getElementById('mqAddBtn');
   btn.disabled = true; btn.textContent = 'Saving...';
-  const payload = {
+  const row = {
     branch: document.getElementById('mqBranch').value,
     sem: document.getElementById('mqSem').value,
     subject: document.getElementById('mqSubject').value,
@@ -415,24 +431,20 @@ async function addSingleMockQ(e) {
     correct_idx: parseInt(document.getElementById('mqAns').value, 10),
     solution: document.getElementById('mqSol').value.trim()
   };
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
-      method: 'POST',
-      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
-      document.getElementById('mqText').value = '';
-      document.getElementById('mqOptA').value = '';
-      document.getElementById('mqOptB').value = '';
-      document.getElementById('mqOptC').value = '';
-      document.getElementById('mqOptD').value = '';
-      document.getElementById('mqSol').value = '';
-      alert('Question Added to Mock Test Bank!');
-      loadMockQuestions();
-    } else { alert('Error: ' + await res.text()); }
-  } catch (err) { alert('Network Error'); }
-  btn.disabled = false; btn.textContent = '+ Save Question Live';
+  const ok = await callAdminWrite('insert_mock', { rows: [row] });
+  if (ok) {
+    document.getElementById('mqText').value = '';
+    document.getElementById('mqOptA').value = '';
+    document.getElementById('mqOptB').value = '';
+    document.getElementById('mqOptC').value = '';
+    document.getElementById('mqOptD').value = '';
+    document.getElementById('mqSol').value = '';
+    alert('✅ Question Added to Mock Test Bank!');
+    loadMockQuestions();
+  } else {
+    alert('Error saving question.');
+  }
+  btn.disabled = false; btn.textContent = '➕ Save Question Live';
 }
 
 async function bulkUploadMockQ() {
@@ -460,27 +472,19 @@ async function bulkUploadMockQ() {
   if (!rows.length) { alert('Format error! Use | separator.'); return; }
   const btn = document.getElementById('bulkBtn');
   btn.disabled = true; btn.textContent = 'Uploading ' + rows.length + ' Questions...';
-  try {
-    const res = await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions', {
-      method: 'POST',
-      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify(rows)
-    });
-    if (res.ok) {
-      document.getElementById('bulkMockInp').value = '';
-      alert(rows.length + ' Questions Uploaded Successfully!');
-      loadMockQuestions();
-    } else { alert('Error: ' + await res.text()); }
-  } catch (e) { alert('Upload failed'); }
-  btn.disabled = false; btn.textContent = 'Upload All Bulk Questions';
+  const ok = await callAdminWrite('insert_mock', { rows: rows });
+  if (ok) {
+    document.getElementById('bulkMockInp').value = '';
+    alert('✅ ' + rows.length + ' Questions Uploaded Successfully!');
+    loadMockQuestions();
+  } else {
+    alert('Bulk upload failed.');
+  }
+  btn.disabled = false; btn.textContent = '🚀 Upload All Bulk Questions';
 }
-
 async function deleteMockQ(id) {
   if (!confirm('Delete this question?')) return;
-  await fetch(ADMIN_SB_URL + '/rest/v1/mock_questions?id=eq.' + id, {
-    method: 'DELETE',
-    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
-  });
+  await callAdminWrite('delete_mock', {}, id);
   loadMockQuestions();
 }
 
@@ -514,12 +518,15 @@ async function findStudentAccount() {
   if (!em) return;
   box.innerHTML = '<div style="font-size:12px;color:#64748b;">Searching...</div>';
   try {
-    const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(em) + '&select=*', {
-      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY }
+    const res = await fetch(ADMIN_SB_URL + '/rest/v1/rpc/bdh_admin_dashboard', {
+      method: 'POST',
+      headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_pin: SECRET_ADMIN_PIN })
     });
-    const rows = await r.json();
-    if (Array.isArray(rows) && rows.length > 0) {
-      const u = rows[0];
+    const data = await res.json();
+    const list = (data && Array.isArray(data.students)) ? data.students : [];
+    const u = list.find(s => (s.email || '').toLowerCase() === em);
+    if (u) {
       box.innerHTML = '<div class="item-row" style="background:#fff;">' +
         '<div style="font-size:13px;font-weight:800;">' + (u.name || 'Student') + ' (' + (u.branch || '') + ' • ' + (u.sem || '') + ')</div>' +
         '<div style="font-size:11px;color:#475569;margin:3px 0 8px;">Email: ' + u.email + '</div>' +
@@ -537,12 +544,8 @@ async function findStudentAccount() {
 async function resetStudentPass(email) {
   const np = (document.getElementById('newStuPass').value || '').trim();
   if (np.length < 4) { alert('Enter at least 4 characters.'); return; }
-  const r = await fetch(ADMIN_SB_URL + '/rest/v1/student_accounts?email=eq.' + encodeURIComponent(email), {
-    method: 'PATCH',
-    headers: { apikey: ADMIN_SB_KEY, Authorization: 'Bearer ' + ADMIN_SB_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pass: np })
-  });
-  if (r.ok) alert('Password updated! New password: ' + np);
+  const ok = await callAdminWrite('reset_pass', { email: email, pass: np });
+  if (ok) alert('✅ Password updated! New password: ' + np);
   else alert('Could not update password.');
 }
 
