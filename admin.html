@@ -227,6 +227,11 @@
     </div>
   </div>
 </div>
+<script src="js/syllabus-mech.js?v=3"></script>
+<script src="js/syllabus-civil.js?v=3"></script>
+<script src="js/syllabus-cse.js?v=3"></script>
+<script src="js/syllabus-ee.js?v=3"></script>
+<script src="js/syllabus-ece.js?v=3"></script>
 <script src="js/data.js?v=200"></script>
 <script>
 const SECRET_ADMIN_PIN = 'BDH@8242';
@@ -236,15 +241,16 @@ const ADMIN_SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 let allCloudRows = [];
 
 const SBTE_SUBJECTS = {
-  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engineering Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing'],
+  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics - B', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engg. Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
 };
 
 function syncAdminSubjects() {
   const b = document.getElementById('mqBranch').value;
   const s = document.getElementById('mqSem').value;
   const key = b + '_' + s;
-  const list = SBTE_SUBJECTS[key] ? SBTE_SUBJECTS[key] : SBTE_SUBJECTS['DEFAULT'];
+  const liveList = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
+  const list = (liveList && liveList.length) ? liveList : (SBTE_SUBJECTS[key] ? SBTE_SUBJECTS[key] : SBTE_SUBJECTS['DEFAULT']);
   document.getElementById('mqSubject').innerHTML = list.map(sub => '<option value="' + sub + '">' + sub + '</option>').join('');
 }
 syncAdminSubjects();
@@ -307,7 +313,6 @@ async function syncAdminDashboard() {
     }
   } catch (e) {}
 }
-
 function renderPaymentsList(rows) {
   const box = document.getElementById('paymentList');
   document.getElementById('totalPayments').textContent = rows.length + ' Sales';
@@ -394,7 +399,7 @@ function renderFiltered() {
     '</div>'
   ).join('') : '<p style="text-align:center; color:#64748b; font-size:12px; padding:14px 0;">No matching items found.</p>';
 }
- async function addSingleMockQ(e) {
+async function addSingleMockQ(e) {
   e.preventDefault();
   const btn = document.getElementById('mqAddBtn');
   btn.disabled = true; btn.textContent = 'Saving...';
