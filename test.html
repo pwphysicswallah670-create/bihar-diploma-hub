@@ -57,7 +57,7 @@
   nav a.active { color: #0A3D91; font-weight: 900; }
 </style>
 </head>
-<body>
+ <body>
 <div class="top-bar">
   <div>
     <h1 style="margin:0; font-size:16px; font-weight:900;" id="testHead">SBTE CBT Mock Test</h1>
@@ -123,8 +123,9 @@
   <a href="test.html" class="active"><span>📝</span>Tests</a>
   <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
+<script src="js/syllabus-db.js?v=4"></script>
 <script src="js/data.js?v=270"></script>
-<script>
+  <script>
 const SB_ID = 'farwkvotkhoahkwuqpeg';
 const SB_URL = (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL && SUPABASE_URL.includes(SB_ID)) ? SUPABASE_URL : ('https://' + SB_ID + '.supabase.co');
 const SB_KEY = (typeof SUPABASE_KEY !== 'undefined' && SUPABASE_KEY) ? SUPABASE_KEY : 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
@@ -141,8 +142,8 @@ document.getElementById('testHead').textContent = userBranch + ' • CBT Mock Te
 document.getElementById('testSub').textContent = userSem + ' • 15 Qs • 15 Mins';
 
 const SUBJECT_MAP = {
-  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engineering Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing'],
+  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics - B', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engg. Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
 };
 
 const FALLBACK_QS = [
@@ -162,14 +163,16 @@ const FALLBACK_QS = [
   { q: 'What is the value of log₁₀(1000)?', opts: ['2', '3', '10', '100'], ans: 1, sol: 'Since 10³ = 1000, log₁₀(1000) = 3.' },
   { q: 'Which renewable energy source uses photovoltaic cells?', opts: ['Wind Energy', 'Solar Energy', 'Geothermal Energy', 'Tidal Energy'], ans: 1, sol: 'Photovoltaic (PV) solar panels convert sunlight directly into DC electrical energy.' }
 ];
- (function initSubjects() {
-  const list = SUBJECT_MAP[userBranch + '_' + userSem] || SUBJECT_MAP['DEFAULT'];
+
+(function initSubjects() {
+  const key = userBranch + '_' + userSem;
+  const liveList = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
+  const list = (liveList && liveList.length) ? liveList : (SUBJECT_MAP[key] || SUBJECT_MAP['DEFAULT']);
   let html = '<option value="ALL">🌟 All Subjects (Full Mock • 15 Qs)</option>';
   list.forEach(s => { html += '<option value="' + s + '">📘 ' + s + '</option>'; });
   document.getElementById('subSelect').innerHTML = html;
 })();
-
-let activeQuestions = [];
+   let activeQuestions = [];
 let userAnswers = {};
 let isSubmitted = false;
 let reviewFilter = 'all';
@@ -263,18 +266,18 @@ async function loadTestQuestions() {
   renderQuiz();
   startTimer();
 }
-
-function selectOption(qIdx, optIdx) {
+   function selectOption(qIdx, optIdx) {
   if (isSubmitted) return;
   userAnswers[qIdx] = optIdx;
   updatePalette();
   renderQuiz();
 }
- function setReviewFilter(mode) {
+
+function setReviewFilter(mode) {
   reviewFilter = mode;
-  document.getElementById('rfAll').classList.toggle('active', mode === 'all');
-  document.getElementById('rfWrong').classList.toggle('active', mode === 'wrong');
-  document.getElementById('rfRight').classList.toggle('active', mode === 'right');
+  document.getElementById('rfAll').className = 'r-tab' + (mode === 'all' ? ' active' : '');
+  document.getElementById('rfWrong').className = 'r-tab' + (mode === 'wrong' ? ' active' : '');
+  document.getElementById('rfRight').className = 'r-tab' + (mode === 'right' ? ' active' : '');
   renderQuiz();
 }
 
@@ -283,19 +286,19 @@ function renderQuiz() {
   const cards = activeQuestions.map((item, idx) => {
     const chosen = userAnswers[idx];
     const isCorrect = chosen === item.ans;
-    if (isSubmitted) {
-      if (reviewFilter === 'wrong' && isCorrect) return '';
-      if (reviewFilter === 'right' && !isCorrect) return '';
-    }
+
+    if (isSubmitted && reviewFilter === 'wrong' && isCorrect) return '';
+    if (isSubmitted && reviewFilter === 'right' && !isCorrect) return '';
+
     const optsHtml = item.opts.map((opt, oIdx) => {
       let cls = 'opt-btn';
       if (!isSubmitted && chosen === oIdx) cls += ' selected';
       if (isSubmitted) {
         if (oIdx === item.ans) cls += ' correct';
-        else if (chosen === oIdx && chosen !== item.ans) cls += ' wrong';
+        else if (chosen === oIdx && oIdx !== item.ans) cls += ' wrong';
       }
-      const letter = String.fromCharCode(65 + oIdx);
-      return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ', ' + oIdx + ')"><span class="opt-tag">' + letter + '</span><span style="flex:1">' + opt + '</span></button>';
+      const tag = String.fromCharCode(65 + oIdx);
+      return '<button type="button" class="' + cls + '" onclick="selectOption(' + idx + ',' + oIdx + ')"><span class="opt-tag">' + tag + '</span><span>' + opt + '</span></button>';
     }).join('');
 
     let statusPill = '<span class="q-marks">+1 Mark</span>';
@@ -400,3 +403,7 @@ loadTestQuestions();
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
+
+
+
+
