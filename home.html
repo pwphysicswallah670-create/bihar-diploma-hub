@@ -86,7 +86,7 @@
   <div>
     <div class="live-ticker">
       <span class="live-dot">LIVE</span>
-      <marquee scrollamount="4" id="liveNoticeText">📢 SBTE Bihar Revised Syllabus (NEP-2020) Notes, Solved PYQs (2023–26) &amp; VVI Guess Papers Updated! Use Code <b>BDH50</b> for ₹49 Batch Offer.</marquee>
+      <marquee scrollamount="4" id="liveNoticeText">📢 SBTE Bihar Revised Syllabus (2023–24) Notes, Solved PYQs (2023–26) &amp; VVI Guess Papers Updated! Use Code <b>BDH50</b> for ₹49 Batch Offer.</marquee>
     </div>
 
     <header class="hero-header">
@@ -223,9 +223,7 @@ let isProUnlocked=false;
 
 if(!session){location.href='index.html';}else{
   const b=session.branch||'Mechanical';
-  const bought=JSON.parse(localStorage.getItem('bdh_purchased_sems')||'[]').filter(k=>k.startsWith(b+'_'));
-  if(bought.length>0)activeSem=bought[bought.length-1].split('_')[1];
-  else if(session.sem&&SEM_TITLES[session.sem])activeSem=session.sem;
+  if(session.sem&&SEM_TITLES[session.sem])activeSem=session.sem;
   document.getElementById('greetName').textContent=session.name||'Student';
   document.getElementById('greetMeta').textContent=b.toUpperCase()+' • '+activeSem.toUpperCase();
   document.getElementById('branchBadge').textContent=BRANCH_NAMES[b]||b;
