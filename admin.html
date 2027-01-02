@@ -28,6 +28,7 @@
   .inp, .sel, .txtarea { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13px; font-weight: 600; background: #fff; color: #0f172a; }
   .txtarea { min-height: 75px; resize: vertical; font-family: inherit; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .smart-box { background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 13px; padding: 10px 12px; margin-top: 10px; }
   .btn-publish { width: 100%; background: #059669; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 14px; }
   .item-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-top: 10px; background: #f8fafc; }
   .tag-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
@@ -83,52 +84,88 @@
       </div>
     </div>
     <div class="card-box">
-      <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Publish New Study Material</h2>
+      <h2 style="margin:0 0 4px; font-size:16px; font-weight:800;">+ Smart App-Folder Material Upload</h2>
+      <p style="font-size:11px; color:#64748b; margin:0 0 8px;">Branch, Sem, Subject aur Unit/Year chunte hi Title apne aap banega aur seedha sahi folder mein jayega!</p>
       <form onsubmit="addMaterial(event)">
         <label class="field-lbl">Access Mode (Free Demo ya Paid Batch)</label>
         <select id="matAccess" class="sel" style="border-color:#0A3D91; background:#eff6ff;">
           <option value="FREE">🟢 FREE DEMO (Sabhi Students Dekh Sakenge)</option>
           <option value="PAID">🔒 PAID BATCH ONLY (Sirf ₹49 Batch Walon Ke Liye)</option>
         </select>
-        <label class="field-lbl">Material Title</label>
-        <input type="text" id="matTitle" class="inp" required placeholder="e.g., 2025 Basic Engg. Mathematics PYQ">
+
         <div class="grid-2">
           <div>
-            <label class="field-lbl">Category</label>
-            <select id="matCat" class="sel">
+            <label class="field-lbl">1. Category</label>
+            <select id="matCat" class="sel" onchange="syncMatSelectors()">
               <option value="Notes">Notes (PDF)</option>
               <option value="PYQs">PYQs (Paper)</option>
-              <option value="PYQs Solution">PYQs Solution</option>
+              <option value="PYQs Solution">PYQs Solution (Unit-Wise)</option>
               <option value="VVI">VVI / Model Set</option>
+              <option value="Curriculum">Official Curriculum PDF</option>
               <option value="Videos">Video Lecture</option>
               <option value="Placements">Placements / JE</option>
             </select>
           </div>
           <div>
-            <label class="field-lbl">Semester / Track</label>
-            <select id="matSem" class="sel">
-              <option value="1st Sem">1st Semester</option>
-              <option value="2nd Sem">2nd Semester</option>
-              <option value="3rd Sem">3rd Semester</option>
-              <option value="4th Sem">4th Semester</option>
-              <option value="5th Sem">5th Semester</option>
-              <option value="6th Sem">6th Semester</option>
-              <option value="Placement &amp; Campus">Placement &amp; Campus</option>
+            <label class="field-lbl">2. Target Branch</label>
+            <select id="matBranch" class="sel" onchange="syncMatSelectors()">
+              <option value="Mechanical">Mechanical Engineering</option>
+              <option value="Civil">Civil Engineering</option>
+              <option value="CSE">Computer Science (CSE)</option>
+              <option value="Electrical">Electrical Engineering</option>
+              <option value="Electronics">Electronics Engineering</option>
+              <option value="All">All Branches</option>
             </select>
           </div>
         </div>
-        <label class="field-lbl">Target Branch</label>
-        <select id="matBranch" class="sel">
-          <option value="1st Year">1st Year (Common for All)</option>
-          <option value="All">All Branches</option>
-          <option value="Mechanical">Mechanical Engineering</option>
-          <option value="Civil">Civil Engineering</option>
-          <option value="CSE">Computer Science (CSE)</option>
-          <option value="Electrical">Electrical Engineering</option>
-          <option value="Electronics">Electronics Engineering</option>
+
+        <label class="field-lbl">3. Semester / Track</label>
+        <select id="matSem" class="sel" onchange="syncMatSelectors()">
+          <option value="1st Sem">1st Semester</option>
+          <option value="2nd Sem">2nd Semester</option>
+          <option value="3rd Sem">3rd Semester</option>
+          <option value="4th Sem">4th Semester</option>
+          <option value="5th Sem">5th Semester</option>
+          <option value="6th Sem">6th Semester</option>
+          <option value="Placement &amp; Campus">Placement &amp; Campus</option>
         </select>
+
+        <div class="smart-box" id="smartFolderBox">
+          <div id="matSubWrap">
+            <label class="field-lbl" style="margin-top:0;color:#0369a1;">4. Select Subject (Auto-Synced)</label>
+            <select id="matSubject" class="sel" onchange="syncMatUnits()"></select>
+          </div>
+
+          <div id="matUnitWrap">
+            <label class="field-lbl" style="color:#0369a1;">5. Select Unit (Auto-Synced)</label>
+            <select id="matUnit" class="sel" onchange="autoBuildMatTitle()"></select>
+          </div>
+
+          <div id="matSetWrap" class="hidden">
+            <label class="field-lbl" style="color:#be123c;">6. VVI Practice Set</label>
+            <select id="matSet" class="sel" onchange="autoBuildMatTitle()">
+              <option value="Set-1">VVI Practice Set-1 (Top 20 Questions)</option>
+              <option value="Set-2">VVI Practice Set-2 (Exam Special)</option>
+              <option value="Set-3">VVI Practice Set-3 (Final Revision)</option>
+            </select>
+          </div>
+
+          <div id="matYearWrap" class="hidden">
+            <label class="field-lbl" style="color:#b45309;">5. Select Exam Year</label>
+            <select id="matYear" class="sel" onchange="autoBuildMatTitle()">
+              <option value="2026">2026 (SBTE Question Paper)</option>
+              <option value="2025">2025 (SBTE Question Paper)</option>
+              <option value="2024">2024 (SBTE Question Paper)</option>
+              <option value="2023">2023 (SBTE Question Paper)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-lbl">Auto-Generated Material Title (Editable)</label>
+        <input type="text" id="matTitle" class="inp" required placeholder="Auto-filled from folder selection...">
+
         <label class="field-lbl">Google Drive PDF / YouTube URL</label>
-        <input type="url" id="matLink" class="inp" required placeholder="https://...">
+        <input type="url" id="matLink" class="inp" required placeholder="https://google.com...">
         <button type="submit" id="pubBtn" class="btn-publish">🚀 Publish Live Now</button>
       </form>
     </div>
@@ -240,20 +277,104 @@ const ADMIN_SB_KEY = 'sb_publishable_brUBRSR5bfv03fAgFl0v9Q_qFqZAego';
 let allCloudRows = [];
 
 const SBTE_SUBJECTS = {
-  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing'],
-  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics - B', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engg. Mechanics', 'Core Branch Subject', 'SSC JE / RRB JE Technical']
+  'DEFAULT': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Applied Physics - B', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Engg. Mechanics']
 };
+
+function getBranchSubjects(b, s) {
+  const cleanB = (b === 'All') ? 'Mechanical' : b;
+  const key = cleanB + '_' + s;
+  const liveList = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
+  return (liveList && liveList.length) ? liveList : SBTE_SUBJECTS['DEFAULT'];
+}
+
+function syncMatSelectors() {
+  const cat = document.getElementById('matCat').value;
+  const b = document.getElementById('matBranch').value;
+  const s = document.getElementById('matSem').value;
+
+  const box = document.getElementById('smartFolderBox');
+  const subWrap = document.getElementById('matSubWrap');
+  const unitWrap = document.getElementById('matUnitWrap');
+  const setWrap = document.getElementById('matSetWrap');
+  const yearWrap = document.getElementById('matYearWrap');
+
+  box.classList.remove('hidden');
+  subWrap.classList.add('hidden');
+  unitWrap.classList.add('hidden');
+  setWrap.classList.add('hidden');
+  yearWrap.classList.add('hidden');
+
+  if (cat === 'Curriculum' || cat === 'Placements') {
+    box.classList.add('hidden');
+    autoBuildMatTitle();
+    return;
+  }
+
+  subWrap.classList.remove('hidden');
+  const subs = getBranchSubjects(b, s);
+  const subSel = document.getElementById('matSubject');
+  const prevSub = subSel.value;
+  subSel.innerHTML = subs.map(sub => '<option value="' + sub + '">' + sub + '</option>').join('');
+  if (subs.includes(prevSub)) subSel.value = prevSub;
+
+  if (cat === 'PYQs') {
+    yearWrap.classList.remove('hidden');
+    autoBuildMatTitle();
+  } else {
+    unitWrap.classList.remove('hidden');
+    if (cat === 'VVI') setWrap.classList.remove('hidden');
+    syncMatUnits();
+  }
+}
+
+function syncMatUnits() {
+  const b = document.getElementById('matBranch').value;
+  const s = document.getElementById('matSem').value;
+  const sub = document.getElementById('matSubject').value;
+  const cleanB = (b === 'All') ? 'Mechanical' : b;
+  const fullKey = cleanB + '_' + s + '_' + sub;
+  const units = (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) || [
+    'Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Applications', 'Unit-5: Advanced Concepts'
+  ];
+  document.getElementById('matUnit').innerHTML = units.map(u => '<option value="' + u + '">' + u + '</option>').join('');
+  autoBuildMatTitle();
+}
+
+function autoBuildMatTitle() {
+  const cat = document.getElementById('matCat').value;
+  const b = document.getElementById('matBranch').value;
+  const s = document.getElementById('matSem').value;
+  const sub = document.getElementById('matSubject').value;
+  const unit = document.getElementById('matUnit').value;
+  const setVal = document.getElementById('matSet').value;
+  const yr = document.getElementById('matYear').value;
+  const titleInp = document.getElementById('matTitle');
+
+  if (cat === 'Notes') {
+    titleInp.value = sub + ' — ' + unit + ' (Handwritten Notes)';
+  } else if (cat === 'VVI') {
+    titleInp.value = sub + ' — ' + unit + ' (' + setVal + ')';
+  } else if (cat === 'PYQs') {
+    titleInp.value = sub + ' — ' + yr + ' SBTE Question Paper';
+  } else if (cat === 'PYQs Solution') {
+    titleInp.value = sub + ' — ' + unit + ' (Solved PYQ)';
+  } else if (cat === 'Curriculum') {
+    titleInp.value = b + ' ' + s + ' — Official SBTE Curriculum (2023–24)';
+  } else if (cat === 'Videos') {
+    titleInp.value = sub + ' — ' + unit + ' (Video Lecture)';
+  } else {
+    titleInp.value = '';
+  }
+}
+syncMatSelectors();
 
 function syncAdminSubjects() {
   const b = document.getElementById('mqBranch').value;
   const s = document.getElementById('mqSem').value;
-  const key = b + '_' + s;
-  const liveList = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
-  const list = (liveList && liveList.length) ? liveList : (SBTE_SUBJECTS[key] ? SBTE_SUBJECTS[key] : SBTE_SUBJECTS['DEFAULT']);
+  const list = getBranchSubjects(b, s);
   document.getElementById('mqSubject').innerHTML = list.map(sub => '<option value="' + sub + '">' + sub + '</option>').join('');
 }
 syncAdminSubjects();
-
 function togglePass() {
   const inp = document.getElementById('adminPin');
   inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -312,6 +433,7 @@ async function syncAdminDashboard() {
     }
   } catch (e) {}
 }
+
 async function callAdminWrite(action, payload, id) {
   try {
     const res = await fetch(ADMIN_SB_URL + '/rest/v1/rpc/bdh_admin_write', {
@@ -346,7 +468,6 @@ function renderPaymentsList(rows) {
     '</div>'
   ).join('') : '<p style="text-align:center;color:#64748b;font-size:12px;padding:14px 0;">No batch purchases recorded yet.</p>';
 }
-
 async function publishNotice() {
   const txt = (document.getElementById('noticeInput').value || '').trim();
   if (!txt) { alert('Please type a notice message first!'); return; }
@@ -381,8 +502,8 @@ async function addMaterial(e) {
     link: rawLink
   });
   if (ok) {
-    e.target.reset();
-    alert('✅ Published Live!');
+    document.getElementById('matLink').value = '';
+    alert('✅ Published Live into Selected App Folder!');
     syncAdminDashboard();
   } else {
     alert('Error publishing material.');
@@ -395,6 +516,7 @@ async function deleteItem(id) {
   await callAdminWrite('delete_material', {}, id);
   syncAdminDashboard();
 }
+
 function renderFiltered() {
   const q = (document.getElementById('adminSearch').value || '').toLowerCase();
   const box = document.getElementById('materialList');
