@@ -41,7 +41,7 @@
   .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
 </style>
 </head>
- <body oncontextmenu="return false;">
+<body oncontextmenu="return false;">
 <div class="top-bar" id="topBar">
   <button type="button" class="back-btn" onclick="goBackStep(false)">← Back</button>
   <div style="min-width:0">
@@ -83,6 +83,7 @@ const params = new URLSearchParams(window.location.search);
 const sem = params.get('sem') || (sess && sess.sem) || '1st Sem';
 const cat = params.get('cat') || 'Notes';
 const isVviMode = /vvi|imp/i.test(cat);
+const isVideoMode = /video/i.test(cat);
 if (isVviMode) document.getElementById('topBar').classList.add('vvi-theme');
 
 const q = (params.get('q') || '').trim().toLowerCase();
@@ -102,15 +103,17 @@ const SVG_NOTE = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" st
 const SVG_VVI = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
 const DEFAULT_SUBJECTS_DB = {
-  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics', 'ICT Tools', 'Open Educational Resources', 'Mechanical Workshop', 'Sports, Yoga and Meditation'],
-  'Mechanical_3rd Sem': ['Manufacturing Engineering', 'Material Science & Engineering', 'Strength of Materials for Mechanical Engg.', 'Basic Thermodynamics', 'Computer Aided Drafting and Modeling', 'Indian Constitution', 'Essence of Indian Knowledge System and Tradition', 'Community/ Society Development'],
-  'Mechanical_4th Sem': ['Engineering Metrology and Instrumentation', 'Fluid Mechanics & Hydraulic Machinery', 'Applied Thermodynamics and HVAC', 'Theory of Machines', 'Advance Manufacturing Engineering and Cost Estimation']
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing'],
+  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics']
 };
- let selectedSubject = null;
+
+let selectedSubject = null;
 let selectedUnit = null;
 let cloudRows = [];
-try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (e) {}
+try {
+  const cached = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]');
+  if (Array.isArray(cached)) cloudRows = cached;
+} catch (e) {}
 let currentItems = [];
 
 function getArr(k) {
@@ -125,7 +128,6 @@ function getSubjectsList() {
   const extSub = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
   if (extSub && extSub.length) return extSub;
   if (DEFAULT_SUBJECTS_DB[key]) return DEFAULT_SUBJECTS_DB[key];
-  if (DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`]) return DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`];
   return DEFAULT_SUBJECTS_DB['Mechanical_1st Sem'];
 }
 
@@ -135,7 +137,7 @@ function getUnitsList(sub) {
   if (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) {
     return window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub];
   }
-  return ['Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Solved Numericals', 'Unit-5: Advanced Applications'];
+  return ['Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Applications', 'Unit-5: Advanced Applications'];
 }
 
 function toEmbedUrl(raw) {
@@ -145,9 +147,11 @@ function toEmbedUrl(raw) {
   const gHost = ['drive', 'google', 'com'].join('.');
   const gMatch = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   if (u.includes(gHost) && gMatch) return `https://${gHost}/file/d/${gMatch[1]}/preview`;
+  const ytHost = ['www', 'youtube', 'com'].join('.');
+  const ytMatch = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+  if (ytMatch) return `https://${ytHost}/embed/${ytMatch[1]}`;
   return u;
 }
-
 function openInAppDoc(idx) {
   const item = currentItems[idx];
   if (!item) return;
@@ -160,7 +164,7 @@ function openInAppDoc(idx) {
     return;
   }
   if (!item.url || item.url === '#') {
-    alert('Admin is uploading this PDF soon! Tab tak aap AI Doubt Solver se is unit ko padh sakte hain.');
+    alert('Admin is uploading this file soon! Tab tak aap AI Doubt Solver se is unit ko padh sakte hain.');
     return;
   }
   localStorage.setItem('bdh_last_read', JSON.stringify({ title: item.title, semester: cleanSem }));
@@ -231,7 +235,8 @@ function openUnit(unit) {
   history.pushState({ step: 'unit', unit: unit }, '');
   renderView();
 }
- function renderFilesList(items) {
+
+function renderFilesList(items) {
   currentItems = items;
   const box = document.getElementById('mList');
   const saved = getArr('bdh_saved');
@@ -248,6 +253,7 @@ function openUnit(unit) {
     const isSv = saved.some(x => x.title === m.title);
     const isUnlocked = !m.isPaid || hasBatch;
     const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
+    const openLabel = isVideoMode ? '▶️ Watch Lecture Inside App' : (isVviMode ? '📖 Read VVI Set Inside App' : '📖 Read Notes Inside App');
     return `
       <div class="paper-card">
         <div class="card-top">
@@ -258,13 +264,12 @@ function openUnit(unit) {
         <div class="btn-row">
           <button type="button" class="btn-sv" onclick="toggleSave(${i})">${isSv ? '🔖' : '☆'}</button>
           ${isUnlocked
-            ? `<button type="button" class="btn-open ${isVviMode ? 'vvi-btn' : ''}" onclick="openInAppDoc(${i})">📖 Read ${isVviMode ? 'VVI Set' : 'Notes'} Inside App</button>`
+            ? `<button type="button" class="btn-open ${isVviMode ? 'vvi-btn' : ''}" onclick="openInAppDoc(${i})">${openLabel}</button>`
             : `<button type="button" class="btn-lock" onclick="window.location.href='courses.html'">🔒 Unlock ${cleanSem} Batch to Read →</button>`}
         </div>
       </div>`;
   }).join('');
 }
-
 function renderView() {
   const box = document.getElementById('mList');
   const crumb = document.getElementById('crumbText');
@@ -287,7 +292,11 @@ function renderView() {
     document.getElementById('mSub').textContent = `${branch} • All Subjects`;
     crumb.textContent = `Search Results for "${q}"`;
     resetBtn.style.display = 'none';
-    const matched = cloudRows.filter(r => String(r.category || '').toUpperCase() !== 'NOTICE' && (r.title || '').toLowerCase().includes(q)).map((r, idx) => {
+    const matched = cloudRows.filter(r => {
+      const b = String(r.branch || '').toLowerCase();
+      const matchB = (b === branch.toLowerCase() || b === 'all' || b === '1st year');
+      return matchB && String(r.category || '').toUpperCase() !== 'NOTICE' && (r.title || '').toLowerCase().includes(q);
+    }).map((r, idx) => {
       const rawT = r.title || '';
       const isPaid = rawT.startsWith('[PAID]') || (!rawT.startsWith('[FREE]') && idx > 0);
       return { title: rawT.replace(/^\[(PAID|FREE)\]\s*/i, ''), url: r.link || r.file_url || '', isPaid: isPaid, subInfo: `${r.category || 'Notes'} • ${r.sem || cleanSem}` };
@@ -296,17 +305,18 @@ function renderView() {
     return;
   }
 
-  document.getElementById('mTitle').textContent = `${cleanSem} • ${isVviMode ? 'VVI Guess Bank' : 'Handwritten Notes'}`;
+  const headType = isVideoMode ? 'Topic Video Lectures' : (isVviMode ? 'VVI Guess Bank' : 'Handwritten Notes');
+  document.getElementById('mTitle').textContent = `${cleanSem} • ${headType}`;
   document.getElementById('mSub').textContent = hasBatch ? `${branch} Engineering • Complete Syllabus Unlocked` : `${branch} Engineering • Unit-1 Free Demo`;
 
   if (!selectedSubject) {
-    crumb.textContent = `${isVviMode ? 'VVI Questions' : 'Notes'} → Select Subject`;
+    crumb.textContent = `${isVideoMode ? 'Lectures' : (isVviMode ? 'VVI Questions' : 'Notes')} → Select Subject`;
     resetBtn.style.display = 'none';
     box.innerHTML = getSubjectsList().map((s, idx) => {
       const safeS = s.replace(/'/g, "\\'");
       const col = PALETTE[idx % PALETTE.length];
       const uCount = getUnitsList(s).length;
-      const chipTxt = isVviMode ? `${uCount} Units • Guess Sets` : `${uCount} Units • Notes`;
+      const chipTxt = isVideoMode ? `${uCount} Units • Videos` : (isVviMode ? `${uCount} Units • Guess Sets` : `${uCount} Units • Notes`);
       return `<div class="folder-card" onclick="openSubject('${safeS}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">${isVviMode ? SVG_VVI : SVG_NOTE}</div><div style="min-width:0"><h3 class="f-title">${s}</h3><p class="f-sub"><span class="unit-chip">${chipTxt}</span></p></div></div><span class="cta-chip ${isVviMode ? 'vvi-chip' : ''}">Explore ›</span></div>`;
     }).join('');
     return;
@@ -324,7 +334,7 @@ function renderView() {
       const rightTag = hasBatch
         ? `<span class="cta-chip ${isVviMode ? 'vvi-chip' : ''}">View ›</span>`
         : (isFreeUnit ? `<span class="free-pill">FREE DEMO</span>` : `<span class="paid-pill">🔒</span>`);
-      const subDesc = isVviMode ? '3 VVI Practice Sets (20 Qs Each)' : 'Complete Unit Handwritten Notes';
+      const subDesc = isVideoMode ? 'Topic-Wise Video Lectures' : (isVviMode ? '3 VVI Practice Sets (20 Qs Each)' : 'Complete Unit Handwritten Notes');
       return `<div class="folder-card" onclick="openUnit('${safeU}')"><div class="f-left"><div class="svg-ico" style="background:${col.bg};color:${col.fg}">U${idx + 1}</div><div style="min-width:0"><h3 class="f-title">${u}</h3><p class="f-sub">${subDesc}</p></div></div>${rightTag}</div>`;
     }).join('');
     return;
@@ -332,7 +342,8 @@ function renderView() {
 
   const unitIndex = units.indexOf(selectedUnit);
   const isFirstUnit = unitIndex === 0;
-  const subKey = selectedSubject.toLowerCase().split(' ')[0];
+  const subFull = selectedSubject.toLowerCase();
+  const subKey = subFull.split(' ')[0];
   const shortUnit = selectedUnit.replace(/^Unit-\d+:\s*/i, '');
   const unitKey = shortUnit.toLowerCase().split(/[\s,]+/)[0];
 
@@ -342,12 +353,20 @@ function renderView() {
   const matchedCloud = cloudRows.filter(r => {
     const t = (r.title || '').toLowerCase();
     const c = (r.category || '').toLowerCase();
-    const matchCat = isVviMode ? (c === 'vvi' || c.includes('imp')) : (c === 'notes');
-    return matchCat && (t.includes(unitKey) || (t.includes(subKey) && t.includes(`unit-${unitIndex + 1}`)));
+    const b = (r.branch || '').toLowerCase();
+    const s = (r.sem || '').toLowerCase();
+
+    const matchBranch = (b === branch.toLowerCase() || b === 'all' || b === '1st year');
+    const matchSem = (s === cleanSem.toLowerCase() || s === 'all');
+    const matchCat = isVideoMode ? c.includes('video') : (isVviMode ? (c === 'vvi' || c.includes('imp')) : (c === 'notes'));
+    const matchSub = t.includes(subFull) || t.includes(subKey);
+    const matchUnit = t.includes(`unit-${unitIndex + 1}`) || t.includes(unitKey);
+
+    return matchBranch && matchSem && matchCat && matchSub && matchUnit;
   });
 
   if (matchedCloud.length > 0) {
-    const listToShow = isVviMode ? matchedCloud : [matchedCloud[0]];
+    const listToShow = (isVviMode || isVideoMode) ? matchedCloud : [matchedCloud[0]];
     renderFilesList(listToShow.map((m, idx) => {
       const rawT = m.title || '';
       const isPaid = !rawT.startsWith('[FREE]') && (rawT.startsWith('[PAID]') || !isFirstUnit || idx > 0);
@@ -360,6 +379,10 @@ function renderView() {
         { title: `${shortUnit} — VVI Practice Set-2 (Top 20 Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Exam Special Set` },
         { title: `${shortUnit} — VVI Practice Set-3 (Expected SBTE Questions)`, url: '#', isPaid: true, subInfo: `${selectedSubject} • Final Revision Set` }
       ]);
+    } else if (isVideoMode) {
+      renderFilesList([
+        { title: `${shortUnit} — Complete Concept Video Lecture`, url: '#', isPaid: !isFirstUnit, subInfo: `${selectedSubject} • Video Lecture` }
+      ]);
     } else {
       renderFilesList([
         { title: `${shortUnit} — Complete Unit Handwritten Notes`, url: '#', isPaid: !isFirstUnit, subInfo: `${selectedSubject} • Handwritten Notes PDF` }
@@ -370,7 +393,7 @@ function renderView() {
 
 renderView();
 fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
-  headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+  headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
 }).then(r => r.json()).then(data => {
   if (Array.isArray(data)) {
     cloudRows = data;
@@ -379,12 +402,7 @@ fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
   }
 }).catch(() => {});
 </script>
-<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/cloud-sync.js?v=3"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
-
- 
-
- 
-
