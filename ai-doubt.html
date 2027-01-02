@@ -3,80 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR DIPLOMA HUB | BDH AI Assistant</title>
+<title>BIHAR DIPLOMA HUB | BDH AI Tutor</title>
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:92px}
-  .hdr{background:linear-gradient(135deg,#0A3D91,#1e3a8a);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-  .btn-h{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 9px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:9px 12px;background:#fff;border-bottom:1px solid #e2e8f0}
-  .chip{background:#eff6ff;border:1px solid #bfdbfe;color:#0A3D91;padding:6px 11px;border-radius:18px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-  .feed{padding:14px 12px;display:flex;flex-direction:column;gap:11px;max-width:680px;margin:0 auto}
-  .ai,.usr{padding:12px 14px;font-size:14px;line-height:1.58;word-wrap:break-word}
-  .ai{background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;max-width:88%;align-self:flex-start}
-  .usr{background:#0A3D91;color:#fff;border-radius:16px 16px 4px 16px;max-width:82%;align-self:flex-end;font-weight:600}
-  .bdg{display:inline-block;background:#dbeafe;color:#1e40af;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;margin-bottom:5px}
-  .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;background:#fff;border-top:1.5px solid #cbd5e1;padding:9px 12px}
-  .prev{display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:8px;margin-bottom:7px;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#0A3D91}
-  .row{display:flex;gap:8px;align-items:center;max-width:680px;margin:0 auto}
-  .ib{width:44px;height:44px;border-radius:50%;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0A3D91;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
-  .ib.rec{background:#dc2626;border-color:#dc2626;color:#fff}
-  .inp{flex:1;height:44px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:22px;font-size:14px;outline:none;min-width:0;background:#f8fafc;color:#0f172a}
-  .snd{width:44px;height:44px;border-radius:50%;background:#0A3D91;color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
-  .snd:disabled{opacity:.5}
+  *{box-sizing:border-box;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(circle at top,#EFF6FF 0%,#F8FAFC 42%,#F1F5F9 100%);color:#0F172A;padding-bottom:104px;min-height:100vh}
+
+  /* Luxury Midnight Sapphire Glass Header */
+  .hdr{background:linear-gradient(135deg,#060D1F 0%,#0F172A 52%,#1E3A8A 100%);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:60;box-shadow:0 8px 26px rgba(6,13,31,.24);border-bottom:1px solid rgba(147,197,253,.18)}
+  .hdr-left{display:flex;align-items:center;gap:9px;min-width:0}
+  .btn-back{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+  .ai-orb{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#3B82F6 0%,#6366F1 55%,#8B5CF6 100%);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(99,102,241,.45);border:1px solid rgba(255,255,255,.35)}
+  .hdr-title{font-size:14.5px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .live-badge{background:rgba(16,185,129,.2);border:1px solid rgba(52,211,153,.45);color:#6EE7B7;font-size:9px;font-weight:800;padding:1.5px 6px;border-radius:999px;text-transform:uppercase}
+  .hdr-sub{font-size:10.5px;color:#93C5FD;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .hdr-acts{display:flex;gap:5px;flex-shrink:0}
+  .pill-ctl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E2E8F0;padding:6px 9px;border-radius:10px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .pill-ctl:active{transform:scale(.95);background:rgba(255,255,255,.2)}
+
+  /* Chat Feed & Luxury Welcome Hero Card */
+  .feed{padding:14px 13px;display:flex;flex-direction:column;gap:12px;max-width:680px;margin:0 auto}
+  .hero-welcome{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(15,23,42,.05)}
+  .hw-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .hw-ico{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 60%,#3B82F6 100%);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(30,58,138,.25)}
+  .hw-title{margin:0;font-size:15.5px;font-weight:800;color:#0F172A}
+  .hw-desc{margin:2px 0 0;font-size:11.5px;color:#475569;font-weight:600;line-height:1.4}
+
+  .grid-prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .p-card{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:10px 11px;cursor:pointer;transition:transform .1s ease,border-color .15s ease;text-align:left}
+  .p-card:active{transform:scale(.97);border-color:#3B82F6;background:#EFF6FF}
+  .p-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+  .p-card b{display:block;font-size:12px;font-weight:800;color:#0F172A}
+  .p-card span{display:block;font-size:10px;font-weight:600;color:#64748B;margin-top:1.5px}
 </style>
 </head>
+<style>
+  /* AI & User Chat Bubbles */
+  .ai,.usr{padding:13px 15px;font-size:13.5px;line-height:1.62;word-wrap:break-word;animation:popIn .18s ease-out}
+  @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .ai{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:20px 20px 20px 5px;max-width:90%;align-self:flex-start;box-shadow:0 4px 16px rgba(15,23,42,.04);color:#0F172A}
+  .usr{background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);color:#FFFFFF;border-radius:20px 20px 5px 20px;max-width:84%;align-self:flex-end;font-weight:600;box-shadow:0 6px 18px rgba(30,58,138,.22)}
+  .bdg{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#EEF2FF,#DBEAFE);color:#1E40AF;border:1px solid #BFDBFE;font-size:9.5px;font-weight:800;padding:2.5px 8px;border-radius:999px;margin-bottom:6px;letter-spacing:.2px}
+
+  /* Luxury Floating Capsule Input Dock */
+  .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;padding:8px 12px 12px;background:linear-gradient(180deg,rgba(248,250,252,0) 0%,rgba(248,250,252,.94) 30%,#F8FAFC 100%);backdrop-filter:blur(8px)}
+  .dock-in{max-width:680px;margin:0 auto}
+  .prev{display:none;background:#EFF6FF;border:1.5px solid #93C5FD;padding:6px 12px;border-radius:12px;margin-bottom:7px;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#1E3A8A}
+  .capsule{background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:999px;padding:5px 6px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 28px rgba(15,23,42,.1)}
+  .capsule:focus-within{border-color:#2563EB;box-shadow:0 10px 30px rgba(37,99,235,.18)}
+  .ib{width:38px;height:38px;border-radius:50%;border:none;background:#F1F5F9;color:#1E3A8A;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;transition:background .15s}
+  .ib:active{background:#DBEAFE}
+  .ib.rec{background:#DC2626;color:#fff;animation:pulseRec 1s infinite}
+  @keyframes pulseRec{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
+  .inp{flex:1;height:38px;padding:0 8px;border:none;background:transparent;font-size:13.5px;font-weight:600;outline:none;min-width:0;color:#0F172A}
+  .snd{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1D4ED8 0%,#4F46E5 100%);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;box-shadow:0 4px 12px rgba(79,70,229,.35)}
+  .snd:disabled{opacity:.5}
+</style>
 <body>
-<div class="hdr">
-  <div style="display:flex;align-items:center;gap:8px">
-    <button type="button" class="btn-h" onclick="location.href='home.html'">← Back</button>
-    <div>
-      <div style="font-size:15px;font-weight:800">✨ BDH AI Assistant</div>
-      <div id="aiSub" style="font-size:10px;color:#bfdbfe">Hindi • Hinglish • English</div>
+<header class="hdr">
+  <div class="hdr-left">
+    <button type="button" class="btn-back" onclick="location.href='home.html'" title="Back">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="ai-orb">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+    </div>
+    <div style="min-width:0">
+      <div class="hdr-title">BDH AI Tutor <span class="live-badge">24×7 Pro</span></div>
+      <div class="hdr-sub" id="aiSub">Hindi • Hinglish • English</div>
     </div>
   </div>
-  <div style="display:flex;gap:5px">
-    <button type="button" id="langBtn" class="btn-h" onclick="cycleLang()">🌐 Auto</button>
-    <button type="button" id="ttsBtn" class="btn-h" onclick="toggleTTS()">🔊 Off</button>
-    <button type="button" class="btn-h" onclick="clearChat()">Clear</button>
+  <div class="hdr-acts">
+    <button type="button" id="langBtn" class="pill-ctl" onclick="cycleLang()">🌐 Auto</button>
+    <button type="button" id="ttsBtn" class="pill-ctl" onclick="toggleTTS()">🔊 Off</button>
+    <button type="button" class="pill-ctl" onclick="clearChat()">Clear</button>
+  </div>
+</header>
+
+<main class="feed" id="feed">
+  <section class="hero-welcome" id="welcomeBox">
+    <div class="hw-top">
+      <div class="hw-ico">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+      </div>
+      <div>
+        <h2 class="hw-title">Namaste! Main hoon BDH AI Tutor</h2>
+        <p class="hw-desc">Apne SBTE syllabus ka koi bhi numerical, derivation ya diagram <b>Photo, Voice ya Text</b> se 5 second mein samjhein.</p>
+      </div>
+    </div>
+    <div class="grid-prompts">
+      <div class="p-card" onclick="document.getElementById('photoInput').click()">
+        <div class="p-ico" style="background:#DBEAFE;color:#1D4ED8">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <b>Snap &amp; Solve</b>
+        <span>Question photo bhejein</span>
+      </div>
+      <div class="p-card" onclick="askPreset('Write a 5-mark SBTE Bihar exam-oriented answer with diagram points')">
+        <div class="p-ico" style="background:#DCFCE7;color:#059669">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <b>SBTE Exam Tips</b>
+        <span>Full marks writing guide</span>
+      </div>
+      <div class="p-card" onclick="askPreset('Important Formulas & Units for SBTE Semester Exam')">
+        <div class="p-ico" style="background:#FEF3C7;color:#D97706">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <b>Formula Sheet</b>
+        <span>Quick revision formulas</span>
+      </div>
+      <div class="p-card" onclick="askPreset('Payment & Course Unlock Help')">
+        <div class="p-ico" style="background:#F3E8FF;color:#7C3AED">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <b>Batch &amp; PDF Help</b>
+        <span>₹49 unlock &amp; notes guide</span>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="dock">
+  <div class="dock-in">
+    <div class="prev" id="prev"><span id="prevLbl">Photo Ready</span><span onclick="clearImg()" style="color:#DC2626;cursor:pointer">✕ Remove</span></div>
+    <form class="capsule" onsubmit="handleSend(event)">
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="pickImg(event)">
+      <button type="button" class="ib" onclick="document.getElementById('photoInput').click()" title="Camera / Gallery">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button type="button" class="ib" id="micBtn" onclick="startMic()" title="Voice Chat">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <input type="text" id="qInp" class="inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
+      <button type="submit" class="snd" id="sndBtn" title="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
   </div>
 </div>
-<div class="chips">
-  <div class="chip" onclick="askPreset('Payment & Course Unlock Help')">💳 Payment Help</div>
-  <div class="chip" onclick="askPreset('PDF & PYQ Open Help')">📄 PDF Help</div>
-  <div class="chip" onclick="askPreset('SBTE Exam Writing & Passing Tips')">🎯 Exam Tips</div>
-  <div class="chip" onclick="askPreset('Important Formulas for 1st Sem Maths & Chemistry')">📐 Formulas</div>
-</div>
-<div class="feed" id="feed">
-  <div class="ai"><span class="bdg">BDH AI</span><br>Namaste! Main aapka <b>BDH AI Assistant</b> hoon. Aap <b>हिंदी, Hinglish ya English</b> mein likhkar, bolkar, ya photo bhejkar sawal pooch sakte hain.</div>
-</div>
-<div class="dock">
-  <div class="prev" id="prev"><span id="prevLbl">Photo Ready</span><span onclick="clearImg()" style="color:#dc2626;cursor:pointer">✕ Remove</span></div>
-  <form class="row" onsubmit="handleSend(event)">
-    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="pickImg(event)">
-    <button type="button" class="ib" onclick="document.getElementById('photoInput').click()" title="Camera / Gallery">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    </button>
-    <button type="button" class="ib" id="micBtn" onclick="startMic()" title="Voice Chat">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-    </button>
-    <input type="text" id="qInp" class="inp" placeholder="Ask in Hindi, Hinglish or English..." autocomplete="off">
-    <button type="submit" class="snd" id="sndBtn" title="Send">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
-  </form>
-</div>
+
 <script>
 const BDH_AI_PROXY = 'https://' + ['farwkvotkhoahkwuqpeg', 'supabase', 'co'].join('.') + '/functions/v1/bdh-ai';
 let sess = null;
 try { sess = JSON.parse(localStorage.getItem('bdh_session') || 'null'); } catch (e) {}
 if (sess) document.getElementById('aiSub').textContent = (sess.branch || 'SBTE') + ' • ' + (sess.sem || 'Diploma');
+
 let imgData = null, ttsOn = false, busy = false, hist = [], vIdx = 0;
 const MODES = [{ c: 'en-IN', l: '🌐 Auto' }, { c: 'hi-IN', l: '🌐 हिंदी' }, { c: 'en-US', l: '🌐 Eng' }];
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 function cycleLang() { vIdx = (vIdx + 1) % MODES.length; document.getElementById('langBtn').textContent = MODES[vIdx].l; }
 function toggleTTS() { ttsOn = !ttsOn; document.getElementById('ttsBtn').textContent = ttsOn ? '🔊 On' : '🔊 Off'; if (!ttsOn && window.speechSynthesis) speechSynthesis.cancel(); }
+
 function speak(h) {
   if (!ttsOn || !window.speechSynthesis) return;
   try {
@@ -87,23 +169,36 @@ function speak(h) {
     speechSynthesis.speak(u);
   } catch (e) {}
 }
+
 function cleanFmt(raw) {
   let t = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   t = esc(t).replace(/\$\$|\$/g, '').replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
   return t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^\* /gm, '• ').replace(/\*/g, '').replace(/\n/g, '<br>');
 }
+
 function addMsg(html, isUsr, noVoice) {
+  const wb = document.getElementById('welcomeBox');
+  if (wb) wb.style.display = 'none';
   const d = document.createElement('div');
   d.className = isUsr ? 'usr' : 'ai';
-  d.innerHTML = isUsr ? html : '<span class="bdg">BDH AI</span><br>' + html;
+  d.innerHTML = isUsr ? html : '<span class="bdg">✨ BDH AI</span><br>' + html;
   document.getElementById('feed').appendChild(d);
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
   if (!isUsr && !noVoice) speak(html);
   return d;
 }
-function clearChat() { hist = []; if (window.speechSynthesis) speechSynthesis.cancel(); document.getElementById('feed').innerHTML = '<div class="ai"><span class="bdg">BDH AI</span><br>Chat cleared! Apna naya sawal poochein.</div>'; }
+
+function clearChat() {
+  hist = [];
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const wb = document.getElementById('welcomeBox');
+  document.getElementById('feed').innerHTML = '';
+  if (wb) { wb.style.display = 'block'; document.getElementById('feed').appendChild(wb); }
+}
+
 function askPreset(q) { document.getElementById('qInp').value = q; handleSend(new Event('submit')); }
 function clearImg() { imgData = null; document.getElementById('photoInput').value = ''; document.getElementById('prev').style.display = 'none'; }
+
 function pickImg(e) {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
@@ -136,19 +231,22 @@ function startMic() {
   rec.onend = reset;
   try { rec.start(); } catch (e) { reset(); }
 }
+
 function quickReply(raw) {
   const q = raw.toLowerCase().trim(), nm = esc(sess && sess.name ? sess.name : 'Student');
   if (/^(hi|hello|hlo|hey|namaste|salam|hii|how are you)\b/.test(q) && q.length < 18) return 'Namaste <b>' + nm + '</b>! Main bilkul theek hoon. Bataiye aaj kya help karun?';
-  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon') || q.includes('utr')) return '<b>Payment &amp; Instant Auto-Unlock:</b><br>1. <b>Courses</b> tab mein apna Semester chunein.<br>2. Coupon <b>BDH50</b> lagayein (price <b>₹49</b>).<br>3. <b>PhonePe, GPay, Paytm ya Card</b> se pay karte hi aapka batch <b>1 second mein apne आप unlock</b> ho jayega!';
-  if (q.includes('pdf') || q.includes('pyq')) return '<b>PDF &amp; PYQ Guide:</b><br>Sabhi Notes aur 10-Yr PYQs seedha app ke andar khulte hain. Upar FREE DEMO files sabke liye khuli hain.';
+  if (q.includes('payment') || q.includes('unlock') || q.includes('coupon') || q.includes('utr')) return '<b>Payment &amp; Instant Auto-Unlock:</b><br>1. <b>Courses</b> tab mein apna Semester chunein.<br>2. Coupon <b>BDH50</b> lagayein (price <b>₹49</b>).<br>3. <b>PhonePe, GPay, Paytm ya Card</b> se pay karte hi aapka batch <b>1 second mein apne aap unlock</b> ho jayega!';
+  if (q.includes('pdf') || q.includes('pyq')) return '<b>PDF &amp; PYQ Guide:</b><br>Sabhi Notes aur 2023–26 PYQs seedha app ke andar khulte hain. Har subject ki Unit-1 FREE DEMO sabke liye khuli hai.';
   return null;
 }
+
 async function timedFetch(url, opt, ms) {
   const ac = new AbortController(), id = setTimeout(() => ac.abort(), ms);
   try { return await fetch(url, { ...opt, signal: ac.signal }); } finally { clearTimeout(id); }
 }
+
 async function askAI(txt, img) {
-  const sys = 'You are BDH AI Assistant created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
+  const sys = 'You are BDH AI Tutor created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp SBTE Bihar exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
   const list = img
     ? ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
     : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
@@ -170,6 +268,7 @@ async function askAI(txt, img) {
   }
   return { ok: false, err: errs[0] || 'Unable to reach AI server' };
 }
+
 async function handleSend(e) {
   e.preventDefault();
   if (busy) return;
@@ -177,7 +276,7 @@ async function handleSend(e) {
   const q = inp.value.trim(), im = imgData;
   if (!q && !im) return;
   busy = true; btn.disabled = true; inp.value = ''; clearImg();
-  addMsg((im ? '<img src="' + im + '" style="max-width:170px;border-radius:10px;display:block;margin-bottom:6px">' : '') + (q ? esc(q) : '<i>Photo uploaded</i>'), true, true);
+  addMsg((im ? '<img src="' + im + '" style="max-width:170px;border-radius:12px;display:block;margin-bottom:6px">' : '') + (q ? esc(q) : '<i>Photo uploaded</i>'), true, true);
   if (!im && q) {
     const qr = quickReply(q);
     if (qr) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: qr.replace(/<[^>]*>/g, ' ') }); addMsg(qr, false, false); busy = false; btn.disabled = false; return; }
@@ -185,10 +284,18 @@ async function handleSend(e) {
   const wait = addMsg('Thinking...', false, true);
   try {
     const res = await askAI(q, im);
-    if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">BDH AI</span><br>' + h; speak(h); }
-    else { wait.innerHTML = '<span class="bdg">BDH AI</span><br>⚠️ ' + esc(res.err); }
+    if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">✨ BDH AI</span><br>' + h; speak(h); }
+    else { wait.innerHTML = '<span class="bdg">✨ BDH AI</span><br>⚠️ ' + esc(res.err); }
   } finally { busy = false; btn.disabled = false; }
 }
+
+(function autoAskFromUrl() {
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ && urlQ.trim()) {
+    document.getElementById('qInp').value = urlQ.trim();
+    setTimeout(() => handleSend(new Event('submit')), 250);
+  }
+})();
 </script>
 </body>
 </html>
