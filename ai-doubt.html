@@ -12,7 +12,6 @@
   *{box-sizing:border-box;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:radial-gradient(circle at top,#EFF6FF 0%,#F8FAFC 42%,#F1F5F9 100%);color:#0F172A;padding-bottom:104px;min-height:100vh}
 
-  /* Luxury Midnight Sapphire Glass Header */
   .hdr{background:linear-gradient(135deg,#060D1F 0%,#0F172A 52%,#1E3A8A 100%);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:60;box-shadow:0 8px 26px rgba(6,13,31,.24);border-bottom:1px solid rgba(147,197,253,.18)}
   .hdr-left{display:flex;align-items:center;gap:9px;min-width:0}
   .btn-back{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
@@ -25,7 +24,6 @@
   .pill-ctl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E2E8F0;padding:6px 9px;border-radius:10px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
   .pill-ctl:active{transform:scale(.95);background:rgba(255,255,255,.2)}
 
-  /* Chat Feed & Luxury Welcome Hero Card */
   .feed{padding:14px 13px;display:flex;flex-direction:column;gap:12px;max-width:680px;margin:0 auto}
   .hero-welcome{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(15,23,42,.05)}
   .hw-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
@@ -42,14 +40,12 @@
 </style>
 </head>
 <style>
-  /* AI & User Chat Bubbles */
-  .ai,.usr{padding:13px 15px;font-size:13.5px;line-height:1.62;word-wrap:break-word;animation:popIn .18s ease-out}
+  .ai,.usr{padding:14px 15px;font-size:13.5px;line-height:1.65;word-wrap:break-word;animation:popIn .18s ease-out}
   @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  .ai{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:20px 20px 20px 5px;max-width:90%;align-self:flex-start;box-shadow:0 4px 16px rgba(15,23,42,.04);color:#0F172A}
+  .ai{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:20px 20px 20px 5px;max-width:92%;align-self:flex-start;box-shadow:0 4px 16px rgba(15,23,42,.04);color:#0F172A}
   .usr{background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);color:#FFFFFF;border-radius:20px 20px 5px 20px;max-width:84%;align-self:flex-end;font-weight:600;box-shadow:0 6px 18px rgba(30,58,138,.22)}
   .bdg{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#EEF2FF,#DBEAFE);color:#1E40AF;border:1px solid #BFDBFE;font-size:9.5px;font-weight:800;padding:2.5px 8px;border-radius:999px;margin-bottom:6px;letter-spacing:.2px}
 
-  /* Luxury Floating Capsule Input Dock */
   .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;padding:8px 12px 12px;background:linear-gradient(180deg,rgba(248,250,252,0) 0%,rgba(248,250,252,.94) 30%,#F8FAFC 100%);backdrop-filter:blur(8px)}
   .dock-in{max-width:680px;margin:0 auto}
   .prev{display:none;background:#EFF6FF;border:1.5px solid #93C5FD;padding:6px 12px;border-radius:12px;margin-bottom:7px;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#1E3A8A}
@@ -103,7 +99,7 @@
         <b>Snap &amp; Solve</b>
         <span>Question photo bhejein</span>
       </div>
-      <div class="p-card" onclick="askPreset('Write a 5-mark SBTE Bihar exam-oriented answer with diagram points')">
+      <div class="p-card" onclick="askPreset('Write a 5-mark SBTE Bihar exam-oriented answer with diagram and key points')">
         <div class="p-ico" style="background:#DCFCE7;color:#059669">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>
@@ -172,8 +168,15 @@ function speak(h) {
 
 function cleanFmt(raw) {
   let t = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  const blocks = [];
+  t = t.replace(/```[\w]*\n?([\s\(\S\)]*?)```/g, (_, code) => {
+    blocks.push('<pre style="background:#0F172A;color:#E2E8F0;padding:11px 12px;border-radius:12px;font-family:monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;margin:8px 0;border:1px solid #334155">' + esc(code.trim()) + '</pre>');
+    return '@@BLK' + (blocks.length - 1) + '@@';
+  });
   t = esc(t).replace(/\$\$|\$/g, '').replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
-  return t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^\* /gm, '• ').replace(/\*/g, '').replace(/\n/g, '<br>');
+  t = t.replace(/^###\s*(.+)$/gm, '<div style="font-size:14px;font-weight:800;color:#1E3A8A;margin:11px 0 4px;padding-bottom:3px;border-bottom:1.5px solid #DBEAFE">$1</div>');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0F172A">$1</b>').replace(/^\s*[-*]\s+/gm, '• ').replace(/\*/g, '').replace(/\n/g, '<br>');
+  return t.replace(/@@BLK(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
 }
 
 function addMsg(html, isUsr, noVoice) {
@@ -246,7 +249,7 @@ async function timedFetch(url, opt, ms) {
 }
 
 async function askAI(txt, img) {
-  const sys = 'You are BDH AI Tutor created by BIHAR DIPLOMA HUB. Reply politely like ChatGPT using "aap" (never "tu"). Match user language exactly (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). For study questions give crisp SBTE Bihar exam-oriented points (Definition, Formula, Key Points). Avoid raw $ or **.';
+  const sys = 'You are BDH AI Tutor created by BIHAR DIPLOMA HUB. Answer like Claude with extreme clarity, deep conceptual understanding, and exam-ready structure for SBTE Bihar Diploma students. Always use polite "aap" (never "tu") and match the exact language of the student (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). Structure your answer with clear headings using "### Heading", a concise Concept Overview, a clean ASCII text diagram inside triple backticks (``` ... ```) wherever a mechanism, circuit, beam, flowchart, or block diagram helps understanding, highlighted key formulas, step-by-step explanation, and "### SBTE Exam Key Takeaways" (2-3 high-scoring exam points). Avoid raw LaTeX $ symbols.';
   const list = img
     ? ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
     : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
@@ -256,7 +259,7 @@ async function askAI(txt, img) {
       const msgs = img
         ? [{ role: 'user', content: [{ type: 'text', text: sys + '\n\nQuestion: ' + (txt || 'Solve this image step-by-step.') }, { type: 'image_url', image_url: { url: img } }] }]
         : [{ role: 'system', content: sys }].concat(hist.slice(-6), [{ role: 'user', content: txt }]);
-      const r = await timedFetch(BDH_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.6, max_tokens: 1024 }) }, 15000);
+      const r = await timedFetch(BDH_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.55, max_tokens: 1400 }) }, 16000);
       const d = await r.json();
       if (r.ok) {
         const a = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
@@ -281,7 +284,7 @@ async function handleSend(e) {
     const qr = quickReply(q);
     if (qr) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: qr.replace(/<[^>]*>/g, ' ') }); addMsg(qr, false, false); busy = false; btn.disabled = false; return; }
   }
-  const wait = addMsg('Thinking...', false, true);
+  const wait = addMsg('Thinking & structuring answer...', false, true);
   try {
     const res = await askAI(q, im);
     if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">✨ BDH AI</span><br>' + h; speak(h); }
