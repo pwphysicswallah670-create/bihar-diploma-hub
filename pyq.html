@@ -119,23 +119,23 @@ let selectedSubject = null;
 let selectedUnit = null;
 let selectedYear = null;
 let cloudRows = [];
-try { cloudRows = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]'); } catch (e) {}
+try {
+  const cached = JSON.parse(localStorage.getItem('bdh_materials_cache') || '[]');
+  if (Array.isArray(cached)) cloudRows = cached;
+} catch (e) {}
+
 const DEFAULT_SUBJECTS_DB = {
-  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing', 'Environmental Education & Sustainable Dev.'],
-  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics', 'ICT Tools', 'Open Educational Resources', 'Mechanical Workshop', 'Sports, Yoga and Meditation'],
-  'Mechanical_3rd Sem': ['Manufacturing Engineering', 'Material Science & Engineering', 'Strength of Materials for Mechanical Engg.', 'Basic Thermodynamics', 'Computer Aided Drafting and Modeling', 'Indian Constitution', 'Essence of Indian Knowledge System and Tradition', 'Community/ Society Development'],
-  'Mechanical_4th Sem': ['Engineering Metrology and Instrumentation', 'Fluid Mechanics & Hydraulic Machinery', 'Applied Thermodynamics and HVAC', 'Theory of Machines', 'Advance Manufacturing Engineering and Cost Estimation']
+  'Mechanical_1st Sem': ['Basic Engg. Mathematics', 'Applied Chemistry - A', 'Introduction to Artificial Intelligence', 'Communication Skills (English)', 'Engineering Drawing'],
+  'Mechanical_2nd Sem': ['Applied Mathematics - A', 'Applied Physics - A', 'Fundamentals of Electrical and Electronic Engg.', 'Engg. Mechanics']
 };
 
 const YEARS = ['2026', '2025', '2024', '2023'];
-
 function getSubjectsList() {
   const cleanSem = reqSem === 'All' ? '1st Sem' : reqSem;
   const key = `${userBranch}_${cleanSem}`;
   const extSub = (window.BDH_SUBJECTS_DB && window.BDH_SUBJECTS_DB[key]) || null;
   if (extSub && extSub.length) return extSub;
   if (DEFAULT_SUBJECTS_DB[key]) return DEFAULT_SUBJECTS_DB[key];
-  if (DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`]) return DEFAULT_SUBJECTS_DB[`Mechanical_${cleanSem}`];
   return DEFAULT_SUBJECTS_DB['Mechanical_1st Sem'];
 }
 
@@ -144,9 +144,6 @@ function getUnitsList(sub) {
   const fullKey = `${userBranch}_${cleanSem}_${sub}`;
   if (window.BDH_UNITS_DB && (window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub])) {
     return window.BDH_UNITS_DB[fullKey] || window.BDH_UNITS_DB[sub];
-  }
-  if (window.BDH_TOPIC_TREE && (window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub])) {
-    return Object.keys(window.BDH_TOPIC_TREE[fullKey] || window.BDH_TOPIC_TREE[sub]);
   }
   return ['Unit-1: Core Fundamentals', 'Unit-2: Theoretical Principles', 'Unit-3: System Analysis', 'Unit-4: Solved Numericals', 'Unit-5: Advanced Applications'];
 }
@@ -255,6 +252,9 @@ function renderView() {
     return;
   }
 
+  const subFull = selectedSubject.toLowerCase();
+  const subKey = subFull.split(' ')[0];
+
   if (!isSolMode) {
     if (!selectedYear) {
       crumb.textContent = `${selectedSubject} → Select Year`;
@@ -269,17 +269,24 @@ function renderView() {
       }).join('');
       return;
     }
+
     crumb.textContent = `${selectedSubject} • ${selectedYear}`;
     resetBtn.style.display = 'inline';
     const isUnlocked = selectedYear === '2026' || hasBatch;
     const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
-    const subKey = selectedSubject.toLowerCase().split(' ')[0];
+
     const matched = cloudRows.filter(r => {
       const t = (r.title || '').toLowerCase();
       const c = (r.category || '').toLowerCase();
+      const b = (r.branch || '').toLowerCase();
+      const s = (r.sem || '').toLowerCase();
+      const matchBranch = (b === userBranch.toLowerCase() || b === 'all' || b === '1st year');
+      const matchSem = (s === cleanSem.toLowerCase() || s === 'all');
       const isSol = t.includes('solution') || t.includes('solved') || c.includes('solution');
-      return !isSol && t.includes(selectedYear) && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(userBranch.toLowerCase()));
+      const matchSub = t.includes(subFull) || t.includes(subKey);
+      return matchBranch && matchSem && !isSol && t.includes(selectedYear) && matchSub;
     });
+
     if (matched.length > 0) {
       box.innerHTML = matched.map(m => {
         const cleanTitle = (m.title || '').replace(/^\[(PAID|FREE)\]\s*/i, '');
@@ -317,13 +324,18 @@ function renderView() {
   const statusPill = hasBatch ? '' : (isUnlocked ? '<span class="free-pill">FREE DEMO</span>' : '<span class="paid-pill">🔒</span>');
   const shortUnit = selectedUnit.replace(/^Unit-\d+:\s*/i, '');
   const unitKey = shortUnit.toLowerCase().split(/[\s,(]+/)[0];
-  const subKey = selectedSubject.toLowerCase().split(' ')[0];
 
   const matched = cloudRows.filter(r => {
     const t = (r.title || '').toLowerCase();
     const c = (r.category || '').toLowerCase();
+    const b = (r.branch || '').toLowerCase();
+    const s = (r.sem || '').toLowerCase();
+    const matchBranch = (b === userBranch.toLowerCase() || b === 'all' || b === '1st year');
+    const matchSem = (s === cleanSem.toLowerCase() || s === 'all');
     const isSol = t.includes('solution') || t.includes('solved') || c.includes('solution');
-    return isSol && (t.includes(unitKey) || t.includes(`unit-${uIdx + 1}`)) && (t.includes(subKey) || (r.branch || '').toLowerCase().includes(userBranch.toLowerCase()));
+    const matchSub = t.includes(subFull) || t.includes(subKey);
+    const matchUnit = t.includes(unitKey) || t.includes(`unit-${uIdx + 1}`);
+    return matchBranch && matchSem && isSol && matchSub && matchUnit;
   });
 
   if (matched.length > 0) {
@@ -351,7 +363,7 @@ fetch(`${SB_URL}/rest/v1/materials?select=*&order=created_at.desc`, {
   }
 }).catch(() => {});
 </script>
-<script src="js/cloud-sync.js?v=2"></script>
+<script src="js/cloud-sync.js?v=3"></script>
 <script src="js/ai-helper.js?v=220"></script>
 </body>
 </html>
