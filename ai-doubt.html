@@ -40,11 +40,27 @@
 </style>
 </head>
 <style>
-  .ai,.usr{padding:14px 15px;font-size:13.5px;line-height:1.65;word-wrap:break-word;animation:popIn .18s ease-out}
+  .ai,.usr{padding:15px 16px;font-size:13.8px;line-height:1.68;word-wrap:break-word;animation:popIn .18s ease-out}
   @keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  .ai{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:20px 20px 20px 5px;max-width:92%;align-self:flex-start;box-shadow:0 4px 16px rgba(15,23,42,.04);color:#0F172A}
-  .usr{background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);color:#FFFFFF;border-radius:20px 20px 5px 20px;max-width:84%;align-self:flex-end;font-weight:600;box-shadow:0 6px 18px rgba(30,58,138,.22)}
-  .bdg{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#EEF2FF,#DBEAFE);color:#1E40AF;border:1px solid #BFDBFE;font-size:9.5px;font-weight:800;padding:2.5px 8px;border-radius:999px;margin-bottom:6px;letter-spacing:.2px}
+  .ai{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:22px 22px 22px 6px;max-width:94%;align-self:flex-start;box-shadow:0 6px 20px rgba(15,23,42,.05);color:#1E293B}
+  .usr{background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#2563EB 100%);color:#FFFFFF;border-radius:22px 22px 6px 22px;max-width:85%;align-self:flex-end;font-weight:600;box-shadow:0 6px 18px rgba(30,58,138,.22)}
+  .bdg{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#EEF2FF,#DBEAFE);color:#1E40AF;border:1px solid #BFDBFE;font-size:9.5px;font-weight:800;padding:2.5px 9px;border-radius:999px;margin-bottom:7px;letter-spacing:.2px}
+
+  /* Claude-Style Clean Headings, Formula Cards, Blueprints & Tables */
+  .ai-h1{font-size:15.5px;font-weight:800;color:#0F172A;margin:12px 0 6px;padding:6px 10px;background:linear-gradient(90deg,#EFF6FF 0%,#F8FAFC 100%);border-left:3.5px solid #1D4ED8;border-radius:0 8px 8px 0}
+  .ai-h2{font-size:14.2px;font-weight:800;color:#1E3A8A;margin:11px 0 4px;padding-bottom:3px;border-bottom:1px solid #E2E8F0}
+  .ai-hr{border:none;border-top:1px dashed #CBD5E1;margin:10px 0}
+  .formula-pill{background:linear-gradient(135deg,#EEF2FF 0%,#F5F3FF 100%);border:1.5px solid #C7D2FE;border-left:4px solid #4F46E5;border-radius:12px;padding:9px 12px;margin:8px 0;font-size:13.5px;font-weight:800;color:#1E1B4B;line-height:1.5}
+  .diag-card{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:10px 11px;margin:9px 0;overflow-x:auto}
+  .diag-lbl{font-size:9.5px;font-weight:800;color:#1D4ED8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+  .diag-pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10.5px;line-height:1.38;color:#0F172A;white-space:pre}
+  .tbl-wrap{overflow-x:auto;margin:9px 0;border-radius:12px;border:1.5px solid #CBD5E1}
+  .ai-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+  .ai-tbl th{background:#1E3A8A;color:#fff;font-weight:800;padding:8px 9px;white-space:nowrap}
+  .ai-tbl td{padding:7px 9px;border-top:1px solid #E2E8F0;color:#1E293B;font-weight:600;vertical-align:top}
+  .ai-tbl tr:nth-child(even) td{background:#F8FAFC}
+  .pt-row{display:flex;align-items:flex-start;gap:7px;margin:4px 0}
+  .pt-dot{color:#2563EB;font-weight:900;flex-shrink:0}
 
   .dock{position:fixed;bottom:0;left:0;right:0;z-index:999;padding:8px 12px 12px;background:linear-gradient(180deg,rgba(248,250,252,0) 0%,rgba(248,250,252,.94) 30%,#F8FAFC 100%);backdrop-filter:blur(8px)}
   .dock-in{max-width:680px;margin:0 auto}
@@ -159,7 +175,7 @@ function speak(h) {
   if (!ttsOn || !window.speechSynthesis) return;
   try {
     speechSynthesis.cancel();
-    const p = h.replace(/<[^>]*>/g, ' ').replace(/[*$#\\]/g, '').trim();
+    const p = h.replace(/<[^>]*>/g, ' ').replace(/[*$#\\|`]/g, '').trim();
     const u = new SpeechSynthesisUtterance(p);
     u.lang = /[\u0900-\u097F]/.test(p) ? 'hi-IN' : 'en-IN';
     speechSynthesis.speak(u);
@@ -167,18 +183,78 @@ function speak(h) {
 }
 
 function cleanFmt(raw) {
-  let t = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  let t = String(raw || '').replace(/<think>[\s\(\S\)]*?<\/think>/gi, '').trim();
   const blocks = [];
-  t = t.replace(/```[\w]*\n?([\s\(\S\)]*?)```/g, (_, code) => {
-    blocks.push('<pre style="background:#0F172A;color:#E2E8F0;padding:11px 12px;border-radius:12px;font-family:monospace;font-size:11.5px;line-height:1.45;overflow-x:auto;margin:8px 0;border:1px solid #334155">' + esc(code.trim()) + '</pre>');
-    return '@@BLK' + (blocks.length - 1) + '@@';
-  });
-  t = esc(t).replace(/\$\$|\$/g, '').replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
-  t = t.replace(/^###\s*(.+)$/gm, '<div style="font-size:14px;font-weight:800;color:#1E3A8A;margin:11px 0 4px;padding-bottom:3px;border-bottom:1.5px solid #DBEAFE">$1</div>');
-  t = t.replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0F172A">$1</b>').replace(/^\s*[-*]\s+/gm, '• ').replace(/\*/g, '').replace(/\n/g, '<br>');
-  return t.replace(/@@BLK(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
-}
 
+  // 1. Convert triple-backtick blocks into Blueprint Diagram OR Formula Card (never dark code box)
+  t = t.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, content) => {
+    const clean = content.trim();
+    const isDiagram = /[+\-|\/\\^v<>]{3,}/.test(clean) && clean.split('\n').length >= 3;
+    if (isDiagram) {
+      blocks.push('<div class="diag-card"><div class="diag-lbl">📐 Schematic Diagram</div><pre class="diag-pre">' + esc(clean) + '</pre></div>');
+    } else {
+      const fHtml = esc(clean).replace(/\n/g, '<br>');
+      blocks.push('<div class="formula-pill">' + fHtml + '</div>');
+    }
+    return '\n@@BLK' + (blocks.length - 1) + '@@\n';
+  });
+  t = t.replace(/```/g, '');
+
+  // 2. Clean LaTeX & Escaping
+  t = esc(t).replace(/\$\$|\$/g, '').replace(/\\text\{([^}]+)\}/g, '$1').replace(/\\quad/g, ' ').replace(/\\times/g, '×').replace(/\\div/g, '÷');
+
+  // 3. Parse lines for Tables, Headings (#, ##, ###), Horizontal Rules (---), and Bullet Points
+  const lines = t.split('\n');
+  const out = [];
+  let tblRows = [];
+
+  const flushTable = () => {
+    if (!tblRows.length) return;
+    let html = '<div class="tbl-wrap"><table class="ai-tbl">';
+    tblRows.forEach((r, idx) => {
+      const cells = r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      if (cells.every(c => /^[-:]+$/.test(c))) return;
+      const tag = idx === 0 ? 'th' : 'td';
+      html += '<tr>' + cells.map(c => '<' + tag + '>' + c.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</' + tag + '>').join('') + '</tr>';
+    });
+    html += '</table></div>';
+    out.push(html);
+    tblRows = [];
+  };
+
+  for (let line of lines) {
+    const tr = line.trim();
+    if (tr.startsWith('|') && tr.endsWith('|') && tr.length > 2) {
+      tblRows.push(tr);
+      continue;
+    } else {
+      flushTable();
+    }
+
+    if (/^@@BLK\d+@@$/.test(tr)) {
+      out.push(tr);
+    } else if (/^---+$/.test(tr)) {
+      out.push('<hr class="ai-hr">');
+    } else if (/^#{1,2}\s+/.test(tr)) {
+      const hTxt = tr.replace(/^#{1,2}\s+/, '').replace(/\*\*/g, '');
+      out.push('<div class="ai-h1">' + hTxt + '</div>');
+    } else if (/^#{3,4}\s+/.test(tr)) {
+      const hTxt = tr.replace(/^#{3,4}\s+/, '').replace(/\*\*/g, '');
+      out.push('<div class="ai-h2">' + hTxt + '</div>');
+    } else if (/^[-*•]\s+/.test(tr)) {
+      const pTxt = tr.replace(/^[-*•]\s+/, '').replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0F172A">$1</b>').replace(/\*/g, '');
+      out.push('<div class="pt-row"><span class="pt-dot">•</span><span>' + pTxt + '</span></div>');
+    } else if (tr === '') {
+      out.push('<div style="height:5px"></div>');
+    } else {
+      const pTxt = tr.replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0F172A">$1</b>').replace(/\*/g, '');
+      out.push('<div>' + pTxt + '</div>');
+    }
+  }
+  flushTable();
+
+  return out.join('').replace(/@@BLK(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
+}
 function addMsg(html, isUsr, noVoice) {
   const wb = document.getElementById('welcomeBox');
   if (wb) wb.style.display = 'none';
@@ -223,6 +299,7 @@ function pickImg(e) {
   };
   r.readAsDataURL(f);
 }
+
 function startMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { alert('Voice Mic not supported in this browser.'); return; }
@@ -249,7 +326,7 @@ async function timedFetch(url, opt, ms) {
 }
 
 async function askAI(txt, img) {
-  const sys = 'You are BDH AI Tutor created by BIHAR DIPLOMA HUB. Answer like Claude with extreme clarity, deep conceptual understanding, and exam-ready structure for SBTE Bihar Diploma students. Always use polite "aap" (never "tu") and match the exact language of the student (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). Structure your answer with clear headings using "### Heading", a concise Concept Overview, a clean ASCII text diagram inside triple backticks (``` ... ```) wherever a mechanism, circuit, beam, flowchart, or block diagram helps understanding, highlighted key formulas, step-by-step explanation, and "### SBTE Exam Key Takeaways" (2-3 high-scoring exam points). Avoid raw LaTeX $ symbols.';
+  const sys = 'You are BDH AI Tutor created by BIHAR DIPLOMA HUB. Answer like Claude with extreme clarity, deep conceptual understanding, and exam-ready structure for SBTE Bihar Diploma students. Always use polite "aap" (never "tu") and match the exact language of the student (Hindi -> Hindi, Hinglish -> Hinglish, English -> English). Format strictly like a clean textbook/notes page (never like raw code): use "## Section Title" for main sections, "### Subtopic" for subheadings, clean bullet points, highlight formulas inside triple backticks (```Formula = ...```), and include a compact labeled diagram inside triple backticks (max 42 characters wide so it never wraps on mobile) wherever a circuit, sensor, mechanism, or block diagram helps. End with "### SBTE Exam Key Takeaways" (3 crisp high-scoring points). Never use raw $ LaTeX symbols.';
   const list = img
     ? ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
     : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
@@ -259,7 +336,7 @@ async function askAI(txt, img) {
       const msgs = img
         ? [{ role: 'user', content: [{ type: 'text', text: sys + '\n\nQuestion: ' + (txt || 'Solve this image step-by-step.') }, { type: 'image_url', image_url: { url: img } }] }]
         : [{ role: 'system', content: sys }].concat(hist.slice(-6), [{ role: 'user', content: txt }]);
-      const r = await timedFetch(BDH_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.55, max_tokens: 1400 }) }, 16000);
+      const r = await timedFetch(BDH_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: msgs, temperature: 0.5, max_tokens: 1450 }) }, 16000);
       const d = await r.json();
       if (r.ok) {
         const a = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
@@ -284,7 +361,7 @@ async function handleSend(e) {
     const qr = quickReply(q);
     if (qr) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: qr.replace(/<[^>]*>/g, ' ') }); addMsg(qr, false, false); busy = false; btn.disabled = false; return; }
   }
-  const wait = addMsg('Thinking & structuring answer...', false, true);
+  const wait = addMsg('Structuring exam-ready explanation...', false, true);
   try {
     const res = await askAI(q, im);
     if (res.ok) { hist.push({ role: 'user', content: q || 'Image question' }, { role: 'assistant', content: res.text }); const h = cleanFmt(res.text); wait.innerHTML = '<span class="bdg">✨ BDH AI</span><br>' + h; speak(h); }
