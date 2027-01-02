@@ -34,11 +34,14 @@
   .btn-open.vvi-btn { background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%); box-shadow: 0 4px 12px rgba(225,29,72,0.22); }
   .btn-lock { flex: 1; background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.2); margin: 0; }
   .btn-sv { width: auto; background: #F1F5F9; color: #0F172A; border: 1.5px solid #CBD5E1; padding: 0 15px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; margin: 0; }
-  .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 200; flex-direction: column; }
-  .reader-head { background: #0F172A; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+
+  /* Full-Screen Modern EdTech Protected Viewer */
+  .reader-overlay { display: none; position: fixed; inset: 0; background: #0F172A; z-index: 1200; flex-direction: column; }
+  .reader-head { background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 100%); color: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.14); }
   .reader-frame-wrap { position: relative; flex: 1; width: 100%; background: #1E293B; overflow: hidden; }
   .reader-frame-wrap iframe { width: 100%; height: 100%; border: none; }
-  .popout-blocker { position: absolute; top: 0; right: 0; width: 68px; height: 68px; background: transparent; z-index: 215; }
+  .popout-blocker { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; background: #1E293B; border: 1px solid rgba(255,255,255,0.18); border-radius: 11px; z-index: 215; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); pointer-events: auto; }
+  .reader-foot { background: #0B192C; border-top: 1px solid rgba(255,255,255,0.12); padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -58,12 +61,19 @@
 </div>
 <div class="reader-overlay" id="readerModal">
   <div class="reader-head">
-    <div style="font-size:13px; font-weight:800; max-width:75%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading Document</div>
-    <button type="button" onclick="closeReader()" style="width:auto; margin:0; background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ Close</button>
+    <div style="min-width:0; flex:1">
+      <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="readerTitle">Reading Document</div>
+      <div style="font-size:10px; color:#93C5FD; font-weight:700;">🔒 BDH Protected In-App Viewer</div>
+    </div>
+    <button type="button" onclick="closeReader()" style="width:auto; margin:0; background:#DC2626; color:#fff; border:none; padding:7px 13px; border-radius:9px; font-size:12px; font-weight:800; cursor:pointer; flex-shrink:0;">✕ Close</button>
   </div>
   <div class="reader-frame-wrap">
-    <div class="popout-blocker" title="Protected View"></div>
+    <div class="popout-blocker" title="Protected Document">🔒</div>
     <iframe id="readerFrame" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+  </div>
+  <div class="reader-foot">
+    <span style="font-size:11px; color:#CBD5E1; font-weight:700;">Stuck on any topic or formula?</span>
+    <button type="button" onclick="askAiFromReader()" style="width:auto; margin:0; background:linear-gradient(135deg,#2563EB,#3B82F6); color:#fff; border:none; padding:7px 12px; border-radius:9px; font-size:11.5px; font-weight:800; cursor:pointer;">✨ Ask AI Tutor →</button>
   </div>
 </div>
 <nav>
@@ -177,6 +187,11 @@ function openInAppDoc(idx) {
 function closeReader() {
   document.getElementById('readerFrame').src = '';
   document.getElementById('readerModal').style.display = 'none';
+}
+
+function askAiFromReader() {
+  const t = document.getElementById('readerTitle').textContent || 'this topic';
+  window.location.href = 'ai-doubt.html?q=' + encodeURIComponent('Explain key concepts and important formulas of: ' + t);
 }
 
 function toggleSave(idx) {
